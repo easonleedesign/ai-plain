@@ -22,7 +22,7 @@ const scores = e ? [
 const layers = [
   { name: '呈現層', where: 'GitHub Pages', items: ['Astro + MDX 寫文章，互動小實驗是元件', 'Organic AI 風格：淺色漸層、幾何插圖和會動的神經網路，手機優先', '建置時把新聞和評估結果直接放進頁面，不用另外的 API'] },
   { name: '應用層', where: 'Render（FastAPI）', items: ['問問小老師的 /ask API', '混合檢索：關鍵字（BM25）+ 向量（OpenAI embedding）', '用 OpenAI 產生回答，只能用找到的段落，並標出處', '每人每分鐘、每天和全站每天的提問上限，保護帳單'] },
-  { name: '資料層', where: 'GitHub Actions', items: ['每天早上 7 點抓 6 個新聞來源的 RSS', 'AI 寫白話摘要、標難度、連到相關課程，每天最多 10 則', '結果存成 JSON 放回 repo，觸發網站重新部署', '手動執行的評估流程，成績存回 repo 顯示在這頁'] },
+  { name: '資料層', where: 'GitHub Actions', items: ['每天早上 7 點抓 6 個新聞來源的 RSS', 'AI 寫白話摘要、標難度、連到相關課程，每天最多 10 則', '結果存成 JSON 放回 repo，觸發網站重新部署', '手動執行的評估流程，成績存回 repo 顯示在這頁', '新聞存檔 120 天，用 pandas 和 python-igraph 算關鍵字趨勢和共同出現網絡，每天更新 AI 趨勢頁'] },
 ];
 
 const flow = [
@@ -37,6 +37,7 @@ const courses = [
   { feature: '問問小老師', unit: 'Agent：RAG 架構、向量檢索、知識庫建構；微調課：RAG 準確度優化' },
   { feature: '評估題組', unit: '微調課：模型評估；解決方案規劃：KPI 設計' },
   { feature: '三層架構與部署', unit: '解決方案規劃：系統架構、可行性與風險' },
+  { feature: 'AI 趨勢', unit: '資料分析：pandas 時間序列、python-igraph 網絡和社群偵測、Plotly 互動圖表、政府開放資料清理' },
   { feature: '互動小實驗', unit: '爬蟲：視覺網頁實務、互動圖表' },
 ];
 

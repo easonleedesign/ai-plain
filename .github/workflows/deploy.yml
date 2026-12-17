@@ -13,6 +13,10 @@ on:
         description: '順便更新新聞雷達（會用掉當天的摘要額度）'
         type: boolean
         default: false
+      data:
+        description: '補抓新聞存檔、重新下載開放資料（不花 OpenAI 的錢）'
+        type: boolean
+        default: false
   schedule:
     - cron: '0 23 * * *'
 
@@ -38,7 +42,7 @@ jobs:
 
       # ---- AI 新聞雷達：只在每天排程，或手動執行並勾選 news 時跑，避免多花錢 ----
       - uses: actions/setup-python@v5
-        if: github.event_name == 'schedule' || inputs.news
+        if: github.event_name == 'schedule' || inputs.news || inputs.data
         with:
           python-version: '3.12'
       - name: 抓新聞、寫白話摘要
@@ -51,15 +55,33 @@ jobs:
         run: |
           pip install --quiet "openai>=1.60"
           python news/radar.py
-      - name: 把新聞存回 repo
-        if: github.event_name == 'schedule' || inputs.news
+      # ---- AI 趨勢頁的資料：新聞存檔、關鍵字分析、開放資料 ----
+      - name: 補抓新聞存檔（只存標題和簡介，不寫摘要）
+        if: inputs.data
+        continue-on-error: true
+        run: ARCHIVE_ONLY=1 python news/radar.py
+      - name: 下載 165 反詐騙開放資料並整理
+        if: github.event_name == 'schedule' || inputs.data
+        continue-on-error: true   # 政府網站連不上時，沿用上次的結果
+        run: |
+          pip install --quiet -r analysis/requirements.txt
+          python analysis/opendata_fraud.py
+      - name: 算關鍵字趨勢和共同出現網絡
+        if: github.event_name == 'schedule' || inputs.news || inputs.data
+        continue-on-error: true
+        run: |
+          pip install --quiet -r analysis/requirements.txt
+          python analysis/trends.py
+      - name: 把新聞和分析結果存回 repo
+        if: github.event_name == 'schedule' || inputs.news || inputs.data
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/news.json
-          if git diff --cached --quiet; then echo "新聞沒有變動"; exit 0; fi
-          git commit -m "news: 每日更新 AI 新聞雷達"
+          git add src/data/news.json src/data/news_archive.json src/data/trends.json
+          [ -f src/data/opendata_fraud.json ] && git add src/data/opendata_fraud.json
+          if git diff --cached --quiet; then echo "資料沒有變動"; exit 0; fi
+          git commit -m "data: 每日更新新聞雷達和 AI 趨勢"
           git pull --rebase origin main
           git push origin HEAD:main
 

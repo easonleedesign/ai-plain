@@ -1,0 +1,523 @@
+{
+ "updated": "2026-12-17T20:33+08:00",
+ "news_total": 18,
+ "news_tagged": 17,
+ "trend": {
+  "dates": [
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-21",
+   "2026-11-22",
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-28",
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17"
+  ],
+  "data_since": "2026-12-09",
+  "series": [
+   {
+    "keyword": "Google",
+    "category": "公司",
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     5
+    ],
+    "total": 6
+   },
+   {
+    "keyword": "AI 代理",
+    "category": "技術",
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "total": 3
+   },
+   {
+    "keyword": "Gemini",
+    "category": "產品",
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "total": 3
+   },
+   {
+    "keyword": "程式開發",
+    "category": "技術",
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1
+    ],
+    "total": 3
+   },
+   {
+    "keyword": "監管",
+    "category": "議題",
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ],
+    "total": 3
+   },
+   {
+    "keyword": "Meta",
+    "category": "公司",
+    "counts": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    "total": 2
+   }
+  ],
+  "ranking": [
+   {
+    "keyword": "Google",
+    "category": "公司",
+    "total": 6
+   },
+   {
+    "keyword": "AI 代理",
+    "category": "技術",
+    "total": 3
+   },
+   {
+    "keyword": "Gemini",
+    "category": "產品",
+    "total": 3
+   },
+   {
+    "keyword": "程式開發",
+    "category": "技術",
+    "total": 3
+   },
+   {
+    "keyword": "監管",
+    "category": "議題",
+    "total": 3
+   },
+   {
+    "keyword": "Meta",
+    "category": "公司",
+    "total": 2
+   },
+   {
+    "keyword": "資安",
+    "category": "議題",
+    "total": 2
+   },
+   {
+    "keyword": "OpenAI",
+    "category": "公司",
+    "total": 2
+   },
+   {
+    "keyword": "教育",
+    "category": "議題",
+    "total": 2
+   },
+   {
+    "keyword": "搜尋",
+    "category": "技術",
+    "total": 2
+   },
+   {
+    "keyword": "三星",
+    "category": "公司",
+    "total": 1
+   },
+   {
+    "keyword": "影片生成",
+    "category": "技術",
+    "total": 1
+   },
+   {
+    "keyword": "兒童",
+    "category": "議題",
+    "total": 1
+   },
+   {
+    "keyword": "台積電",
+    "category": "公司",
+    "total": 1
+   },
+   {
+    "keyword": "晶片",
+    "category": "技術",
+    "total": 1
+   }
+  ]
+ },
+ "network": {
+  "nodes": [
+   {
+    "id": "Google",
+    "category": "公司",
+    "count": 6,
+    "community": 0,
+    "degree": 10,
+    "x": -0.528,
+    "y": 0.69
+   },
+   {
+    "id": "Gemini",
+    "category": "產品",
+    "count": 3,
+    "community": 0,
+    "degree": 7,
+    "x": -1.03,
+    "y": 0.846
+   },
+   {
+    "id": "監管",
+    "category": "議題",
+    "count": 3,
+    "community": 1,
+    "degree": 9,
+    "x": 0.051,
+    "y": 0.304
+   },
+   {
+    "id": "AI 代理",
+    "category": "技術",
+    "count": 3,
+    "community": 2,
+    "degree": 2,
+    "x": 0.785,
+    "y": -0.813
+   },
+   {
+    "id": "程式開發",
+    "category": "技術",
+    "count": 3,
+    "community": 2,
+    "degree": 4,
+    "x": -0.274,
+    "y": -1.057
+   },
+   {
+    "id": "Meta",
+    "category": "公司",
+    "count": 2,
+    "community": 3,
+    "degree": 0,
+    "x": 2.667,
+    "y": 0.058
+   },
+   {
+    "id": "搜尋",
+    "category": "技術",
+    "count": 2,
+    "community": 1,
+    "degree": 7,
+    "x": 0.203,
+    "y": 1.097
+   },
+   {
+    "id": "教育",
+    "category": "議題",
+    "count": 2,
+    "community": 1,
+    "degree": 7,
+    "x": -0.294,
+    "y": 1.377
+   },
+   {
+    "id": "資安",
+    "category": "議題",
+    "count": 2,
+    "community": 0,
+    "degree": 3,
+    "x": -1.28,
+    "y": -0.269
+   },
+   {
+    "id": "OpenAI",
+    "category": "公司",
+    "count": 2,
+    "community": 2,
+    "degree": 1,
+    "x": -0.299,
+    "y": -2.234
+   }
+  ],
+  "edges": [
+   {
+    "source": "Google",
+    "target": "Gemini",
+    "weight": 3
+   },
+   {
+    "source": "Google",
+    "target": "監管",
+    "weight": 2
+   },
+   {
+    "source": "Google",
+    "target": "搜尋",
+    "weight": 2
+   },
+   {
+    "source": "Google",
+    "target": "教育",
+    "weight": 2
+   },
+   {
+    "source": "Gemini",
+    "target": "監管",
+    "weight": 1
+   },
+   {
+    "source": "Gemini",
+    "target": "搜尋",
+    "weight": 1
+   },
+   {
+    "source": "Gemini",
+    "target": "教育",
+    "weight": 1
+   },
+   {
+    "source": "監管",
+    "target": "搜尋",
+    "weight": 2
+   },
+   {
+    "source": "監管",
+    "target": "教育",
+    "weight": 2
+   },
+   {
+    "source": "搜尋",
+    "target": "教育",
+    "weight": 2
+   },
+   {
+    "source": "監管",
+    "target": "AI 代理",
+    "weight": 1
+   },
+   {
+    "source": "監管",
+    "target": "程式開發",
+    "weight": 1
+   },
+   {
+    "source": "AI 代理",
+    "target": "程式開發",
+    "weight": 1
+   },
+   {
+    "source": "Google",
+    "target": "資安",
+    "weight": 1
+   },
+   {
+    "source": "Gemini",
+    "target": "資安",
+    "weight": 1
+   },
+   {
+    "source": "程式開發",
+    "target": "OpenAI",
+    "weight": 1
+   },
+   {
+    "source": "程式開發",
+    "target": "資安",
+    "weight": 1
+   }
+  ],
+  "communities": 4
+ }
+}

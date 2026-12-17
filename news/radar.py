@@ -6,6 +6,7 @@ GitHub Actions 每天早上 7 點（台灣時間）跑一次，見 .github/workf
 環境變數：
   OPENAI_API_KEY  用來寫白話摘要。沒有設定時，摘要改用 RSS 原本的簡介（截短），不花錢。
   NEWS_MODEL      寫摘要用的模型，預設 gpt-6-luna。
+  ARCHIVE_ONLY    設成 1 時只更新趨勢存檔（news_archive.json），不寫摘要、不花錢。
   MAX_NEW         每天最多寫幾則摘要，預設 10。各來源輪流挑，保護帳單。
 
 網站只放標題、我們自己寫的摘要和原文連結，不轉貼全文。
@@ -28,6 +29,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "data" / "news.json"
+# 趨勢分析用的標題存檔：所有被判斷為 AI 新聞的標題都留下來（不寫摘要、不花錢），保留 ARCHIVE_DAYS 天
+ARCHIVE = ROOT / "src" / "data" / "news_archive.json"
+ARCHIVE_DAYS = 120
 TW = timezone(timedelta(hours=8))
 
 SOURCES = [
@@ -200,6 +204,36 @@ def load_existing() -> dict:
     return {"updated": None, "items": []}
 
 
+def load_archive() -> dict:
+    if ARCHIVE.exists():
+        try:
+            return {i["url"]: i for i in json.loads(ARCHIVE.read_text(encoding="utf-8"))["items"]}
+        except (json.JSONDecodeError, KeyError):
+            pass
+    return {}
+
+
+def archive_add(archive: dict, src: dict, e: dict, now: datetime) -> None:
+    if e["url"] in archive:
+        return
+    archive[e["url"]] = {
+        "url": e["url"],
+        "source": src["name"],
+        "lang": src["lang"],
+        "date": (e["date"] or now).astimezone(TW).strftime("%Y-%m-%d"),
+        "title": e["title"],
+        "desc": plain(e["desc"], 200),
+    }
+
+
+def save_archive(archive: dict, now: datetime) -> None:
+    since = (now - timedelta(days=ARCHIVE_DAYS)).astimezone(TW).strftime("%Y-%m-%d")
+    items = sorted((i for i in archive.values() if i["date"] >= since), key=lambda i: i["date"], reverse=True)
+    ARCHIVE.write_text(json.dumps({"updated": now.astimezone(TW).isoformat(timespec="minutes"), "items": items},
+                                  ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"趨勢存檔共 {len(items)} 則 → {ARCHIVE.name}")
+
+
 def main() -> int:
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=KEEP_DAYS)
@@ -214,6 +248,7 @@ def main() -> int:
         client = OpenAI()
 
     new_items, status = [], {}
+    archive = load_archive()
     budget = MAX_NEW
     queues = []
     for src in SOURCES:
@@ -229,9 +264,19 @@ def main() -> int:
             and (e["date"] is None or e["date"] >= cutoff)
             and (not src["filter"] or AI_WORDS.search(e["title"] + " " + e["desc"]))
         ][:PER_SOURCE]
+        for e in entries:  # 趨勢存檔：只存標題、短簡介、日期、來源和連結
+            if src["filter"] and not AI_WORDS.search(e["title"] + " " + e["desc"]):
+                continue
+            archive_add(archive, src, e, now)
         status[src["id"]] = f"ok: {len(entries)} 則，新的 AI 新聞 {len(fresh)} 則"
         print(f"[{src['id']}] {status[src['id']]}")
         queues.append((src, fresh))
+
+    if os.getenv("ARCHIVE_ONLY"):  # 只更新趨勢存檔，不寫摘要、不動網站上的新聞
+        for u in skipped:
+            archive.pop(u, None)
+        save_archive(archive, now)
+        return 0
 
     # 各來源輪流挑一則，摘要額度才不會全被第一個來源用完
     order = []
@@ -306,6 +351,13 @@ def main() -> int:
         "skipped": sorted(skipped)[-500:],
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 有中文標題的新聞，把中文標題也存進趨勢存檔；判斷不是 AI 新聞的拿掉
+    for i in items:
+        if i["url"] in archive:
+            archive[i["url"]]["title_zh"] = i["title_zh"]
+    for u in skipped:
+        archive.pop(u, None)
+    save_archive(archive, now)
     print(f"新增 {len(new_items)} 則，網站上共 {len(items)} 則 → {OUT.name}")
     return 0
 

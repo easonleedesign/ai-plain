@@ -1,0 +1,225 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import trends from '../data/trends.json';
+
+// 開放資料的結果是另外一支程式產生的，檔案不在時整段不顯示
+const od = Object.values(import.meta.glob('../data/opendata_fraud.json', { eager: true }))[0] as any;
+const fraud = od?.default ?? od ?? null;
+
+const t = trends as any;
+const series = t.trend.series as { keyword: string; category: string; counts: number[]; total: number }[];
+const dates = t.trend.dates as string[];
+const since = t.trend.data_since as string | null;
+const start = since && dates.indexOf(since) > 0 ? dates.indexOf(since) : 0;
+const shownDates = dates.slice(start);
+const md = (d: string) => { const [, m, day] = d.split('-').map(Number); return `${m}/${day}`; };
+const updated = String(t.updated || '').replace('T', ' ').slice(0, 16);
+const ranking = (t.trend.ranking as { keyword: string; category: string; total: number }[]).slice(0, 10);
+const net = t.network as { nodes: any[]; edges: any[]; communities: number };
+const groups = Array.from({ length: net.communities }, (_, i) =>
+  net.nodes.filter(n => n.community === i).sort((a, b) => b.count - a.count).map(n => n.id));
+const top = series[0];
+const strongest = [...net.edges].sort((a, b) => b.weight - a.weight)[0];
+const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
+---
+<Base title="AI 趨勢" description="從新聞雷達的資料看最近大家在談哪些 AI 話題，再用一份政府開放資料練習用資料說故事。" current="trends">
+  <div class="band">
+    <div class="wrap topic-hero">
+      <div>
+        <h1>AI 趨勢</h1>
+        <p class="lead">新聞雷達每天抓進來的新聞都會存檔。這頁數一數每天有哪些 AI 關鍵字被提到、哪些關鍵字常一起出現，讓你一眼看出最近的話題。</p>
+        <p class="note">共 {t.news_total} 則新聞，{t.news_tagged} 則有對到關鍵字。最後更新：{updated}（台灣時間）</p>
+      </div>
+      <Art kind="trends" />
+    </div>
+  </div>
+
+  <div class="band plane">
+    <div class="wrap stack">
+      <section class="card chart-card" aria-labelledby="h-trend">
+        <h2 id="h-trend">最近 30 天，哪些關鍵字最常出現？</h2>
+        {top && <p class="takeaway">提到最多次的是「{top.keyword}」，共 {top.total} 則。</p>}
+        {since && start > 0 && <p class="note">雷達從 {md(since)} 開始存檔，所以線從那天畫起。資料會每天累積。</p>}
+        <div class="plot" id="plotTrend" data-h="340" role="img" aria-label="關鍵字每天出現次數的折線圖，數字在下方的表格"></div>
+        <details>
+          <summary>看數字</summary>
+          <div class="tbl"><table>
+            <thead><tr><th scope="col">日期</th>{series.map(s => <th scope="col">{s.keyword}</th>)}</tr></thead>
+            <tbody>{shownDates.map((d, i) => <tr><th scope="row">{md(d)}</th>{series.map(s => <td>{s.counts[start + i]}</td>)}</tr>)}</tbody>
+          </table></div>
+        </details>
+        <p class="src">資料來源：本站 <a href="/news">AI 新聞雷達</a>（iThome、科技新報、OpenAI、Google DeepMind、MIT Technology Review、The Verge）。一則新聞同一個關鍵字只算一次。</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-rank">
+        <h2 id="h-rank">關鍵字排行</h2>
+        <ol class="rank">
+          {ranking.map((r, i) => <li><span class="n">{i + 1}</span><span class="k">{r.keyword}</span><span class="c">{r.category}</span><span class="v">{r.total} 則</span></li>)}
+        </ol>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="h-net">
+        <h2 id="h-net">哪些關鍵字常常一起出現？</h2>
+        {strongest && <p class="takeaway">最常一起出現的是「{strongest.source}」和「{strongest.target}」，同一則新聞裡出現了 {strongest.weight} 次。</p>}
+        <p class="note">每個圓點是一個關鍵字，越大代表越常出現。兩個關鍵字在同一則新聞裡出現就連一條線，常一起出現的會被分成同一群，用同一個顏色。</p>
+        <div class="plot" id="plotNet" data-h="420" role="img" aria-label="關鍵字共同出現網絡圖，分群結果在下方"></div>
+        <details>
+          <summary>看分群結果</summary>
+          <ul class="groups">{groups.map((g, i) => <li><span class="dot" data-c={i}></span>第 {i + 1} 群：{g.join('、')}</li>)}</ul>
+        </details>
+        <p class="src">分群方法：Louvain 社群偵測（python-igraph 的 community_multilevel），只畫出現 2 次以上的關鍵字。</p>
+      </section>
+    </div>
+  </div>
+
+  {fraud && (
+    <div class="band">
+      <div class="wrap stack">
+        <div>
+          <h2>用資料說故事：被停掉的詐騙網站</h2>
+          <p class="lead">警政署 165 反詐騙專線會請業者停掉詐騙網站的網址，並把清單公開。我們拿 {fraud.period} 的 {fraud.total} 筆紀錄，看看詐騙網站都長什麼樣子。這裡只放統計數字，不列出任何網址。</p>
+        </div>
+        {fraud.charts.map((c: any) => (
+          <section class="card chart-card">
+            <h3>{c.title}</h3>
+            <p class="takeaway">{c.conclusion}</p>
+            <div class="plot fraud" data-chart={c.id} data-h={String(Math.max(200, c.rows.length * 34 + 60))} role="img" aria-label={`${c.title}的長條圖，數字在下方`}></div>
+            <details>
+              <summary>看數字</summary>
+              <div class="tbl"><table>
+                <thead><tr><th scope="col">項目</th><th scope="col">網站數</th><th scope="col">占比</th></tr></thead>
+                <tbody>{c.rows.map((r: any) => <tr><th scope="row">{r.label}</th><td>{r.count}</td><td>{pct(r.count, fraud.total)}%</td></tr>)}</tbody>
+              </table></div>
+            </details>
+          </section>
+        ))}
+        <p class="src">資料來源：<a href={fraud.source.page} target="_blank" rel="noopener noreferrer">{fraud.source.name}</a>（政府資料開放平臺），依{fraud.source.license}使用。整理步驟寫在 repo 的 analysis/opendata_fraud.ipynb。</p>
+      </div>
+    </div>
+  )}
+
+  <script type="application/json" id="trendData" set:html={JSON.stringify({
+    dates: shownDates.map(md),
+    series: series.map(s => ({ name: s.keyword, y: s.counts.slice(start) })),
+    nodes: net.nodes, edges: net.edges,
+    fraud: fraud ? Object.fromEntries(fraud.charts.map((c: any) => [c.id, c.rows])) : {},
+  }).replace(/</g, '\\u003c')} />
+</Base>
+
+<style>
+  .stack{display:grid;gap:22px}
+  .card{padding:clamp(18px,3vw,28px)}
+  .card h2,.card h3{margin-top:0}
+  .takeaway{font-weight:700;font-size:1.08rem;margin:.2em 0 .6em}
+  .plot{width:100%;min-height:220px}
+  .src{font-size:.86rem;color:var(--soft);margin:.6em 0 0}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--accent);font-weight:500;padding:6px 0}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;font-size:.88rem;min-width:100%}
+  th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th[scope=row],thead th:first-child{text-align:left}
+  .rank{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 22px}
+  .rank li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .rank .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--plane);font-size:.85rem;font-weight:700}
+  .rank .k{font-weight:700}
+  .rank .c{font-size:.78rem;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .rank .v{margin-left:auto;color:var(--soft)}
+  .groups{padding-left:0;list-style:none}
+  .groups li{margin:6px 0}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+  .dot[data-c="0"]{background:#4655d8}.dot[data-c="1"]{background:#9b8cff}.dot[data-c="2"]{background:#1fa398}
+  .dot[data-c="3"]{background:#e8912d}.dot[data-c="4"]{background:#e0607e}.dot[data-c="5"]{background:#3aa8e8}
+</style>
+
+<script>
+  const COLORS = ['#4655d8', '#9b8cff', '#1fa398', '#e8912d', '#e0607e', '#3aa8e8', '#8a94a8'];
+  const data = JSON.parse(document.getElementById('trendData')!.textContent || '{}');
+  // 網站目前只有淺色模式，顏色跟 organic.css 的淺色值一致
+  const ink = '#151a3d', soft = '#4b5277', line = '#dde3f6';
+  const font = { family: 'Hanken Grotesk, Noto Sans TC, sans-serif', color: ink, size: 13 };
+  const narrow = () => window.matchMedia('(max-width: 640px)').matches;
+  const config = { displayModeBar: false, responsive: true };
+
+  function base(el: HTMLElement, extra: any = {}) {
+    return {
+      height: Number(el.dataset.h) * (narrow() ? 0.85 : 1),
+      margin: { l: 40, r: 12, t: 10, b: 40 },
+      paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font,
+      dragmode: false, hovermode: 'closest',
+      ...extra,
+    };
+  }
+  const axis = (o: any = {}) => ({ gridcolor: line, zeroline: false, fixedrange: true, tickfont: { color: soft }, ...o });
+
+  async function draw() {
+    const mod: any = await import('plotly.js-basic-dist-min');
+    const Plotly = mod.default ?? mod;
+
+    const trendEl = document.getElementById('plotTrend');
+    if (trendEl) {
+      Plotly.newPlot(trendEl, data.series.map((s: any, i: number) => ({
+        type: 'scatter', mode: 'lines+markers', name: s.name, x: data.dates, y: s.y,
+        line: { color: COLORS[i % COLORS.length], width: 3, shape: 'spline', smoothing: 0.6 },
+        marker: { size: 6 }, hovertemplate: '%{x}　' + s.name + '：%{y} 則<extra></extra>',
+      })), base(trendEl, {
+        xaxis: axis({ type: 'category', nticks: narrow() ? 5 : 10 }),
+        yaxis: axis({ rangemode: 'tozero', dtick: 1, title: { text: '則數', font: { color: soft, size: 12 } } }),
+        legend: { orientation: 'h', y: -0.18, x: 0 },
+        margin: { l: 44, r: 12, t: 10, b: narrow() ? 90 : 70 },
+      }), config);
+    }
+
+    const netEl = document.getElementById('plotNet');
+    if (netEl && data.nodes.length) {
+      const pos = Object.fromEntries(data.nodes.map((n: any) => [n.id, n]));
+      const max = Math.max(...data.edges.map((e: any) => e.weight), 1);
+      const edgeTraces = data.edges.map((e: any) => ({
+        type: 'scatter', mode: 'lines', hoverinfo: 'skip', showlegend: false,
+        x: [pos[e.source].x, pos[e.target].x], y: [pos[e.source].y, pos[e.target].y],
+        line: { color: 'rgba(127,143,217,' + (0.25 + 0.45 * e.weight / max) + ')', width: 1 + 3 * e.weight / max },
+      }));
+      const maxCount = Math.max(...data.nodes.map((n: any) => n.count));
+      const nodeTrace = {
+        type: 'scatter', mode: 'markers+text', showlegend: false,
+        x: data.nodes.map((n: any) => n.x), y: data.nodes.map((n: any) => n.y),
+        text: data.nodes.map((n: any) => n.id), textposition: 'top center',
+        textfont: { size: narrow() ? 11 : 13, color: ink },
+        customdata: data.nodes.map((n: any) => [n.count, n.community + 1, n.degree]),
+        hovertemplate: '%{text}<br>出現 %{customdata[0]} 則・第 %{customdata[1]} 群・連到 %{customdata[2]} 個關鍵字<extra></extra>',
+        marker: {
+          size: data.nodes.map((n: any) => 14 + 26 * Math.sqrt(n.count / maxCount)),
+          color: data.nodes.map((n: any) => COLORS[n.community % COLORS.length]),
+          line: { color: '#fff', width: 2 }, opacity: 0.92,
+        },
+      };
+      const hidden = { visible: false, fixedrange: true };
+      Plotly.newPlot(netEl, [...edgeTraces, nodeTrace], base(netEl, {
+        xaxis: hidden, yaxis: hidden, margin: { l: 10, r: 10, t: 24, b: 10 },
+      }), config);
+    }
+
+    document.querySelectorAll<HTMLElement>('.plot.fraud').forEach(el => {
+      const rows = (data.fraud[el.dataset.chart || ''] || []).slice().reverse();
+      Plotly.newPlot(el, [{
+        type: 'bar', orientation: 'h', x: rows.map((r: any) => r.count), y: rows.map((r: any) => r.label),
+        marker: { color: rows.map((_: any, i: number) => i === rows.length - 1 ? '#4655d8' : '#b9c2f0') },
+        text: rows.map((r: any) => r.count), textposition: 'outside', cliponaxis: false,
+        hovertemplate: '%{y}：%{x} 個網站<extra></extra>',
+      }], base(el, {
+        xaxis: axis({ rangemode: 'tozero', showticklabels: false, showgrid: false }),
+        yaxis: axis({ automargin: true, showgrid: false }),
+        margin: { l: 10, r: 36, t: 6, b: 10 }, bargap: 0.35,
+      }), config);
+    });
+  }
+
+  const first = document.querySelector('.plot');
+  if (first) {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { io.disconnect(); draw(); }
+    }, { rootMargin: '300px' });
+    io.observe(first);
+  }
+</script>

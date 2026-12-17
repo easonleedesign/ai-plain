@@ -98,6 +98,12 @@ const line = 'stroke:#7f8fd9;stroke-opacity:.45;stroke-width:1.5;fill:none';
     <path d="M28 80 H212" style={line} class="dash" />
     {[40,92,144,196].map((x,i)=> <circle cx={x} cy="80" r={i===3?14:9} fill={i===3?S:S2} class={i%2?'pu2':'pu'} />)}
   </>}
+  {kind === 'trends' && <>
+    <path d="M34 124 H212 M34 124 V30" stroke="#c9d2f5" stroke-width="2" fill="none" stroke-linecap="round" />
+    <path d="M40 112 C70 108 80 84 104 90 S140 52 162 60 S192 36 206 34" stroke={A} stroke-width="4" fill="none" stroke-linecap="round" class="dash" />
+    <path d="M40 118 C72 116 90 104 116 108 S160 92 206 86" stroke="#9b8cff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round" />
+    {[[104,90],[162,60],[206,34]].map(([x,y],i)=> <circle cx={x} cy={y} r={i===2?10:7} fill={i===2?S:S2} class={i%2?'pu2':'pu'} />)}
+  </>}
   {kind === 'soon' && <>
     <circle cx="120" cy="80" r="40" fill="none" stroke="#b8a8ff" stroke-width="2" class="dash sp" />
     <polygon points="120,52 144,66 144,94 120,108 96,94 96,66" fill={S3} class="sp-r" />
