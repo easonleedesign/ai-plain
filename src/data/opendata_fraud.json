@@ -1,0 +1,228 @@
+{
+ "updated": "2026-12-17T20:39+08:00",
+ "source": {
+  "name": "警政署 165 反詐騙諮詢專線_遭停止解析涉詐網站",
+  "page": "https://data.gov.tw/dataset/176455",
+  "license": "政府資料開放授權條款第 1 版"
+ },
+ "period": "2025-12 到 2026-11",
+ "total": 106462,
+ "registered_domains": 54575,
+ "monthly": [
+  {
+   "month": "2025-12",
+   "count": 17830
+  },
+  {
+   "month": "2026-01",
+   "count": 25395
+  },
+  {
+   "month": "2026-02",
+   "count": 1324
+  },
+  {
+   "month": "2026-03",
+   "count": 3874
+  },
+  {
+   "month": "2026-04",
+   "count": 4279
+  },
+  {
+   "month": "2026-05",
+   "count": 5416
+  },
+  {
+   "month": "2026-06",
+   "count": 4478
+  },
+  {
+   "month": "2026-07",
+   "count": 6122
+  },
+  {
+   "month": "2026-08",
+   "count": 7225
+  },
+  {
+   "month": "2026-09",
+   "count": 10466
+  },
+  {
+   "month": "2026-10",
+   "count": 10696
+  },
+  {
+   "month": "2026-11",
+   "count": 9357
+  }
+ ],
+ "charts": [
+  {
+   "id": "kind",
+   "title": "被停掉的詐騙網站，假裝成什麼？",
+   "rows": [
+    {
+     "label": "金融保險",
+     "count": 56371
+    },
+    {
+     "label": "電子商務",
+     "count": 22550
+    },
+    {
+     "label": "資訊服務",
+     "count": 21699
+    },
+    {
+     "label": "運輸倉儲",
+     "count": 4237
+    },
+    {
+     "label": "釣魚網站",
+     "count": 598
+    },
+    {
+     "label": "政府機構與國營事業",
+     "count": 459
+    },
+    {
+     "label": "抽獎博弈",
+     "count": 179
+    },
+    {
+     "label": "醫療保健",
+     "count": 154
+    },
+    {
+     "label": "虛擬通貨",
+     "count": 57
+    },
+    {
+     "label": "賣場商品",
+     "count": 34
+    },
+    {
+     "label": "金融保健",
+     "count": 34
+    },
+    {
+     "label": "電信業",
+     "count": 31
+    },
+    {
+     "label": "期貨",
+     "count": 19
+    },
+    {
+     "label": "假交友網站",
+     "count": 11
+    },
+    {
+     "label": "外匯",
+     "count": 10
+    },
+    {
+     "label": "不詳",
+     "count": 8
+    },
+    {
+     "label": "股票",
+     "count": 4
+    },
+    {
+     "label": "金融保線",
+     "count": 2
+    },
+    {
+     "label": "醫療保險",
+     "count": 2
+    },
+    {
+     "label": "金融投資",
+     "count": 1
+    },
+    {
+     "label": "假貸款網站",
+     "count": 1
+    },
+    {
+     "label": "基金會",
+     "count": 1
+    }
+   ],
+   "conclusion": "53% 是「金融保險」類，也就是假投資、假理財最多。"
+  },
+  {
+   "id": "tld",
+   "title": "網址最後面是什麼？",
+   "rows": [
+    {
+     "label": ".shop",
+     "count": 38899
+    },
+    {
+     "label": ".com",
+     "count": 18102
+    },
+    {
+     "label": ".top",
+     "count": 11345
+    },
+    {
+     "label": ".store",
+     "count": 5152
+    },
+    {
+     "label": ".cc",
+     "count": 4288
+    },
+    {
+     "label": ".site",
+     "count": 3838
+    },
+    {
+     "label": ".xyz",
+     "count": 3772
+    },
+    {
+     "label": ".asia",
+     "count": 3110
+    },
+    {
+     "label": "其他",
+     "count": 17956
+    }
+   ],
+   "conclusion": "只有 17% 是 .com，其他多是 .shop, .top, .store 這類少見的結尾，看到要多留意。"
+  },
+  {
+   "id": "clone",
+   "title": "同一個詐騙網站，開了幾個分身？",
+   "rows": [
+    {
+     "label": "1 個",
+     "domains": 51951,
+     "sites": 51951
+    },
+    {
+     "label": "2–5 個",
+     "domains": 2069,
+     "sites": 6014
+    },
+    {
+     "label": "6–20 個",
+     "domains": 433,
+     "sites": 4087
+    },
+    {
+     "label": "超過 20 個",
+     "domains": 122,
+     "sites": 43848
+    }
+   ],
+   "conclusion": "有 51% 的網址是同一個網站的分身，關掉一個還有下一個，所以不能只記網址，要記住手法。"
+  }
+ ]
+}
