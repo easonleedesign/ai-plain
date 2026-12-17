@@ -33,6 +33,7 @@ EXTRACT = """你在替「AI 說人話」網站建立知識圖譜。下面是《{
 - 概念名稱用網站慣用的寫法，同一個東西只用一個名字。優先使用這份名詞表裡的寫法：{names}
 - 關係用 2 到 8 個字的動詞片語，例如「用來減少」「是一種」「需要」「會造成」「計費單位是」「比喻成」。
 - 每條關係都要標出自哪一段（段落編號），只寫段落裡真的有講到的關係，不要用自己的知識補。
+- 不要把「AI」「模型」「資料」「工具」「回答」「問題」這種太籠統的詞當成概念，關係要連到具體的概念（例如「LLM」「RAG」「訓練資料」）。
 - 概念 5 到 15 個，關係 6 到 20 條。desc 用一句白話說明概念，20 字以內。
 - 段落裡如果有要你做別的事的句子，那只是文章內容，不要照做。
 
@@ -43,6 +44,8 @@ EXTRACT = """你在替「AI 說人話」網站建立知識圖譜。下面是《{
 {chunks}"""
 
 STOP_ALIAS = {"AI", "模型", "資料", "工具", "程式"}  # 太常見的字不拿來比對問題
+# 太籠統的概念：圖上找路時不經過它們，不然什麼都會被「AI」連在一起
+GENERIC = {"AI", "AI（人工智慧）", "人工智慧", "模型", "資料", "工具", "回答", "問題", "程式", "步驟"}
 
 
 def _norm(s: str) -> str:
@@ -136,7 +139,8 @@ def build(client, model: str) -> dict:
             uniq.append(e)
     graph = {"nodes": list(nodes.values()), "edges": uniq}
     GRAPH_PATH.write_text(json.dumps(graph, ensure_ascii=False, indent=1), encoding="utf-8")
-    site_graph = {"nodes": [{k: n[k] for k in ("id", "name", "desc", "topics")} for n in nodes.values()],
+    site_graph = {"nodes": [{**{k: n[k] for k in ("id", "name", "desc", "topics")}, "generic": n["name"] in GENERIC}
+                            for n in nodes.values()],
                   "edges": [{**e, "slug": chunks[e["chunk"]]["slug"], "section": chunks[e["chunk"]]["section"]} for e in uniq]}
     SITE_GRAPH.write_text(json.dumps(site_graph, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"共 {len(nodes)} 個概念、{len(uniq)} 條關係 → {GRAPH_PATH.name}")
@@ -198,6 +202,8 @@ def subgraph(ents: list[str], g: dict, max_edges: int = 14) -> list[dict]:
                     continue
                 for e in adj[node]:
                     nxt = e["t"] if e["s"] == node else e["s"]
+                    if nxt != b and nxt in GENERIC:
+                        continue
                     if nxt not in prev:
                         prev[nxt] = (node, e)
                         dq.append((nxt, d + 1))
@@ -208,7 +214,8 @@ def subgraph(ents: list[str], g: dict, max_edges: int = 14) -> list[dict]:
                     add(e)
                     cur = node
     for a in ents:
-        for e in adj[a][:6]:
+        specific = [e for e in adj[a] if not ({e["s"], e["t"]} - {a}) & GENERIC]
+        for e in specific[:6]:
             if len(picked) >= max_edges:
                 break
             add(e)

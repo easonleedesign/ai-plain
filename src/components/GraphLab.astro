@@ -10,7 +10,7 @@ const pct = (x: number) => Math.round(x * 100);
 // 只畫關係最多的 30 個概念，手機上才看得清楚；完整的關係用下面的選單查
 const degree: Record<string, number> = {};
 for (const e of graph?.edges ?? []) { degree[e.s] = (degree[e.s] || 0) + 1; degree[e.t] = (degree[e.t] || 0) + 1; }
-const nodes = (graph?.nodes ?? []).filter((n: any) => degree[n.id]).sort((a: any, b: any) => degree[b.id] - degree[a.id]);
+const nodes = (graph?.nodes ?? []).filter((n: any) => degree[n.id] && !n.generic).sort((a: any, b: any) => degree[b.id] - degree[a.id]);
 const top = new Set(nodes.slice(0, 30).map((n: any) => n.id));
 const plot = graph ? {
   nodes: nodes.filter((n: any) => top.has(n.id)).map((n: any) => ({ id: n.id, name: n.name, desc: n.desc, d: degree[n.id] })),
