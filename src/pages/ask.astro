@@ -12,7 +12,7 @@ const samples = ['RAG 是什麼？', '為什麼 AI 會一本正經地亂講？',
     </div>
   </div>
   <div class="band plane">
-    <div class="wrap ask" data-api={ASK_API}>
+    <div class="wrap askbox" data-api={ASK_API}>
       {ASK_API ? (
         <form id="askForm">
           <label for="question" class="note" style="display:block;margin:0 0 6px">你的問題（200 字以內）</label>
@@ -43,7 +43,7 @@ const samples = ['RAG 是什麼？', '為什麼 AI 會一本正經地亂講？',
   .answer .src{font-size:15px;color:var(--soft)}
 </style>
 <script>
-  const box = document.querySelector<HTMLElement>('.ask')!;
+  const box = document.querySelector<HTMLElement>(".askbox")!;
   const api = (box.dataset.api || '').replace(/\/$/, '');
   const form = document.getElementById('askForm') as HTMLFormElement | null;
   const input = document.getElementById('question') as HTMLInputElement | null;
@@ -58,7 +58,7 @@ const samples = ['RAG 是什麼？', '為什麼 AI 會一本正經地亂講？',
     if (!btn || !input) return;
     btn.disabled = true;
     show('<p>小老師正在翻書…</p>');
-    const slow = setTimeout(() => show('<p>小老師剛睡醒，第一次可能要等一分鐘左右。</p>'), 6000);
+    const slow = setTimeout(() => show('<p>還在想。小老師如果剛睡醒，第一次可能要等一分鐘左右。</p>'), 6000);
     const ctl = new AbortController();
     const stop = setTimeout(() => ctl.abort(), 90000);
     try {
