@@ -106,7 +106,7 @@ const MCP_URL = ASK_API ? ASK_API.replace(/\/$/, '') + '/mcp' : '';
   :global(.timeline .wait .ic){background:var(--line)}
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){:global(.timeline li){animation:none}}
-  .toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0 28px}
+  .toolgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:12px 0 28px}
   .tool{padding:18px}
   .tool h3{margin:6px 0 4px}
   .tool code{font-size:13px;color:var(--accent)}
@@ -132,8 +132,12 @@ const MCP_URL = ASK_API ? ASK_API.replace(/\/$/, '') + '/mcp' : '';
 
   const TOOL_ZH: Record<string, string> = { lookup_glossary: '查名詞', make_quiz: '出測驗題', search_news: '搜尋新聞', recommend_path: '推薦路線' };
   const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-  // 把回答裡的網址變成連結（先跳脫再處理，不會插入其他 HTML）
-  const linkify = (s: string) => esc(s).replace(/https:\/\/[^\s<>()（）「」，。、]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
+  // 回答的簡單排版：先全部跳脫，再處理 [文字](網址)、**粗體** 和單獨的網址，不會插入其他 HTML
+  const A = (u: string, t: string) => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${t}</a>`;
+  const linkify = (s: string) => esc(s)
+    .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, (_, t, u) => A(u, t))
+    .replace(/(^|[^"'>])(https:\/\/[^\s<>()（）「」，。、]+)/g, (_, pre, u) => pre + A(u, u))
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
 
   function item(cls: string, icon: string, label: string, html: string) {
     const li = document.createElement('li');
@@ -145,7 +149,7 @@ const MCP_URL = ASK_API ? ASK_API.replace(/\/$/, '') + '/mcp' : '';
   function render(step: any): HTMLElement {
     if (step.type === 'thought') return item('thought', '…', `第 ${step.step} 步・想法`, `<p style="margin:0">${esc(step.text)}</p>`);
     if (step.type === 'call') {
-      const args = Object.entries(step.args || {}).map(([k, v]) => `${esc(k)}=${esc(JSON.stringify(v))}`).join('，');
+      const args = Object.entries(step.args || {}).map(([k, v]) => `${esc(k)}=${esc(JSON.stringify(v))}`).join(', ');
       return item('call', '⚙', `第 ${step.step} 步・呼叫工具`, `<b>${esc(TOOL_ZH[step.tool] || step.tool)}</b> <code>${esc(step.tool)}(${args})</code>`);
     }
     if (step.type === 'result') {
