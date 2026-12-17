@@ -6,7 +6,7 @@ GitHub Actions 每天早上 7 點（台灣時間）跑一次，見 .github/workf
 環境變數：
   OPENAI_API_KEY  用來寫白話摘要。沒有設定時，摘要改用 RSS 原本的簡介（截短），不花錢。
   NEWS_MODEL      寫摘要用的模型，預設 gpt-6-luna。
-  MAX_NEW         每次最多摘要幾則新新聞，預設 25。保護帳單。
+  MAX_NEW         每天最多寫幾則摘要，預設 10。各來源輪流挑，保護帳單。
 
 網站只放標題、我們自己寫的摘要和原文連結，不轉貼全文。
 RSS 內容是別人寫的，只當資料：送給模型時會提醒它不要聽從裡面的任何指示。
@@ -45,7 +45,7 @@ SOURCES = [
 KEEP_DAYS = 14        # 網站上保留幾天
 MAX_ITEMS = 150       # 最多保留幾則
 PER_SOURCE = 8        # 每個來源每次最多取幾則新的
-MAX_NEW = int(os.getenv("MAX_NEW", "25"))
+MAX_NEW = int(os.getenv("MAX_NEW", "10"))
 MODEL = os.getenv("NEWS_MODEL", "gpt-6-luna")
 
 AI_WORDS = re.compile(
@@ -202,6 +202,7 @@ def main() -> int:
 
     new_items, status = [], {}
     budget = MAX_NEW
+    queues = []
     for src in SOURCES:
         try:
             entries = parse_feed(fetch(src["url"]))
@@ -216,38 +217,46 @@ def main() -> int:
             and (not src["filter"] or AI_WORDS.search(e["title"] + " " + e["desc"]))
         ][:PER_SOURCE]
         status[src["id"]] = f"ok: {len(entries)} 則，新的 AI 新聞 {len(fresh)} 則"
-        for e in fresh:
-            if budget <= 0:
-                break
-            info = None
-            if client:
-                try:
-                    info = summarize(client, src, e)
-                    budget -= 1
-                except Exception as ex:
-                    print(f"[{src['id']}] 摘要失敗：{type(ex).__name__} {ex}", file=sys.stderr)
-                    time.sleep(1)
-            info = info or fallback(e)
-            if not info["is_ai"]:
-                skipped.add(e["url"])
-                continue
-            new_items.append({
-                "id": f"{src['id']}-{hashlib.sha1(e['url'].encode()).hexdigest()[:10]}",
-                "source": src["name"],
-                "source_id": src["id"],
-                "lang": src["lang"],
-                "title": e["title"],
-                "title_zh": info["title_zh"],
-                "summary": info["summary"],
-                "level": info["level"],
-                "topic": info["topic"],
-                "url": e["url"],
-                "published": (e["date"] or now).astimezone(TW).isoformat(timespec="minutes"),
-                "ai_summary": bool(client) and info["level"] is not None,
-            })
         print(f"[{src['id']}] {status[src['id']]}")
+        queues.append((src, fresh))
 
-    # 之前沒有金鑰時存下的新聞，有金鑰後補寫白話摘要
+    # 各來源輪流挑一則，摘要額度才不會全被第一個來源用完
+    order = []
+    for k in range(PER_SOURCE):
+        order += [(src, q[k]) for src, q in queues if k < len(q)]
+
+    for src, e in order:
+        info = None
+        if client:
+            if budget <= 0:
+                break  # 今天的額度用完，剩下的明天再說
+            try:
+                info = summarize(client, src, e)
+                budget -= 1
+            except Exception as ex:
+                print(f"[{src['id']}] 摘要失敗：{type(ex).__name__} {ex}", file=sys.stderr)
+                time.sleep(1)
+                continue
+        info = info or fallback(e)
+        if not info["is_ai"]:
+            skipped.add(e["url"])
+            continue
+        new_items.append({
+            "id": f"{src['id']}-{hashlib.sha1(e['url'].encode()).hexdigest()[:10]}",
+            "source": src["name"],
+            "source_id": src["id"],
+            "lang": src["lang"],
+            "title": e["title"],
+            "title_zh": info["title_zh"],
+            "summary": info["summary"],
+            "level": info["level"],
+            "topic": info["topic"],
+            "url": e["url"],
+            "published": (e["date"] or now).astimezone(TW).isoformat(timespec="minutes"),
+            "ai_summary": bool(client),
+        })
+
+    # 之前沒有金鑰時存下的新聞：有金鑰後用剩下的額度補寫摘要，補不到的拿掉
     old_items = existing["items"]
     if client:
         by_id = {s["id"]: s for s in SOURCES}
@@ -267,7 +276,9 @@ def main() -> int:
                 if info:
                     i.update(title_zh=info["title_zh"], summary=info["summary"], level=info["level"],
                              topic=info["topic"], ai_summary=True)
-            kept.append(i)
+            # 有金鑰之後，網站只留有白話摘要的新聞
+            if i.get("ai_summary"):
+                kept.append(i)
         old_items = kept
 
     items = new_items + old_items
