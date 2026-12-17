@@ -19,9 +19,13 @@ export const ROUTES = [
   { title: '想當 AI 工程師', who: '學生、轉職者', items: ['what-is-ai', 'llm', 'token', 'rag', 'agent'] }
 ];
 
+// 問問小老師的後端網址，部署時用環境變數 PUBLIC_ASK_API 設定（見 server/README.md）。
+// 沒設定時，網站不顯示小老師的選單，問答頁只顯示「準備中」。
+export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API ?? '').trim();
+
 export const COMING = [
   { title: 'AI 新聞雷達', desc: '每天整理 AI 新聞，附白話摘要和難度標籤。' },
-  { title: '問問小老師', desc: '只根據本站文章回答的問答機器人，每個回答都附出處。' },
+  ...(ASK_API ? [] : [{ title: '問問小老師', desc: '只根據本站文章回答的問答機器人，每個回答都附出處。' }]),
   { title: 'Agent 體驗館', desc: '看 AI 助理怎麼一步步規劃、使用工具。' },
   { title: '白話改寫模型', desc: '用微調訓練一個把專業說明翻成白話的小模型。' }
 ];

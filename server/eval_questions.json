@@ -1,0 +1,22 @@
+[
+ {"q": "RAG 是什麼？", "expect": "rag"},
+ {"q": "什麼是開書考？", "expect": "rag"},
+ {"q": "為什麼 AI 會一本正經地亂講？", "expect": "hallucination"},
+ {"q": "AI 幻覺要怎麼避免？", "expect": "hallucination"},
+ {"q": "token 跟收費有什麼關係？", "expect": "token"},
+ {"q": "中文字一個字算幾個 token？", "expect": "token"},
+ {"q": "LLM 是怎麼產生文字的？", "expect": "llm"},
+ {"q": "ChatGPT 真的懂我在說什麼嗎？", "expect": "llm"},
+ {"q": "提示詞要怎麼寫比較好？", "expect": "prompt"},
+ {"q": "問 AI 問題時要給哪些背景？", "expect": "prompt"},
+ {"q": "AI Agent 跟聊天機器人差在哪？", "expect": "agent"},
+ {"q": "AI 助理可以自己幫我訂機票嗎？", "expect": "agent"},
+ {"q": "家人用新 LINE 帳號借錢怎麼辦？", "expect": "ai-scam"},
+ {"q": "視訊裡的老闆叫我匯款可以相信嗎？", "expect": "ai-scam"},
+ {"q": "深偽是什麼？", "expect": "ai-scam"},
+ {"q": "機器學習和一般寫程式差在哪？", "expect": "what-is-ai"},
+ {"q": "AI 有自己的想法嗎？", "expect": "what-is-ai"},
+ {"q": "股票明天會漲嗎？", "expect": null},
+ {"q": "推薦我台北好吃的拉麵", "expect": null},
+ {"q": "怎麼煮咖哩飯？", "expect": null}
+]

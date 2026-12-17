@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { ASK_API } from '../data/site';
+
+const samples = ['RAG 是什麼？', '為什麼 AI 會一本正經地亂講？', 'token 跟收費有什麼關係？', '家人用新 LINE 帳號借錢怎麼辦？'];
+---
+<Base title="問問小老師" description="只根據本站文章回答的 AI 問答，每個回答都附出處。" current="ask">
+  <div class="band">
+    <div class="wrap">
+      <h1>問問小老師</h1>
+      <p class="lead">小老師只讀過這個網站的文章。它會先找出相關的段落，再根據段落回答，並告訴你答案出自哪一課。這就是「RAG 是什麼」那課講的開書考。</p>
+    </div>
+  </div>
+  <div class="band plane">
+    <div class="wrap ask" data-api={ASK_API}>
+      {ASK_API ? (
+        <form id="askForm">
+          <label for="question" class="note" style="display:block;margin:0 0 6px">你的問題（200 字以內）</label>
+          <div class="askrow">
+            <input id="question" class="search" type="text" maxlength="200" placeholder="例如：AI Agent 跟聊天機器人差在哪？" autocomplete="off" required />
+            <button class="btn main" type="submit" id="askBtn">問</button>
+          </div>
+          <div class="chips">
+            {samples.map(s => <button type="button" class="chip" data-q={s}>{s}</button>)}
+          </div>
+        </form>
+      ) : (
+        <p class="note">小老師還在準備中，很快就會開放。先去<a href="/map">學習地圖</a>挑一課讀讀看吧。</p>
+      )}
+      <div id="answer" class="answer" hidden aria-live="polite"></div>
+      <p class="note">小老師用 AI 產生回答，可能會出錯，重要的事請點出處回到原文確認。問題會送到 OpenAI 產生回答，請不要輸入個人資料。</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .askrow{display:flex;gap:10px;align-items:flex-start;max-width:640px}
+  .askrow .search{max-width:none;flex:1;margin-bottom:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{font:inherit;font-size:14px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .answer{background:var(--bg);border-radius:14px;padding:18px 20px;margin:20px 0;max-width:720px}
+  .answer p{margin:0 0 10px}
+  .answer ul{margin:6px 0 0;padding-left:20px}
+  .answer .src{font-size:15px;color:var(--soft)}
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>('.ask')!;
+  const api = (box.dataset.api || '').replace(/\/$/, '');
+  const form = document.getElementById('askForm') as HTMLFormElement | null;
+  const input = document.getElementById('question') as HTMLInputElement | null;
+  const btn = document.getElementById('askBtn') as HTMLButtonElement | null;
+  const out = document.getElementById('answer')!;
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  function show(html: string) { out.hidden = false; out.innerHTML = html; }
+
+  async function ask(q: string) {
+    if (!btn || !input) return;
+    btn.disabled = true;
+    show('<p>小老師正在翻書…</p>');
+    const slow = setTimeout(() => show('<p>小老師剛睡醒，第一次可能要等一分鐘左右。</p>'), 6000);
+    const ctl = new AbortController();
+    const stop = setTimeout(() => ctl.abort(), 90000);
+    try {
+      const r = await fetch(api + '/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q }),
+        signal: ctl.signal
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        const msg = typeof data.detail === 'string' ? data.detail : '問題要 2 到 200 個字。';
+        show(`<p>${esc(msg)}</p>`);
+        return;
+      }
+      const src = (data.sources || []) as { n: number; title: string; section: string; url: string }[];
+      // [1]、[2] 這類段落編號改成連到出處
+      const body = esc(data.answer || '').replace(/\[(\d)\]/g, (m, n) => {
+        const s = src.find(x => x.n === Number(n));
+        return s ? `<a href="${esc(s.url)}" title="${esc(s.title)}">[${n}]</a>` : '';
+      });
+      const list = src.length
+        ? `<p class="src">出處</p><ul class="src">${src.map(s => `<li><a href="${esc(s.url)}">[${s.n}]《${esc(s.title)}》${esc(s.section)}</a></li>`).join('')}</ul>`
+        : '';
+      show(`<p>${body}</p>${list}`);
+    } catch {
+      show('<p>小老師暫時連不上，請稍後再試。</p>');
+    } finally {
+      clearTimeout(slow); clearTimeout(stop);
+      btn.disabled = false;
+    }
+  }
+
+  form?.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = input!.value.trim();
+    if (q.length >= 2) ask(q);
+  });
+  document.querySelectorAll<HTMLButtonElement>('.chip').forEach(c => c.addEventListener('click', () => {
+    input!.value = c.dataset.q!;
+    ask(c.dataset.q!);
+  }));
+</script>

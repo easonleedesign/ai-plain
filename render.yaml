@@ -1,0 +1,29 @@
+# 問問小老師的後端，部署在 Render 免費方案。
+# Render 的 Blueprint 會讀這個檔案。OPENAI_API_KEY 在 Render 建立時填，不要寫在這裡。
+services:
+  - type: web
+    name: ai-plain-ask
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r server/requirements.txt && python server/build_index.py
+    startCommand: uvicorn server.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - server/**
+        - src/pages/topics/**
+        - src/data/site.ts
+        - render.yaml
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+      - key: ALLOWED_ORIGINS
+        value: https://easonleedesign.github.io
+      - key: DAILY_LIMIT
+        value: "300"

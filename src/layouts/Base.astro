@@ -1,12 +1,15 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string; current?: 'home' | 'map' | 'glossary' | 'topic' }
+import { ASK_API } from '../data/site';
+interface Props { title: string; description: string; current?: 'home' | 'map' | 'glossary' | 'ask' | 'topic' }
 const { title, description, current } = Astro.props;
 const fullTitle = title === 'AI 說人話' ? title : `${title}｜AI 說人話`;
 const nav = [
   { href: '/', label: '首頁', key: 'home' },
   { href: '/map', label: '學習地圖', key: 'map' },
-  { href: '/glossary', label: '名詞辭典', key: 'glossary' }
+  { href: '/glossary', label: '名詞辭典', key: 'glossary' },
+  // 小老師的後端網址設定好之後，選單才出現「問問小老師」
+  ...(ASK_API ? [{ href: '/ask', label: '問問小老師', key: 'ask' }] : [])
 ];
 ---
 <!DOCTYPE html>
