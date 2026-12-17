@@ -25,7 +25,6 @@ export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API || 'https://ai-pl
 
 export const COMING = [
   ...(ASK_API ? [] : [{ title: '問問小老師', desc: '只根據本站文章回答的問答機器人，每個回答都附出處。' }]),
-  { title: 'Agent 體驗館', desc: '看 AI 助理怎麼一步步規劃、使用工具。' },
   { title: '白話改寫模型', desc: '用微調訓練一個把專業說明翻成白話的小模型。' }
 ];
 

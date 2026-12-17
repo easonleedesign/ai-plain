@@ -11,6 +11,11 @@
   PER_IP_PER_MIN    每個 IP 每分鐘上限，預設 5。
   PER_IP_PER_DAY    每個 IP 每天上限，預設 30。
   DAILY_LIMIT       全站每天上限，預設 300。保護你的帳單。
+  AGENT_DAILY_LIMIT Agent 體驗館全站每天上限，預設 80（每次最多呼叫模型 6 次）。
+
+其他端點：
+  POST /agent  Agent 體驗館（server/agent.py），回傳每一步的時間軸
+  /mcp         MCP 服務（server/mcp_server.py），提供查名詞和搜尋新聞兩個工具
 
 本機啟動（在 repo 根目錄）：uvicorn server.app:app --reload
 """
@@ -23,6 +28,8 @@ import re
 import time
 from collections import Counter, defaultdict, deque
 from pathlib import Path
+
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -39,6 +46,7 @@ ALLOWED = [o.strip() for o in os.getenv(
 PER_MIN = int(os.getenv("PER_IP_PER_MIN", "5"))
 PER_DAY = int(os.getenv("PER_IP_PER_DAY", "30"))
 DAILY_LIMIT = int(os.getenv("DAILY_LIMIT", "300"))
+AGENT_DAILY_LIMIT = int(os.getenv("AGENT_DAILY_LIMIT", "80"))
 
 TOP_K = 4
 MIN_KEYWORD = 1.5   # 關鍵字分數低於這個，視為「網站沒寫到」
@@ -202,8 +210,36 @@ def client_ip(request: Request) -> str:
 
 # ---------- API ----------
 
-app = FastAPI(title="問問小老師", docs_url=None, redoc_url=None)
+try:
+    from . import agent as agent_mod
+except ImportError:  # 直接執行時
+    import agent as agent_mod
+try:
+    try:
+        from . import mcp_server as mcp_mod
+    except ImportError:
+        import mcp_server as mcp_mod
+except ImportError as e:  # 少了 mcp 套件時，其他功能照常
+    print("mcp not available:", e)
+    mcp_mod = None
+
+mcp_server = mcp_mod.mcp if mcp_mod else None
+mcp_app = mcp_mod.http_app() if mcp_mod else None
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    if mcp_server:
+        async with mcp_server.session_manager.run():
+            yield
+    else:
+        yield
+
+
+app = FastAPI(title="問問小老師", docs_url=None, redoc_url=None, lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+
+agent_count = {"day": "", "n": 0}
 
 
 class Ask(BaseModel):
@@ -212,7 +248,27 @@ class Ask(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "chunks": len(CHUNKS), "ai": bool(get_client()), "model": OPENAI_MODEL}
+    return {"ok": True, "chunks": len(CHUNKS), "ai": bool(get_client()), "model": OPENAI_MODEL,
+            "agent": True, "mcp": bool(mcp_server)}
+
+
+@app.post("/agent")
+def agent(body: Ask, request: Request):
+    question = body.question.strip()
+    today = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 8 * 3600))
+    if agent_count["day"] != today:
+        agent_count.update(day=today, n=0)
+    if agent_count["n"] >= AGENT_DAILY_LIMIT:
+        raise HTTPException(429, "Agent 今天做太多事了，明天再來玩吧。")
+    check_limits(client_ip(request))
+    if not get_client():
+        raise HTTPException(503, "Agent 還沒接上 AI，請稍後再試。")
+    agent_count["n"] += 1
+    try:
+        return agent_mod.run_agent(question, get_client(), OPENAI_MODEL)
+    except Exception as e:
+        print("agent failed:", type(e).__name__, e)
+        raise HTTPException(503, "Agent 暫時連不上，請稍後再試。")
 
 
 @app.post("/ask")
@@ -255,3 +311,8 @@ def answer_question(question: str) -> dict:
         return {"answer": answer, "sources": [], "found": False, "mode": "ai"}
     used = [s for s in sources if s["n"] in cited] or sources[:2]
     return {"answer": answer, "sources": used, "found": True, "mode": "ai"}
+
+
+# MCP 服務放在最後，這樣 /ask、/agent、/health 會先比對到
+if mcp_app:
+    app.mount("/", mcp_app)

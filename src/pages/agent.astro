@@ -1,0 +1,208 @@
+---
+import Base from '../layouts/Base.astro';
+import Art from '../components/Art.astro';
+import { ASK_API } from '../data/site';
+
+const ev = Object.values(import.meta.glob('../data/agent_eval.json', { eager: true }))[0] as any;
+const evalData = ev?.default ?? ev ?? null;
+
+const samples = [
+  '幻覺是什麼？解釋完出兩題考我',
+  '我是上班族，想用 AI 幫忙工作，從哪裡開始讀？',
+  '最近有什麼 OpenAI 的新聞？',
+  '我爸媽常收到奇怪的訊息，有 AI 詐騙的新聞嗎？',
+];
+const tools = [
+  { name: 'lookup_glossary', zh: '查名詞', d: '到名詞辭典找白話解釋和延伸閱讀。' },
+  { name: 'make_quiz', zh: '出測驗題', d: '從主題文章的小測驗挑題目。' },
+  { name: 'search_news', zh: '搜尋新聞', d: '在新聞雷達最近的新聞裡找關鍵字。' },
+  { name: 'recommend_path', zh: '推薦路線', d: '依你的背景排出閱讀順序。' },
+];
+const MCP_URL = ASK_API ? ASK_API.replace(/\/$/, '') + '/mcp' : '';
+---
+<Base title="Agent 體驗館" description="看 AI 助理怎麼一步步想、選工具、讀結果，最後回答你。" current="agent">
+  <div class="band">
+    <div class="wrap topic-hero">
+      <div>
+        <h1>Agent 體驗館</h1>
+        <p class="lead">Agent 是會自己決定要用哪些工具的 AI。這裡的 Agent 有四個工具，你問一個問題，下面的時間軸會列出它每一步在想什麼、用了哪個工具、拿到什麼結果。</p>
+        <p class="note">背後的原理在<a href="/topics/agent">AI Agent</a>那一課。</p>
+      </div>
+      <Art kind="agent" />
+    </div>
+  </div>
+
+  <div class="band plane">
+    <div class="wrap agentbox" data-api={ASK_API}>
+      {ASK_API ? (
+        <form id="agentForm">
+          <label for="q" class="note" style="display:block;margin:0 0 6px">交代 Agent 一件事（200 字以內）</label>
+          <div class="askrow">
+            <input id="q" class="search" type="text" maxlength="200" minlength="2" placeholder="例如：RAG 是什麼？再出一題考我" autocomplete="off" required />
+            <button class="btn main" type="submit" id="goBtn">開始</button>
+          </div>
+          <div class="chips">{samples.map(s => <button type="button" class="chip" data-q={s}>{s}</button>)}</div>
+        </form>
+      ) : (
+        <p class="note">Agent 還在準備中。</p>
+      )}
+      <ol id="timeline" class="timeline" hidden aria-live="polite"></ol>
+      <p class="note">Agent 用 AI 決定步驟，可能會選錯工具或說錯話。問題會送到 OpenAI，請不要輸入個人資料。每次最多用 5 輪工具。</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Agent 手上的四個工具</h2>
+      <div class="toolgrid">
+        {tools.map(t => <div class="card tool"><code>{t.name}</code><h3>{t.zh}</h3><p class="note">{t.d}</p></div>)}
+      </div>
+      <h2>它怎麼決定用哪個工具？</h2>
+      <ol class="how">
+        <li><b>看說明書：</b>每個工具都附一段說明和參數格式，模型讀了之後自己判斷要不要用。這個做法叫 Function Calling。</li>
+        <li><b>先說理由：</b>我們規定模型呼叫工具時要附一句「為什麼要用」，就是時間軸上的「想法」。</li>
+        <li><b>程式去做：</b>模型只負責決定，真正查資料的是我們寫的程式。工具壞掉時會回報錯誤，模型再決定換方法或老實說找不到。</li>
+        <li><b>有上限：</b>最多 5 輪工具，用完就要求它直接回答，避免一直繞圈子花錢。</li>
+      </ol>
+      {evalData && (
+        <div class="card evalcard">
+          <h3>10 個測試情境，選對工具 {evalData.passed} 題</h3>
+          <p class="note">每個情境寫好「一定要用」和「不該用」的工具，例如問天氣就不該用任何工具。平均 {evalData.avg_steps} 輪工具、{evalData.avg_seconds} 秒。測試日期 {evalData.date}，模型 {evalData.model}。</p>
+          <details><summary>看每一題</summary>
+            <ul class="evallist">{evalData.rows.map((r: any) => <li><span class={r.pass ? 'ok' : 'bad'}>{r.pass ? '通過' : '沒通過'}</span>{r.question}<span class="note">{r.tools_used.length ? r.tools_used.join(' → ') : '沒用工具'}{r.problem ? `（${r.problem}）` : ''}</span></li>)}</ul>
+          </details>
+        </div>
+      )}
+      <h2>把工具借給別的 AI：MCP</h2>
+      <p>MCP 是讓 AI 助理接上外部工具的共同規格，像 AI 世界的 USB 插頭。我們把「查名詞」和「搜尋新聞」包成 MCP 服務，Claude 之類支援 MCP 的 App 加上這個網址，就能直接用本站的資料回答：</p>
+      {MCP_URL && <pre class="promptbox"><code>{MCP_URL}</code></pre>}
+      <p class="note">設定步驟和在自己電腦上跑的方法寫在 <a href="https://github.com/easonleedesign/ai-plain/blob/main/server/MCP.md" target="_blank" rel="noopener noreferrer">server/MCP.md</a>。</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .askrow{display:flex;gap:10px;align-items:flex-start;max-width:640px}
+  .askrow .search{max-width:none;flex:1;margin-bottom:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{font:inherit;font-size:14px;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .chip:hover{border-color:var(--accent)}
+  .timeline{list-style:none;padding:0;margin:24px 0;max-width:760px;position:relative}
+  .timeline::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  :global(.timeline li){position:relative;padding:0 0 18px 46px;animation:rise .35s ease both}
+  :global(.timeline .ic){position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff;font-weight:700}
+  :global(.timeline .k){font-size:13px;color:var(--soft);margin:5px 0 4px;letter-spacing:.02em}
+  :global(.timeline .body){background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+  :global(.timeline .thought .ic){background:#9b8cff}
+  :global(.timeline .call .ic){background:#4655d8}
+  :global(.timeline .result .ic){background:#1fa398}
+  :global(.timeline .result.fail .ic){background:#e0607e}
+  :global(.timeline .answer .ic){background:linear-gradient(135deg,#4655d8,#9b8cff)}
+  :global(.timeline .answer .body){border-color:#b9c2f0;box-shadow:var(--shadow)}
+  :global(.timeline .answer .body p){margin:0 0 8px;white-space:pre-wrap}
+  :global(.timeline code){font-size:13px;background:var(--plane);padding:2px 6px;border-radius:6px;word-break:break-all}
+  :global(.timeline details){margin-top:6px}
+  :global(.timeline pre){font-size:12px;max-height:220px;overflow:auto;background:var(--plane);padding:10px;border-radius:10px;white-space:pre-wrap;word-break:break-all}
+  :global(.timeline .wait .ic){background:var(--line)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){:global(.timeline li){animation:none}}
+  .toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:12px 0 28px}
+  .tool{padding:18px}
+  .tool h3{margin:6px 0 4px}
+  .tool code{font-size:13px;color:var(--accent)}
+  .how{padding-left:22px;max-width:760px}
+  .how li{margin:8px 0}
+  .evalcard{padding:20px;margin:24px 0;max-width:760px}
+  .evalcard h3{margin-top:0}
+  .evallist{list-style:none;padding:0}
+  .evallist li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  .evallist .note{width:100%;font-size:13px}
+  .ok,.bad{font-size:12px;border-radius:999px;padding:1px 8px;color:#fff}
+  .ok{background:#1fa398}.bad{background:#e0607e}
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.agentbox')!;
+  const api = (box.dataset.api || '').replace(/\/$/, '');
+  const form = document.getElementById('agentForm') as HTMLFormElement | null;
+  const input = document.getElementById('q') as HTMLInputElement | null;
+  const btn = document.getElementById('goBtn') as HTMLButtonElement | null;
+  const tl = document.getElementById('timeline')!;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const TOOL_ZH: Record<string, string> = { lookup_glossary: '查名詞', make_quiz: '出測驗題', search_news: '搜尋新聞', recommend_path: '推薦路線' };
+  const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  // 把回答裡的網址變成連結（先跳脫再處理，不會插入其他 HTML）
+  const linkify = (s: string) => esc(s).replace(/https:\/\/[^\s<>()（）「」，。、]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer nofollow">${u}</a>`);
+
+  function item(cls: string, icon: string, label: string, html: string) {
+    const li = document.createElement('li');
+    li.className = cls;
+    li.innerHTML = `<span class="ic" aria-hidden="true">${icon}</span><p class="k">${label}</p><div class="body">${html}</div>`;
+    return li;
+  }
+
+  function render(step: any): HTMLElement {
+    if (step.type === 'thought') return item('thought', '…', `第 ${step.step} 步・想法`, `<p style="margin:0">${esc(step.text)}</p>`);
+    if (step.type === 'call') {
+      const args = Object.entries(step.args || {}).map(([k, v]) => `${esc(k)}=${esc(JSON.stringify(v))}`).join('，');
+      return item('call', '⚙', `第 ${step.step} 步・呼叫工具`, `<b>${esc(TOOL_ZH[step.tool] || step.tool)}</b> <code>${esc(step.tool)}(${args})</code>`);
+    }
+    if (step.type === 'result') {
+      return item(`result${step.ok ? '' : ' fail'}`, step.ok ? '✓' : '!', `第 ${step.step} 步・工具結果`,
+        `<p style="margin:0">${esc(step.summary)}</p><details><summary>看工具回傳的原始資料</summary><pre>${esc(JSON.stringify(step.data, null, 2))}</pre></details>`);
+    }
+    return item('answer', '★', '最終回答', `<p>${linkify(step.text)}</p>`);
+  }
+
+  async function play(steps: any[]) {
+    tl.innerHTML = '';
+    for (const s of steps) {
+      tl.appendChild(render(s));
+      if (!reduce) await new Promise(r => setTimeout(r, s.type === 'answer' ? 0 : 450));
+    }
+  }
+
+  function waiting(text: string) {
+    tl.hidden = false;
+    tl.innerHTML = '';
+    tl.appendChild(item('wait', '', '請稍等', `<p style="margin:0">${esc(text)}</p>`));
+  }
+
+  async function run(q: string) {
+    if (!btn || !input) return;
+    btn.disabled = true;
+    waiting('Agent 正在想要先做什麼…');
+    const slow = setTimeout(() => waiting('還在處理。Agent 如果剛睡醒，第一次可能要等一分鐘左右。'), 8000);
+    const ctl = new AbortController();
+    const stop = setTimeout(() => ctl.abort(), 120000);
+    try {
+      const r = await fetch(api + '/agent', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q }), signal: ctl.signal,
+      });
+      const data = await r.json().catch(() => ({}));
+      clearTimeout(slow);
+      if (!r.ok) {
+        waiting(typeof data.detail === 'string' ? data.detail : '問題要 2 到 200 個字。');
+        return;
+      }
+      await play(data.trace || []);
+      const note = document.createElement('li');
+      note.className = 'wait';
+      note.innerHTML = `<p class="k">共 ${data.steps} 輪工具，${data.seconds} 秒</p>`;
+      tl.appendChild(note);
+    } catch {
+      waiting('Agent 暫時連不上，請稍後再試。');
+    } finally {
+      clearTimeout(slow); clearTimeout(stop);
+      btn.disabled = false;
+    }
+  }
+
+  form?.addEventListener('submit', e => { e.preventDefault(); const q = input!.value.trim(); if (q.length >= 2) run(q); });
+  document.querySelectorAll<HTMLButtonElement>('.chip[data-q]').forEach(c => c.addEventListener('click', () => {
+    input!.value = c.dataset.q || '';
+    run(input!.value);
+  }));
+</script>

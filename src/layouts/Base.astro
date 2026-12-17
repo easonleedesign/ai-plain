@@ -4,7 +4,7 @@ import '../styles/bento.css';
 import '../styles/organic.css';
 import GradientDefs from '../components/GradientDefs.astro';
 import { ASK_API } from '../data/site';
-interface Props { title: string; description: string; current?: 'home' | 'map' | 'glossary' | 'news' | 'trends' | 'ask' | 'about' | 'topic' }
+interface Props { title: string; description: string; current?: 'home' | 'map' | 'glossary' | 'news' | 'trends' | 'ask' | 'agent' | 'about' | 'topic' }
 const { title, description, current } = Astro.props;
 // 正式網址，給分享預覽（og:url、og:image）和 canonical 用
 const SITE = 'https://easonleedesign.github.io/ai-plain';
@@ -17,7 +17,7 @@ const nav = [
   { href: '/news', label: '新聞雷達', key: 'news' },
   { href: '/trends', label: 'AI 趨勢', key: 'trends' },
   // 小老師的後端網址設定好之後，選單才出現「問問小老師」
-  ...(ASK_API ? [{ href: '/ask', label: '問問小老師', key: 'ask' }] : [])
+  ...(ASK_API ? [{ href: '/ask', label: '問問小老師', key: 'ask' }, { href: '/agent', label: 'Agent 體驗館', key: 'agent' }] : [])
 ];
 ---
 <!DOCTYPE html>

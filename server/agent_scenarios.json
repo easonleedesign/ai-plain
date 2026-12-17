@@ -1,0 +1,12 @@
+[
+ {"id": 1, "question": "Token 是什麼意思？", "must": ["lookup_glossary"], "must_not": ["search_news", "make_quiz", "recommend_path"]},
+ {"id": 2, "question": "我想考考自己 RAG 學得怎麼樣", "must": ["make_quiz"], "must_not": ["search_news"]},
+ {"id": 3, "question": "最近有什麼 OpenAI 的新聞？", "must": ["search_news"], "must_not": ["make_quiz", "recommend_path"]},
+ {"id": 4, "question": "我是上班族，想用 AI 幫忙工作，應該從哪裡開始讀？", "must": ["recommend_path"], "must_not": ["search_news"]},
+ {"id": 5, "question": "幻覺是什麼？解釋完出兩題考我", "must": ["lookup_glossary", "make_quiz"], "must_not": ["search_news"]},
+ {"id": 6, "question": "最近 Google 有什麼 AI 新消息？新聞裡常看到的 Gemini 又是什麼？", "must": ["search_news"], "must_not": ["make_quiz"]},
+ {"id": 7, "question": "我完全不懂 AI，給我一條學習路線，再出一題第一課的題目給我", "must": ["recommend_path", "make_quiz"], "must_not": ["search_news"]},
+ {"id": 8, "question": "明天台北會下雨嗎？", "must": [], "must_not": ["lookup_glossary", "make_quiz", "search_news", "recommend_path"]},
+ {"id": 9, "question": "嗨，你可以幫我做什麼？", "must": [], "must_not": ["make_quiz", "search_news", "recommend_path"]},
+ {"id": 10, "question": "我爸媽常收到奇怪的訊息，想了解 AI 詐騙，有相關的新聞嗎？", "must": ["search_news"], "must_not": ["make_quiz"]}
+]
