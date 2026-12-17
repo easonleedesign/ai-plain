@@ -114,7 +114,8 @@ a.tile:hover .art,a.topic:hover .art{transform:scale(1.04)}
 .art{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .topic-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(16px,4vw,48px);align-items:center}
 .topic-hero .art{max-width:340px;justify-self:center}
-@media(max-width:760px){.topic-hero{grid-template-columns:minmax(0,1fr)}.topic-hero .art{max-width:220px;justify-self:start}}
+@media(max-width:760px){.topic-hero{grid-template-columns:minmax(0,1fr)}.topic-hero .art{max-width:170px;justify-self:start;margin-top:-6px}}
+.tile.t-plane .note{max-width:none}
 
 /* 首頁主視覺：會動的神經網路 */
 .living{position:relative;min-height:clamp(320px,44vw,520px);padding:0!important;overflow:hidden;background:

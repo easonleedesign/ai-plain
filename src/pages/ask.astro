@@ -40,7 +40,8 @@ import Art from '../components/Art.astro';
   .askrow{display:flex;gap:10px;align-items:flex-start;max-width:640px}
   .askrow .search{max-width:none;flex:1;margin-bottom:0}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-  .chip{font:inherit;font-size:14px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .chip{font:inherit;font-size:14px;min-height:36px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .chip:hover{border-color:var(--accent)}
   .answer{background:var(--bg);border-radius:14px;padding:18px 20px;margin:20px 0;max-width:720px}
   .answer p{margin:0 0 10px}
   .answer ul{margin:6px 0 0;padding-left:20px}
