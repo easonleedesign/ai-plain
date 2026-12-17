@@ -29,7 +29,8 @@ TW = timezone(timedelta(hours=8))
 WINDOW_DAYS = 30   # 走勢圖看最近幾天
 TOP_LINES = 6      # 走勢圖畫幾個關鍵字
 MIN_NODE = 2       # 出現幾次以上的關鍵字才放進網絡圖
-MIN_EDGE = 1       # 一起出現幾次以上才連線
+MAX_NODES = 28
+MIN_EDGE = 2       # 一起出現幾次以上才連線（只出現一次的太雜）
 
 
 def load_news() -> pd.DataFrame:
@@ -62,10 +63,34 @@ def keyword_trend(df: pd.DataFrame, today: pd.Timestamp) -> dict:
     }
 
 
+def spread(coords: list[list[float]], gap: float = 0.2, rounds: int = 300) -> list[list[float]]:
+    """把座標縮放到 -1 到 1，再把靠太近的點推開，標籤才不會疊在一起。"""
+    xs, ys = [c[0] for c in coords], [c[1] for c in coords]
+    def scale(v, lo, hi):
+        return 0.0 if hi == lo else 2 * (v - lo) / (hi - lo) - 1
+    pts = [[scale(x, min(xs), max(xs)), scale(y, min(ys), max(ys))] for x, y in coords]
+    for _ in range(rounds):
+        moved = False
+        for i in range(len(pts)):
+            for j in range(i + 1, len(pts)):
+                dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+                d = (dx * dx + dy * dy) ** 0.5
+                if d < gap:
+                    if d == 0:
+                        dx, dy, d = 0.01 * (j - i), 0.01, 0.014
+                    push = (gap - d) / 2 / d
+                    pts[i][0] -= dx * push; pts[i][1] -= dy * push
+                    pts[j][0] += dx * push; pts[j][1] += dy * push
+                    moved = True
+        if not moved:
+            break
+    return pts
+
+
 def cooccurrence(df: pd.DataFrame) -> dict:
     """同一則新聞提到的關鍵字兩兩連線，再用社群偵測把常一起出現的分成一群。"""
     counts = df.explode("keywords")["keywords"].value_counts()
-    nodes = [k for k, n in counts.items() if n >= MIN_NODE]
+    nodes = [k for k, n in counts.items() if n >= MIN_NODE][:MAX_NODES]  # 太多點會擠成一團，只畫最常出現的
     index = {k: i for i, k in enumerate(nodes)}
     weights: dict[tuple[int, int], int] = {}
     for kws in df["keywords"]:
@@ -86,7 +111,7 @@ def cooccurrence(df: pd.DataFrame) -> dict:
     # 力導向排版：固定亂數種子，每天的圖位置才不會亂跳
     import random
     random.seed(7)
-    layout = g.layout_fruchterman_reingold(weights="weight", niter=800) if len(nodes) > 1 else [[0, 0]] * len(nodes)
+    layout = spread(g.layout_kamada_kawai().coords) if len(nodes) > 1 else [[0, 0]] * len(nodes)
     degree = g.strength(weights="weight") if g.ecount() else [0] * len(nodes)
     return {
         "nodes": [{"id": k, "category": CATEGORY[k], "count": int(counts[k]), "community": membership[i],

@@ -67,13 +67,13 @@ const top8 = (rows: any[]) => rows.length <= 8 ? rows
       <section class="card chart-card" aria-labelledby="h-net">
         <h2 id="h-net">哪些關鍵字常常一起出現？</h2>
         {strongest && <p class="takeaway">最常一起出現的是「{strongest.source}」和「{strongest.target}」，同一則新聞裡出現了 {strongest.weight} 次。</p>}
-        <p class="note">每個圓點是一個關鍵字，越大代表越常出現。兩個關鍵字在同一則新聞裡出現就連一條線，常一起出現的會被分成同一群，用同一個顏色。</p>
+        <p class="note">這張圖用存檔裡全部 {t.news_tagged} 則新聞計算，只畫最常出現的 {net.nodes.length} 個關鍵字。每個圓點是一個關鍵字，越大代表越常出現。兩個關鍵字在 2 則以上的新聞裡一起出現就連一條線，常一起出現的會被分成同一群，用同一個顏色。</p>
         <div class="plot" id="plotNet" data-h="420" role="img" aria-label="關鍵字共同出現網絡圖，分群結果在下方"></div>
         <details>
           <summary>看分群結果</summary>
           <ul class="groups">{groups.map((g, i) => <li><span class="dot" data-c={i}></span>第 {i + 1} 群：{g.join('、')}</li>)}</ul>
         </details>
-        <p class="src">分群方法：Louvain 社群偵測（python-igraph 的 community_multilevel），只畫出現 2 次以上的關鍵字。</p>
+        <p class="src">分群方法：Louvain 社群偵測（python-igraph 的 community_multilevel），排版用 Kamada-Kawai 演算法，再把太近的點推開。</p>
       </section>
     </div>
   </div>
@@ -166,7 +166,7 @@ const top8 = (rows: any[]) => rows.length <= 8 ? rows
     if (trendEl) {
       Plotly.newPlot(trendEl, data.series.map((s: any, i: number) => ({
         type: 'scatter', mode: 'lines+markers', name: s.name, x: data.dates, y: s.y,
-        line: { color: COLORS[i % COLORS.length], width: 3, shape: 'spline', smoothing: 0.6 },
+        line: { color: COLORS[i % COLORS.length], width: 2.5 },
         marker: { size: 6 }, hovertemplate: '%{x}　' + s.name + '：%{y} 則<extra></extra>',
       })), base(trendEl, {
         xaxis: axis({ type: 'category', nticks: narrow() ? 5 : 10 }),
