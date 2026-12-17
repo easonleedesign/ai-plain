@@ -3,6 +3,7 @@
 // 結構：一句話解釋 → MDX 內文（比喻、互動、誤解、應用、工程師版）→ 小測驗 → 參考來源 → 下一課
 import Base from './Base.astro';
 import Quiz from '../components/Quiz.astro';
+import Art from '../components/Art.astro';
 import { TOPICS } from '../data/site';
 
 const { frontmatter } = Astro.props;
@@ -13,10 +14,13 @@ const meta = TOPICS[i];
 ---
 <Base title={title} description={oneliner} current="topic">
   <div class="band">
-    <div class="wrap">
-      <p class="kicker">{kicker ?? meta?.level}・約 {meta?.minutes ?? 6} 分鐘</p>
-      <h1>{title}</h1>
-      <p class="oneliner">{oneliner}</p>
+    <div class="wrap topic-hero">
+      <div>
+        <p class="kicker">{kicker ?? meta?.level}・約 {meta?.minutes ?? 6} 分鐘</p>
+        <h1>{title}</h1>
+        <p class="oneliner">{oneliner}</p>
+      </div>
+      <Art kind={slug} />
     </div>
   </div>
 

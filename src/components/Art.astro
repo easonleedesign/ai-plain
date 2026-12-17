@@ -1,0 +1,105 @@
+---
+// 全站共用的幾何插圖：球體、多邊形、粒子和連線，配色來自 GradientDefs。
+// 裝飾用，螢幕閱讀器略過（aria-hidden）。動態在減少動態設定下會停。
+interface Props { kind: string; class?: string }
+const { kind, class: cls = '' } = Astro.props;
+const S = 'url(#oaS)', S2 = 'url(#oaS2)', S3 = 'url(#oaS3)', A = 'url(#oaA)', B = 'url(#oaB)';
+const line = 'stroke:#7f8fd9;stroke-opacity:.45;stroke-width:1.5;fill:none';
+---
+<svg class={`art ${cls}`} viewBox="0 0 240 160" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="150" rx="80" ry="6" fill="#4655d8" opacity=".07" />
+  {kind === 'what-is-ai' && <>
+    <path d="M118 18 C150 60 92 98 126 142" style={line} class="dash" />
+    <g class="fl">{[[52,46],[70,70],[44,84],[80,40],[62,104]].map(([x,y],i)=> <circle cx={x} cy={y} r={7+i%2*3} fill={S} />)}</g>
+    <g class="fl2">{[[170,50],[188,82],[160,96],[196,48],[176,116]].map(([x,y],i)=> <circle cx={x} cy={y} r={6+i%3*2} fill={S2} />)}</g>
+    <circle cx="120" cy="80" r="9" fill="#fff" stroke="#4655d8" stroke-opacity=".5" stroke-width="2" class="pu" />
+  </>}
+  {kind === 'llm' && <>
+    <g class="fl">{['今天','天氣','真'].map((w,i)=> <><rect x={16+i*50} y="58" width="44" height="26" rx="13" fill="#fff" stroke="#c9d2f5" /><text x={38+i*50} y="76" text-anchor="middle" font-size="12" fill="#3d4470">{w}</text></>)}</g>
+    <path d="M166 71 L184 71" style={line} class="dash" />
+    <circle cx="206" cy="71" r="18" fill={S} class="pu" />
+    {[[0,.55],[1,.2],[2,.12]].map(([i,p])=> <rect x={190} y={104+i*12} width={p*80} height="7" rx="3.5" fill={A} opacity={1-i*.25} />)}
+  </>}
+  {kind === 'token' && <>
+    <rect x="22" y="40" width="196" height="22" rx="11" fill="#eef1ff" stroke="#c9d2f5" />
+    {[[26,90,34],[66,98,52],[124,86,28],[158,100,44]].map(([x,y,w],i)=> <rect x={x} y={y} width={w} height="24" rx="8" fill={i%2?S2:A} class={i%2?'fl2':'fl'} />)}
+    <path d="M60 64 L52 86 M100 64 L94 94 M140 64 L138 82 M182 64 L180 96" style={line} class="dash" />
+  </>}
+  {kind === 'hallucination' && <>
+    <circle cx="96" cy="78" r="36" fill={S} class="fl" />
+    <circle cx="146" cy="70" r="36" fill="none" stroke="#9b8cff" stroke-width="2" class="dash sp-r" />
+    <circle cx="146" cy="70" r="36" fill="#b8a8ff" opacity=".12" />
+    <text x="146" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="#7b6cf0" opacity=".8" class="blink">?</text>
+    <circle cx="200" cy="34" r="4" fill="#ffb8d9" class="blink2" /><circle cx="40" cy="36" r="3" fill="#86e5dc" class="blink" />
+  </>}
+  {kind === 'prompt' && <>
+    <g class="fl"><path d="M24 34 h96 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-62 l-18 14 v-14 h-16 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14z" fill="#fff" stroke="#c9d2f5" />
+    {[0,1,2].map(i=> <rect x="36" y={50+i*14} width={[78,60,70][i]} height="6" rx="3" fill={A} opacity={.9-i*.2} />)}</g>
+    <path d="M142 70 L162 70" style={line} class="dash" />
+    <polygon points="196,36 226,54 226,90 196,108 166,90 166,54" fill={S2} class="sp" />
+  </>}
+  {kind === 'rag' && <>
+    <g class="fl"><path d="M30 52 L104 40 L104 116 L30 128z" fill="#fff" stroke="#c9d2f5" /><path d="M104 40 L178 52 L178 128 L104 116z" fill="#f5f7ff" stroke="#c9d2f5" />
+    {[0,1,2,3].map(i=> <rect x="44" y={62+i*13} width="48" height="5" rx="2.5" fill={i===1?'url(#oaB)':'#dde3f6'} />)}</g>
+    <circle cx="178" cy="66" r="24" fill="none" stroke="#4655d8" stroke-opacity=".5" stroke-width="5" class="fl2" />
+    <circle cx="178" cy="66" r="18" fill={S2} opacity=".55" class="fl2" />
+    <path d="M195 84 L214 104" stroke="#4655d8" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" class="fl2" />
+  </>}
+  {kind === 'agent' && <>
+    <circle cx="120" cy="78" r="56" style={line} class="dash" />
+    <circle cx="120" cy="78" r="26" fill={S} class="pu" />
+    <g class="spc slow" style="transform-origin:120px 78px">{[0,1,2,3].map(i=> { const a=i*Math.PI/2; return <rect x={120+56*Math.cos(a)-10} y={78+56*Math.sin(a)-10} width="20" height="20" rx="6" fill={i%2?S2:S3} /> })}</g>
+  </>}
+  {kind === 'ai-scam' && <>
+    <path d="M120 22 L172 40 V80 C172 112 148 132 120 142 C92 132 68 112 68 80 V40 Z" fill={S2} class="fl" />
+    <path d="M84 84 L100 84 L108 64 L118 104 L128 72 L136 84 L156 84" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round" class="fl" />
+    <circle cx="190" cy="42" r="10" fill="#ffb8d9" class="pu" /><circle cx="50" cy="110" r="6" fill="#86e5dc" class="blink" />
+  </>}
+  {kind === 'ask' && <>
+    <g class="fl"><rect x="28" y="38" width="120" height="70" rx="24" fill="#fff" stroke="#c9d2f5" /><path d="M58 108 L50 126 L76 108" fill="#fff" stroke="#c9d2f5" />
+    {[0,1].map(i=> <rect x="46" y={60+i*16} width={i?56:84} height="7" rx="3.5" fill={A} opacity={1-i*.3} />)}</g>
+    {[[178,46],[206,86],[170,112],[150,70]].map(([x,y],i)=> <circle cx={x} cy={y} r={i===0?14:8} fill={i===0?S:S2} class={i%2?'pu2':'pu'} />)}
+    <path d="M178 46 L206 86 L170 112 L150 70 Z M178 46 L170 112" style={line} />
+  </>}
+  {kind === 'news' && <>
+    {[22,42,62].map(r=> <circle cx="120" cy="80" r={r} style={line} />)}
+    <g class="spc" style="transform-origin:120px 80px"><path d="M120 80 L120 18 A62 62 0 0 1 172 46 Z" fill={A} opacity=".35" /></g>
+    {[[148,52],[92,104],[160,100],[84,58]].map(([x,y],i)=> <circle cx={x} cy={y} r="5" fill={i%2?'#9b8cff':'#5fc6ff'} class={i%2?'blink2':'blink'} />)}
+    <circle cx="120" cy="80" r="8" fill={S} />
+  </>}
+  {kind === 'glossary' && <>
+    {[2,1,0].map(i=> <rect x={70+i*14} y={30+i*10} width="100" height="104" rx="16" fill={i?'#f5f7ff':'#fff'} stroke="#c9d2f5" class={i?'':'fl'} />)}
+    <g class="fl"><text x="98" y="92" font-size="38" font-weight="700" fill="url(#oaB)">Aa</text><circle cx="152" cy="54" r="9" fill={S} /></g>
+  </>}
+  {kind === 'map' && <>
+    <path d="M30 120 C70 120 60 40 110 50 S170 120 210 44" stroke="#7f8fd9" stroke-opacity=".55" stroke-width="3" fill="none" class="dash" />
+    {[[30,120],[110,50],[160,98],[210,44]].map(([x,y],i)=> <circle cx={x} cy={y} r={i===3?14:9} fill={i===3?S:S2} class={i%2?'pu2':'pu'} />)}
+  </>}
+  {kind === 'eval' && <>
+    <path d="M50 116 A70 70 0 0 1 190 116" stroke="#dde3f6" stroke-width="14" fill="none" stroke-linecap="round" />
+    <path d="M50 116 A70 70 0 0 1 190 116" stroke={A} stroke-width="14" fill="none" stroke-linecap="round" />
+    <circle cx="120" cy="96" r="22" fill={S} class="pu" />
+    <path d="M110 96 L118 104 L132 88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
+  {(kind === 'layer-ui' || kind === 'layer-app' || kind === 'layer-data') && <>
+    {[0,1,2].map(i=> { const on = (kind==='layer-ui'&&i===0)||(kind==='layer-app'&&i===1)||(kind==='layer-data'&&i===2); return <path d={`M120 ${30+i*30} L190 ${54+i*30} L120 ${78+i*30} L50 ${54+i*30} Z`} fill={on?'url(#oaA)':'#f5f7ff'} stroke="#c9d2f5" opacity={on?1:.9} class={on?'fl':''} /> })}
+  </>}
+  {kind === 'code' && <>
+    <text x="54" y="100" font-size="64" font-weight="300" fill="#7f8fd9" opacity=".6">{'{'}</text>
+    <text x="160" y="100" font-size="64" font-weight="300" fill="#7f8fd9" opacity=".6">{'}'}</text>
+    {[[104,62],[136,78],[112,100]].map(([x,y],i)=> <circle cx={x} cy={y} r={i?8:12} fill={i===1?S2:S} class={i%2?'pu2':'pu'} />)}
+    <path d="M104 62 L136 78 L112 100 Z" style={line} />
+  </>}
+  {kind === 'shield' && <>
+    <path d="M120 24 L166 40 V78 C166 108 146 126 120 136 C94 126 74 108 74 78 V40 Z" fill={S3} class="fl" />
+    <path d="M102 80 L116 94 L140 66" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="fl" />
+  </>}
+  {kind === 'timeline' && <>
+    <path d="M28 80 H212" style={line} class="dash" />
+    {[40,92,144,196].map((x,i)=> <circle cx={x} cy="80" r={i===3?14:9} fill={i===3?S:S2} class={i%2?'pu2':'pu'} />)}
+  </>}
+  {kind === 'soon' && <>
+    <circle cx="120" cy="80" r="40" fill="none" stroke="#b8a8ff" stroke-width="2" class="dash sp" />
+    <polygon points="120,52 144,66 144,94 120,108 96,94 96,66" fill={S3} class="sp-r" />
+  </>}
+</svg>

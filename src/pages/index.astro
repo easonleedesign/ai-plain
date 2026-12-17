@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroPhone from '../components/HeroPhone.astro';
+import Art from '../components/Art.astro';
+import LivingNet from '../components/LivingNet.astro';
 import { TOPICS, ROUTES, COMING, GLOSSARY, bySlug } from '../data/site';
 import news from '../data/news.json';
 import evalData from '../data/eval_results.json';
-import '../styles/bento.css';
 
 type Item = { title: string; title_zh: string; summary: string; level: string | null; source: string; url: string; ai_summary: boolean };
 // 首頁放最新 3 則有白話摘要的新聞
@@ -18,8 +18,8 @@ const terms = GLOSSARY.slice(0, 6);
 <Base title="AI 說人話" description="用一般人聽得懂的方式解釋 AI 技術與應用：一句話解釋、生活比喻、動手玩的小實驗。" current="home">
   <div class="band">
     <div class="wrap bento">
-      <div class="tile s-8 r-2" style="justify-content:center">
-        <p class="kicker2">AI 說人話</p>
+      <div class="tile s-7 r-2 t-line" style="justify-content:center;gap:14px">
+        <p class="kicker2">給沒有技術背景的人</p>
         <h1 style="margin:0">10 分鐘看懂一個 AI 概念</h1>
         <p class="lead" style="margin:0">每個主題都有一句話解釋、一個生活比喻，還有一個可以動手玩的小實驗。不用會寫程式。</p>
         <div class="btns">
@@ -27,13 +27,11 @@ const terms = GLOSSARY.slice(0, 6);
           <a class="btn" href="/map">看學習地圖</a>
         </div>
       </div>
-      <figure class="tile s-4 r-2 t-plane" aria-label="手機輸入法正在猜下一個字的示意圖" style="align-items:center;justify-content:center">
-        <div style="max-width:300px;width:100%"><HeroPhone /></div>
-        <figcaption class="note" style="text-align:center">LLM 做的事和輸入法選字很像，只是讀過的文字多太多。</figcaption>
-      </figure>
+      <LivingNet />
 
       {latest.length > 0 && (
         <div class="tile s-5 r-2">
+          <Art kind="news" />
           <h2>今日 AI 新聞</h2>
           <p class="note">每天早上 7 點更新，用白話講重點。</p>
           <ul class="newslist">
@@ -50,6 +48,7 @@ const terms = GLOSSARY.slice(0, 6);
 
       <a class="tile s-4 t-ink" href="/ask">
         <span class="arrow" aria-hidden="true">↗</span>
+        <Art kind="ask" />
         <h2>問問小老師</h2>
         <p>只讀過這個網站的 AI 問答，每個回答都附出處。</p>
         <div class="fakeinput" aria-hidden="true"><span>RAG 是什麼？</span><span>問</span></div>
@@ -57,17 +56,21 @@ const terms = GLOSSARY.slice(0, 6);
 
       <a class="tile s-3 t-yellow" href="/about">
         <span class="arrow" aria-hidden="true">↗</span>
+        <Art kind="eval" />
         <p class="kicker2">評估答對率</p>
         <p class="num">{correct !== null ? `${correct}%` : '—'}</p>
         <p class="note push">20 題測試，看關於本站</p>
       </a>
 
-      <div class="tile s-7">
+      <div class="tile s-7" style="flex-direction:row;gap:18px;align-items:center;flex-wrap:wrap">
+        <div style="flex:0 0 150px"><Art kind="glossary" /></div>
+        <div style="flex:1 1 240px;display:flex;flex-direction:column;gap:8px">
         <h2>名詞辭典</h2>
         <p class="note">{GLOSSARY.length} 個常見名詞，每個都用一句話解釋。</p>
         <div class="chips push">
           {terms.map((t, i) => <a href={`/glossary#g${i + 1}`}>{t.term.replace(/（.*）/, '')}</a>)}
           <a href="/glossary">全部 →</a>
+        </div>
         </div>
       </div>
 
@@ -75,7 +78,8 @@ const terms = GLOSSARY.slice(0, 6);
         <h2>選一條路線，照順序讀</h2>
       </div>
       {ROUTES.map(r => (
-        <div class="tile s-4 route" style="background:var(--plane2)">
+        <div class="tile s-4 route">
+          <div style="max-width:200px"><Art kind="timeline" /></div>
           <h3>{r.title}</h3>
           <p class="note">{r.who}</p>
           <ol>
@@ -91,18 +95,22 @@ const terms = GLOSSARY.slice(0, 6);
       {TOPICS.map((t, i) => (
         <a class={`tile ${sizes[i] ?? 's-3'}`} href={`/topics/${t.slug}`} data-slug={t.slug}>
           <span class="arrow" aria-hidden="true">↗</span>
+          <Art kind={t.slug} class={i === 0 ? 'big' : ''} />
           <p class="kicker2">{t.minutes} 分鐘</p>
           <h3 style={i === 0 ? 'font-size:clamp(28px,3.4vw,40px)' : ''}>{t.title}</h3>
-          <p class={i === 0 ? 'lead' : 'note'} style={i === 0 ? 'margin:0;color:#3a3a00' : ''}>{t.desc}</p>
+          <p class={i === 0 ? 'lead' : 'note'} style={i === 0 ? 'margin:0' : ''}>{t.desc}</p>
           <span class="tag push" style="align-self:flex-start">{t.level}</span>
         </a>
       ))}
 
       {COMING.map(c => (
-        <div class="tile s-6 t-line">
+        <div class="tile s-6 t-line" style="flex-direction:row;align-items:center;gap:16px">
+          <div style="flex:0 0 120px"><Art kind="soon" /></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
           <span class="tag" style="align-self:flex-start">開發中</span>
           <h3>{c.title}</h3>
           <p class="note">{c.desc}</p>
+          </div>
         </div>
       ))}
     </div>

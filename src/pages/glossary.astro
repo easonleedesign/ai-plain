@@ -1,12 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { GLOSSARY, bySlug } from '../data/site';
+import Art from '../components/Art.astro';
 ---
 <Base title="名詞辭典" description="常見 AI 名詞的白話解釋。" current="glossary">
   <div class="band">
-    <div class="wrap">
+    <div class="wrap topic-hero">
+      <div>
       <h1>名詞辭典</h1>
       <p class="lead">看到聽不懂的詞，來這裡查。每個詞一句話講完。</p>
+      </div>
+      <Art kind="glossary" />
     </div>
   </div>
   <div class="band plane">

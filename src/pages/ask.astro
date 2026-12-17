@@ -3,12 +3,16 @@ import Base from '../layouts/Base.astro';
 import { ASK_API } from '../data/site';
 
 const samples = ['RAG 是什麼？', '為什麼 AI 會一本正經地亂講？', 'token 跟收費有什麼關係？', '家人用新 LINE 帳號借錢怎麼辦？'];
+import Art from '../components/Art.astro';
 ---
 <Base title="問問小老師" description="只根據本站文章回答的 AI 問答，每個回答都附出處。" current="ask">
   <div class="band">
-    <div class="wrap">
+    <div class="wrap topic-hero">
+      <div>
       <h1>問問小老師</h1>
       <p class="lead">小老師只讀過這個網站的文章。它會先找出相關的段落，再根據段落回答，並告訴你答案出自哪一課。這就是「RAG 是什麼」那課講的開書考。</p>
+      </div>
+      <Art kind="ask" />
     </div>
   </div>
   <div class="band plane">

@@ -32,13 +32,17 @@ for (const it of items) {
 }
 
 const updated = news.updated ? String(news.updated).replace('T', ' ').slice(0, 16) : '';
+import Art from '../components/Art.astro';
 ---
 <Base title="AI 新聞雷達" description="每天整理 AI 新聞，附白話摘要和難度標籤。" current="news">
   <div class="band">
-    <div class="wrap">
+    <div class="wrap topic-hero">
+      <div>
       <h1>AI 新聞雷達</h1>
       <p class="lead">每天早上 7 點從 6 個新聞來源挑出 AI 相關的新聞，用白話寫成兩三句摘要，標上看懂需要的程度。想讀全文，點「看原文」。</p>
       {updated && <p class="note">最後更新：{updated}（台灣時間）</p>}
+      </div>
+      <Art kind="news" />
     </div>
   </div>
   <div class="band plane">

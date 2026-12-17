@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '../styles/bento.css';
+import '../styles/organic.css';
+import GradientDefs from '../components/GradientDefs.astro';
 import { ASK_API } from '../data/site';
 interface Props { title: string; description: string; current?: 'home' | 'map' | 'glossary' | 'news' | 'ask' | 'about' | 'topic' }
 const { title, description, current } = Astro.props;
@@ -22,7 +25,7 @@ const nav = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  {import.meta.env.PUBLIC_PREVIEW && <meta name="claude:search" content="AI 說人話網站的便當盒格子版型預覽。首頁和關於本站改成大小不一的圓角卡片，黃、黑、灰三種底色交錯。可以點卡片進到主題、新聞、問答和名詞辭典頁。" />}
+  {import.meta.env.PUBLIC_PREVIEW && <meta name="claude:search" content="AI 說人話網站的 Organic AI 風格預覽。淺色背景、柔和的藍、青、淡紫漸層，首頁有會動的神經網路主視覺，每張卡片都有幾何插圖。像一個會呼吸的 AI 生態系，可以點進主題、新聞、問答和名詞辭典。" />}
   <meta name="claude:search" content="用白話文解釋 AI 的科普網站。每個主題有一句話解釋、生活比喻、互動小實驗和三題小測驗，主題包括 LLM、Token、幻覺、提示詞、RAG、AI Agent 和 AI 詐騙辨識。白底黑字、灰色區塊、黃色重點，像一本好讀的入門書。" />
   <meta name="description" content={description} />
   <meta property="og:site_name" content="AI 說人話" />
@@ -36,14 +39,15 @@ const nav = [
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href={SITE + path} />
-  <meta name="theme-color" content="#ffe600" />
+  <meta name="theme-color" content="#fbfcff" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" />
 </head>
 <body>
-  {import.meta.env.PUBLIC_PREVIEW && <div class="preview-flag" style="background:#ffe600;color:#111;text-align:center;font-size:14px;padding:6px 12px">這是便當盒格子的預覽版，正式網站還沒改</div>}
+  <GradientDefs />
+  {import.meta.env.PUBLIC_PREVIEW && <div class="preview-flag" style="text-align:center;font-size:14px;padding:6px 12px">這是 Organic AI 風格的預覽版，正式網站還沒改</div>}
   <header>
     <div class="wrap">
       <a class="logo" href="/">AI 說人話</a>
@@ -59,5 +63,25 @@ const nav = [
       <p><a href="/about">關於本站</a>　<a href="https://github.com/easonleedesign/ai-plain" target="_blank" rel="noopener noreferrer">原始碼</a></p>
     </div>
   </footer>
+  <script>
+  {
+    // 捲動到才淡入。一開始就在畫面裡的不動，避免閃一下；減少動態設定時全部不做。
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const els = [...document.querySelectorAll<HTMLElement>('main .tile, main .topic, main .card, main .route, main .q, main .mis > div, main .uses > li, main .terms > div, main details.eng')];
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target as HTMLElement;
+        el.classList.add('rv-on'); el.classList.remove('rp'); io.unobserve(el);
+        el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; el.classList.remove('rv-on'); }, { once: true });
+      }), { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) return;
+        const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) % 4 : 0;
+        el.style.transitionDelay = `${sib * 70}ms`;
+        el.classList.add('rp'); io.observe(el);
+      });
+    }
+  }
+  </script>
 </body>
 </html>
