@@ -24,6 +24,9 @@ const strongest = [...net.edges].sort((a, b) => b.weight - a.weight)[0];
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 const val = (r: any) => Number(r.count ?? r.sites ?? 0);
 const fmt = (n: number) => n.toLocaleString('en-US');
+// 項目太多時，圖上只畫前 7 名，其他合併成「其他」；表格還是列出全部
+const top8 = (rows: any[]) => rows.length <= 8 ? rows
+  : [...rows.slice(0, 7), { label: `其他 ${rows.length - 7} 類`, count: rows.slice(7).reduce((a, r) => a + r.count, 0) }];
 ---
 <Base title="AI 趨勢" description="從新聞雷達的資料看最近大家在談哪些 AI 話題，再用一份政府開放資料練習用資料說故事。" current="trends">
   <div class="band">
@@ -86,7 +89,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
           <section class="card chart-card">
             <h3>{c.title}</h3>
             <p class="takeaway">{c.conclusion}</p>
-            <div class="plot fraud" data-chart={c.id} data-h={String(Math.max(200, c.rows.length * 34 + 60))} role="img" aria-label={`${c.title}的長條圖，數字在下方`}></div>
+            <div class="plot fraud" data-chart={c.id} data-h={String(Math.max(200, Math.min(c.rows.length, 8) * 34 + 60))} role="img" aria-label={`${c.title}的長條圖，數字在下方`}></div>
             <details>
               <summary>看數字</summary>
               <div class="tbl"><table>
@@ -105,7 +108,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
     dates: shownDates.map(md),
     series: series.map(s => ({ name: s.keyword, y: s.counts.slice(start) })),
     nodes: net.nodes, edges: net.edges,
-    fraud: fraud ? Object.fromEntries(fraud.charts.map((c: any) => [c.id, c.rows.map((r: any) => ({ label: r.domains !== undefined ? `分身 ${r.label}` : r.label, count: val(r) }))])) : {},
+    fraud: fraud ? Object.fromEntries(fraud.charts.map((c: any) => [c.id, top8(c.rows.map((r: any) => ({ label: r.domains !== undefined ? `分身 ${r.label}` : r.label, count: val(r) })))])) : {},
   }).replace(/</g, '\\u003c')} />
 </Base>
 
