@@ -7,11 +7,11 @@ const ev = one(import.meta.glob('../data/graphrag_eval.json', { eager: true, imp
 const sum = ev?.summary;
 const pct = (x: number) => Math.round(x * 100);
 
-// 只畫關係最多的 30 個概念，手機上才看得清楚；完整的關係用下面的選單查
+// 只畫關係最多的 24 個概念，手機上才看得清楚；完整的關係用下面的選單查
 const degree: Record<string, number> = {};
 for (const e of graph?.edges ?? []) { degree[e.s] = (degree[e.s] || 0) + 1; degree[e.t] = (degree[e.t] || 0) + 1; }
 const nodes = (graph?.nodes ?? []).filter((n: any) => degree[n.id] && !n.generic).sort((a: any, b: any) => degree[b.id] - degree[a.id]);
-const top = new Set(nodes.slice(0, 30).map((n: any) => n.id));
+const top = new Set(nodes.slice(0, 24).map((n: any) => n.id));
 const plot = graph ? {
   nodes: nodes.filter((n: any) => top.has(n.id)).map((n: any) => ({ id: n.id, name: n.name, desc: n.desc, d: degree[n.id] })),
   edges: graph.edges.filter((e: any) => top.has(e.s) && top.has(e.t)).map((e: any) => ({ s: e.s, t: e.t, rel: e.rel })),
@@ -52,7 +52,7 @@ for (const e of graph?.edges ?? []) {
 
     {plot && plot.nodes.length > 0 && <>
       <h3 style="margin-top:28px">本站的知識圖譜</h3>
-      <p class="note">圈越大代表關係越多。這裡只畫關係最多的 {plot.nodes.length} 個概念；想看某個概念的所有關係，用下面的選單。</p>
+      <p class="note">圈越大代表關係越多。這裡只畫關係最多的 {plot.nodes.length} 個概念，名字只標前幾個，其他的點一下圈圈就會出現；想看某個概念的所有關係，用下面的選單。</p>
       <div class="plot" id="plotGraph" data-h="520" role="img" aria-label="本站概念之間的關係圖"></div>
       <label class="note" for="glPick" style="display:block;margin:18px 0 6px">選一個概念，看它跟誰有關係</label>
       <select id="glPick" class="search" style="max-width:360px">
@@ -95,8 +95,8 @@ for (const e of graph?.edges ?? []) {
     plot.nodes.forEach((n: any, i: number) => { idx[n.id] = i; });
     const P = plot.nodes.map((_: any, i: number) => [Math.cos(2 * Math.PI * i / N), Math.sin(2 * Math.PI * i / N)]);
     const E = plot.edges.map((e: any) => [idx[e.s], idx[e.t]]);
-    const k = 1.6 / Math.sqrt(N);
-    for (let it = 0, t = 0.12; it < 300; it++, t *= 0.99) {
+    const k = 2.6 / Math.sqrt(N);
+    for (let it = 0, t = 0.2; it < 500; it++, t *= 0.992) {
       const D = P.map(() => [0, 0]);
       for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
         const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.hypot(dx, dy) || 0.01, f = k * k / d;
@@ -108,7 +108,7 @@ for (const e of graph?.edges ?? []) {
       }
       for (let i = 0; i < N; i++) {
         const d = Math.hypot(D[i][0], D[i][1]) || 1, s = Math.min(d, t) / d;
-        P[i][0] += D[i][0] * s - P[i][0] * 0.01; P[i][1] += D[i][1] * s - P[i][1] * 0.01;
+        P[i][0] += D[i][0] * s - P[i][0] * 0.03; P[i][1] += D[i][1] * s - P[i][1] * 0.03;
       }
     }
     const el = document.getElementById('plotGraph')!;
@@ -124,10 +124,11 @@ for (const e of graph?.edges ?? []) {
           line: { color: 'rgba(127,143,217,.45)', width: 1.5 } },
         { type: 'scatter', mode: 'markers+text', showlegend: false,
           x: P.map((p: number[]) => p[0]), y: P.map((p: number[]) => p[1]),
-          text: plot.nodes.map((n: any) => n.name), textposition: 'top center',
+          // 只標出關係最多的幾個，其他的點一下或滑過去才顯示名字，字才不會疊在一起
+          text: plot.nodes.map((n: any, i: number) => i < (narrow ? 8 : 14) ? n.name.replace(/（.*?）/, '') : ''), textposition: 'top center',
           textfont: { size: narrow ? 11 : 13, color: ink },
-          customdata: plot.nodes.map((n: any) => [n.desc || '', n.d]),
-          hovertemplate: '%{text}<br>%{customdata[0]}<br>%{customdata[1]} 條關係<extra></extra>',
+          customdata: plot.nodes.map((n: any) => [n.desc || '', n.d, n.name]),
+          hovertemplate: '%{customdata[2]}<br>%{customdata[0]}<br>%{customdata[1]} 條關係<extra></extra>',
           marker: { size: plot.nodes.map((n: any) => 12 + 22 * Math.sqrt(n.d / maxD)),
                     color: plot.nodes.map((n: any) => n.d >= maxD / 2 ? '#4655d8' : '#9b8cff'),
                     line: { color: '#fff', width: 2 }, opacity: 0.92 } },
