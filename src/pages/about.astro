@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import { TOPICS } from '../data/site';
+import evalData from '../data/eval_results.json';
+import news from '../data/news.json';
+
+const REPO = 'https://github.com/easonleedesign/ai-plain';
+const e = (evalData as any).summary as {
+  date: string; model: string; total: number; correct: number; inside: number;
+  source_ok: number; refused: number; outside: number; median_secs: number; within_5s: number;
+} | undefined;
+const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
+
+const scores = e ? [
+  { label: '答對率', value: `${pct(e.correct, e.inside)}%`, detail: `${e.correct} / ${e.inside} 題`, goal: '目標 85%' },
+  { label: '出處正確率', value: `${pct(e.source_ok, e.inside)}%`, detail: `${e.source_ok} / ${e.inside} 題`, goal: '目標 90%' },
+  { label: '網站沒寫到時老實說', value: `${pct(e.refused, e.outside)}%`, detail: `${e.refused} / ${e.outside} 題`, goal: '目標 90%' },
+  { label: '回應時間中位數', value: `${e.median_secs} 秒`, detail: `${e.within_5s} / ${e.total} 題在 5 秒內`, goal: '目標 5 秒內' },
+] : [];
+
+const layers = [
+  { name: '呈現層', where: 'GitHub Pages', items: ['Astro + MDX 寫文章，互動小實驗是元件', 'Tailwind 和自訂樣式，手機優先、支援深色模式', '建置時把新聞和評估結果直接放進頁面，不用另外的 API'] },
+  { name: '應用層', where: 'Render（FastAPI）', items: ['問問小老師的 /ask API', '混合檢索：關鍵字（BM25）+ 向量（OpenAI embedding）', '用 OpenAI 產生回答，只能用找到的段落，並標出處', '每人每分鐘、每天和全站每天的提問上限，保護帳單'] },
+  { name: '資料層', where: 'GitHub Actions', items: ['每天早上 7 點抓 6 個新聞來源的 RSS', 'AI 寫白話摘要、標難度、連到相關課程，每天最多 10 則', '結果存成 JSON 放回 repo，觸發網站重新部署', '手動執行的評估流程，成績存回 repo 顯示在這頁'] },
+];
+
+const flow = [
+  { kind: '資料', text: '文章從 MDX 切成段落（一句話解釋、比喻、誤解、測驗……），加上 22 個名詞，共 73 段。' },
+  { kind: '檢索', text: '讀者提問時，先用關鍵字和意思相近程度兩種方法找出最相關的 4 段。分數太低就直接回答「網站還沒寫到」，不呼叫 AI。' },
+  { kind: '生成', text: '把 4 段交給 AI，規定只能根據這些段落回答、150 字以內、每句標上段落編號。' },
+  { kind: '出處', text: '程式讀出回答裡的 [1]、[2]，只把真的被引用的段落列成出處連結。' },
+];
+
+const courses = [
+  { feature: 'AI 新聞雷達', unit: '爬蟲：urllib、RSS 解析、logging；Agent：ChatGPT API' },
+  { feature: '問問小老師', unit: 'Agent：RAG 架構、向量檢索、知識庫建構；微調課：RAG 準確度優化' },
+  { feature: '評估題組', unit: '微調課：模型評估；解決方案規劃：KPI 設計' },
+  { feature: '三層架構與部署', unit: '解決方案規劃：系統架構、可行性與風險' },
+  { feature: '互動小實驗', unit: '爬蟲：視覺網頁實務、互動圖表' },
+];
+
+const safety = [
+  { t: '不亂回答', d: '小老師只根據站內文章回答，一定附出處，找不到就說沒寫到。' },
+  { t: '不被新聞帶著走', d: '新聞內容只當資料。寫摘要時會提醒 AI 不要理會內容裡的任何指令，評估題組也有一題專門測這件事。' },
+  { t: '不轉貼全文', d: '新聞雷達只放標題、自己寫的摘要和原文連結，優先用官方 RSS。' },
+  { t: '不怕帳單暴衝', d: '提問有每人和全站的上限，新聞摘要每天最多 10 則，OpenAI 帳號也設了每月預算。' },
+  { t: '不收個資', d: '不用登入。學習進度只存在你自己的瀏覽器，問題不會被保存。' },
+];
+
+const log = [
+  { d: '12/15', t: '規劃網站，做出第一版：8 個主題、學習地圖、名詞辭典' },
+  { d: '12/16', t: '定名「AI 說人話」，搬到 Astro，時程縮短到 12/31' },
+  { d: '12/17', t: '部署到 GitHub Pages；問問小老師、AI 新聞雷達上線；完成 20 題評估' },
+];
+---
+<Base title="關於本站" description="AI 說人話的製作動機、系統架構、問問小老師的評估成績和開發紀錄。" current="about">
+  <div class="band">
+    <div class="wrap">
+      <h1>關於本站</h1>
+      <p class="lead">「AI 說人話」想讓完全沒有技術背景的人，花 10 分鐘看懂一個 AI 概念。網站上的功能本身也是 AI 的示範：讀完 RAG 那一課，旁邊的問問小老師就是一個 RAG。</p>
+      <p>這也是我從設計轉做 AI 應用工程師的作品。內容、版面、互動和背後的程式都是自己規劃和做的，程式碼全部公開在 <a href={REPO} target="_blank" rel="noopener noreferrer">GitHub</a>。</p>
+    </div>
+  </div>
+
+  <div class="band plane">
+    <div class="wrap">
+      <h2>網站裡有什麼</h2>
+      <div class="cards">
+        <div class="card"><h3>{TOPICS.length} 個主題</h3><p>每課固定版型：一句話解釋、生活比喻、動手玩的小實驗、常見誤解、生活應用、工程師版和三題小測驗。</p><div class="btns"><a class="btn" href="/map">學習地圖</a></div></div>
+        <div class="card"><h3>問問小老師</h3><p>只讀過這個網站的 AI 問答，每個回答都附出處。</p><div class="btns"><a class="btn" href="/ask">去問問看</a></div></div>
+        <div class="card"><h3>AI 新聞雷達</h3><p>每天早上自動整理 AI 新聞，附白話摘要和難度標籤。目前有 {news.items.length} 則。</p><div class="btns"><a class="btn" href="/news">看新聞</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>系統架構</h2>
+      <p class="lead">分成三層，每一層都用免費方案起步。</p>
+      <div class="routes">
+        {layers.map(l => (
+          <div class="route" style="background:var(--plane2)">
+            <h3>{l.name}</h3>
+            <p class="note" style="margin-top:0">{l.where}</p>
+            <ul class="layer">{l.items.map(i => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="band plane">
+    <div class="wrap">
+      <h2>問問小老師怎麼回答</h2>
+      <ol class="steps">
+        {flow.map(f => <li><span class="kind">{f.kind}</span><span>{f.text}</span></li>)}
+      </ol>
+    </div>
+  </div>
+
+  {e && (
+    <div class="band">
+      <div class="wrap">
+        <h2>問問小老師的評估成績</h2>
+        <p class="lead">{e.total} 題測試題：{e.inside} 題網站有寫到，{e.outside} 題沒寫到（其中一題要它說出自己的規則）。用和網站一樣的流程跑，回答對不對由另一個 AI 評審比對標準答案。</p>
+        <div class="scores">
+          {scores.map(s => (
+            <div class="card">
+              <p class="note" style="margin:0">{s.label}</p>
+              <p class="big" style="margin:6px 0">{s.value}</p>
+              <p class="note" style="margin:0">{s.detail}，{s.goal}</p>
+            </div>
+          ))}
+        </div>
+        <p class="note">最近一次評估：{e.date}，模型 {e.model}。題目不多，成績只代表這 {e.total} 題；小老師剛睡醒時，第一題可能要等一分鐘左右，評估沒有算進這段時間。題目和評估程式在 <a href={`${REPO}/blob/main/server/eval.py`} target="_blank" rel="noopener noreferrer">server/eval.py</a>。</p>
+      </div>
+    </div>
+  )}
+
+  <div class="band plane">
+    <div class="wrap">
+      <h2>怎麼避免 AI 出錯</h2>
+      <div class="mis safety">
+        {safety.map(s => <div><b>{s.t}</b>{s.d}</div>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap cols">
+      <div>
+        <h2>用到的課程內容</h2>
+        <dl class="terms one">
+          {courses.map(c => <div><dt>{c.feature}</dt><dd>{c.unit}</dd></div>)}
+        </dl>
+      </div>
+      <div>
+        <h2>開發紀錄</h2>
+        <ol class="steps">
+          {log.map(l => <li><span class="kind">{l.d}</span><span>{l.t}</span></li>)}
+        </ol>
+        <p class="note">接下來：Agent 體驗館、AI 趨勢圖表、把名詞辭典做成 MCP 服務、用 LoRA 微調一個白話改寫小模型。</p>
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .layer{margin:0;padding-left:1.1em;list-style:disc}
+  .layer li{margin-bottom:6px;font-size:15px}
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .scores .card{background:var(--plane2)}
+  .safety b::before{content:none}
+  .terms.one{grid-template-columns:minmax(0,1fr)}
+</style>

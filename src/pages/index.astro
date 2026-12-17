@@ -2,6 +2,12 @@
 import Base from '../layouts/Base.astro';
 import HeroPhone from '../components/HeroPhone.astro';
 import { TOPICS, ROUTES, COMING, bySlug } from '../data/site';
+import news from '../data/news.json';
+
+// 首頁放最新 3 則有白話摘要的新聞
+const latest = (news.items as { title: string; title_zh: string; summary: string; level: string | null; source: string; url: string; ai_summary: boolean }[])
+  .filter(i => i.ai_summary && /^https?:\/\//.test(i.url))
+  .slice(0, 3);
 ---
 <Base title="AI 說人話" description="用一般人聽得懂的方式解釋 AI 技術與應用：一句話解釋、生活比喻、動手玩的小實驗。" current="home">
   <div class="band">
@@ -20,6 +26,25 @@ import { TOPICS, ROUTES, COMING, bySlug } from '../data/site';
       </figure>
     </div>
   </div>
+
+  {latest.length > 0 && (
+    <div class="band plane2">
+      <div class="wrap">
+        <h2>今日 AI 新聞</h2>
+        <p class="lead">每天早上 7 點更新，用白話講重點。</p>
+        <div class="topics">
+          {latest.map(n => (
+            <a class="topic" href={n.url} target="_blank" rel="noopener noreferrer nofollow" style="background:var(--bg)">
+              <h3 style="display:block;line-height:1.4">{n.title_zh || n.title}</h3>
+              <p>{n.summary}</p>
+              <span class="note" style="margin-top:auto">{n.level ? `${n.level}・` : ''}{n.source}・看原文</span>
+            </a>
+          ))}
+        </div>
+        <div class="btns"><a class="btn" href="/news">看更多新聞</a></div>
+      </div>
+    </div>
+  )}
 
   <div class="band plane">
     <div class="wrap">
