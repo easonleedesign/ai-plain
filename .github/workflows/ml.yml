@@ -1,0 +1,58 @@
+# 白話改寫模型（手冊第 9 項）：手動執行（Actions 頁面 > 白話改寫模型 > Run workflow）。
+# dataset：產生 600 組訓練資料並檢查，約 140 次 API 呼叫，不到 1 美元。
+# evaluate：用 LLM 評審比較三種做法（需要先把 Colab 產生的 ml/results/predictions.jsonl 放進 repo）。
+# judge-check：先確認評審分得出好壞（用資料集裡的好、差兩個版本打分），約 60 次 API 呼叫。
+name: 白話改寫模型
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'dataset＝產生資料集；evaluate＝評估三種做法；judge-check＝檢查評審準不準'
+        type: choice
+        options: [dataset, evaluate, judge-check]
+        default: dataset
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r ml/requirements.txt
+      - name: 產生並檢查資料集
+        if: inputs.task == 'dataset'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
+        run: |
+          python ml/make_dataset.py
+          python ml/check_dataset.py || echo "::warning::資料集檢查有必須修的問題，請看 ml/data/check_report.md"
+          cp ml/data/preference_pairs.json src/data/preference_pairs.json
+      - name: 評估
+        if: inputs.task != 'dataset'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
+        run: |
+          python ml/evaluate.py ${{ inputs.task == 'judge-check' && '--judge-check' || '' }}
+          if [ -f ml/results/eval_summary.json ]; then cp ml/results/eval_summary.json src/data/rewrite_eval.json; fi
+          if [ -f ml/results/judge_check.json ]; then cp ml/results/judge_check.json src/data/rewrite_judge_check.json; fi
+      - name: 存回 repo（推到 main 後啟動部署）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in ml/data ml/results src/data; do if [ -e "$p" ]; then git add "$p"; fi; done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "ml: ${{ inputs.task }}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

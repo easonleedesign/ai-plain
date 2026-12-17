@@ -1,0 +1,3 @@
+# 9-1 產生和檢查資料集、9-3 評估（在 GitHub Actions 跑）。訓練用的套件在 train_lora.ipynb 第一格安裝。
+openai>=2
+opencc>=1.1.9
