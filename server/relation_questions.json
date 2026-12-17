@@ -1,0 +1,18 @@
+[
+ {"q": "RAG 和幻覺有什麼關係？", "expect": ["rag", "hallucination"], "key": "RAG 讓 AI 先找資料再根據資料回答，是減少幻覺的方法之一；但資料找錯或過時，答案一樣會錯。"},
+ {"q": "Token 和上下文視窗有什麼關係？", "expect": ["token"], "key": "上下文視窗是 AI 一次能看的 token 上限（輸入加輸出），超過的部分它就看不到。"},
+ {"q": "LLM 和 Token 有什麼關係？", "expect": ["llm", "token"], "key": "LLM 以 token 為單位處理文字，一次預測下一個 token；長度和費用也用 token 計算。"},
+ {"q": "RAG 和上下文視窗有什麼關係？", "expect": ["rag", "token"], "key": "上下文視窗有上限，資料太多放不下；RAG 只放相關段落進去，但丟太多無關資料反而會變差。"},
+ {"q": "Temperature 和幻覺有什麼關係？", "expect": ["llm", "hallucination"], "key": "Temperature 調高回答更多變、也更容易怪怪的；降低 temperature 是減少幻覺的方法之一。"},
+ {"q": "深度學習和 LLM 是什麼關係？", "expect": ["what-is-ai", "llm"], "key": "LLM 是深度學習的一種，用多層神經網路從大量文字學出來。"},
+ {"q": "AI Agent 和 Function Calling 有什麼關係？", "expect": ["agent"], "key": "Agent 靠 function calling 決定要呼叫哪個工具、帶什麼參數，由程式真正執行後再把結果交回模型。"},
+ {"q": "MCP 和 AI Agent 有什麼關係？", "expect": ["agent"], "key": "MCP 是讓 AI 接上各種工具和資料的共通規格，像 USB-C；Agent 透過它使用工具。"},
+ {"q": "深偽和 AI 詐騙有什麼關係？", "expect": ["ai-scam"], "key": "深偽用 AI 合成假的臉和聲音，詐騙會用它假冒家人或老闆；要用原本的管道再確認。"},
+ {"q": "提示詞注入跟 AI Agent 有什麼關係？", "expect": ["prompt", "agent"], "key": "提示詞注入是外部資料夾帶「忽略前面指示」之類的內容；Agent 會讀外部資料、用工具，所以要限制權限、危險動作讓人確認。"},
+ {"q": "RLHF 和 LLM 有什麼關係？", "expect": ["llm", "rlhf"], "key": "LLM 訓練的最後一段常用 RLHF：請人比較回答，再用人的選擇調整回答方式。"},
+ {"q": "LoRA 和微調有什麼關係？", "expect": ["fine-tune"], "key": "LoRA 是一種省資源的微調方法，原模型不動，只訓練一小塊外掛。"},
+ {"q": "微調和 RAG 有什麼不同、要怎麼選？", "expect": ["fine-tune", "rag"], "key": "微調擅長改變做事方式和風格；要用最新或內部資料，RAG 比較可靠也比較便宜。"},
+ {"q": "機器學習和過擬合有什麼關係？", "expect": ["what-is-ai"], "key": "過擬合是模型只記住訓練資料、遇到新資料就失準，所以要用沒看過的資料測試。"},
+ {"q": "Embedding 和 RAG 有什麼關係？", "expect": ["rag"], "key": "RAG 會把文件和問題都轉成向量（embedding），用意思接近程度找出相關段落。"},
+ {"q": "DPO 和 RLHF 有什麼關係？", "expect": ["rlhf"], "key": "DPO 是簡化的做法，直接用「選了哪個、沒選哪個」的偏好資料訓練，不需要獎勵模型和強化學習。"}
+]

@@ -3,6 +3,7 @@
 用法（在 server 資料夾執行）：
   python eval.py           只測檢索，不花錢：看最相關的段落是不是來自正確的那一課
   python eval.py --full    走完整流程（和網站一樣），需要 OPENAI_API_KEY，約 40 次 API 呼叫
+  python eval.py --relations  GraphRAG 比較：16 題關係問題，一般 RAG 和 GraphRAG 各答一次（需要先建圖）
 
 完整評估的四個指標（目標寫在規劃書第 7 節）：
   答對率      回答的意思和標準答案一致，由 AI 評審判斷（目標 85%）
@@ -86,5 +87,49 @@ def full() -> None:
     RESULTS.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def relations() -> None:
+    """GraphRAG 比較：16 題「A 和 B 有什麼關係」，一般 RAG 和 GraphRAG 各答一次，同一位評審判斷。約 70 次 API 呼叫。"""
+    import graphrag
+    if not app.get_client():
+        sys.exit("需要 OPENAI_API_KEY。")
+    if not graphrag.graph():
+        sys.exit("還沒有知識圖譜，先跑 python graphrag.py --build")
+    items = json.loads((HERE / "relation_questions.json").read_text(encoding="utf-8"))
+    rows = []
+    for item in items:
+        row = {"q": item["q"], "expect": item["expect"]}
+        for mode in ("rag", "graph"):
+            t0 = time.time()
+            res = (graphrag.answer_graph(item["q"], app) if mode == "graph" else None) or app.answer_question(item["q"])
+            srcs = [s["slug"] for s in res["sources"]]
+            row[mode] = {
+                "answer": res["answer"], "sources": srcs, "secs": round(time.time() - t0, 1),
+                "used_graph": res.get("mode") == "graph",
+                "coverage": round(sum(e in srcs for e in item["expect"]) / len(item["expect"]), 2),
+                "correct": bool(res["found"]) and judge(item["q"], item["key"], res["answer"]),
+                "path": res.get("path", [])[:6],
+            }
+        rows.append(row)
+        print(f"{'✓' if row['rag']['correct'] else '✗'} RAG  {'✓' if row['graph']['correct'] else '✗'} Graph  {item['q']}")
+    g = graphrag.graph()
+    summary = {"date": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d"), "model": app.OPENAI_MODEL,
+               "total": len(rows), "nodes": len(g["nodes"]), "edges": len(g["edges"])}
+    for mode in ("rag", "graph"):
+        summary[mode] = {
+            "correct": sum(r[mode]["correct"] for r in rows),
+            "coverage": round(sum(r[mode]["coverage"] for r in rows) / len(rows), 2),
+            "median_secs": sorted(r[mode]["secs"] for r in rows)[len(rows) // 2],
+        }
+    summary["graph_used"] = sum(r["graph"]["used_graph"] for r in rows)
+    print(json.dumps(summary, ensure_ascii=False))
+    (HERE.parent / "src" / "data" / "graphrag_eval.json").write_text(
+        json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    full() if "--full" in sys.argv else retrieval_only()
+    if "--relations" in sys.argv:
+        relations()
+    elif "--full" in sys.argv:
+        full()
+    else:
+        retrieval_only()

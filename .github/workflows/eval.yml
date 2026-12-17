@@ -1,5 +1,6 @@
 # 評估題組：手動執行（Actions 頁面 > Evaluate 問問小老師 > Run workflow），選要評估哪一個。
-# ask：問問小老師 20 題，約 40 次 API 呼叫。agent：Agent 體驗館 10 個情境，約 30 次 API 呼叫。都不到 0.05 美元。
+# ask：問問小老師 20 題，約 40 次 API 呼叫。agent：Agent 體驗館 10 個情境，約 30 次 API 呼叫。
+# graphrag：建知識圖譜（約 10 次）＋ 16 題關係問題比較一般 RAG 和 GraphRAG（約 70 次）。都不到 0.5 美元。
 # 結果存回 src/data/eval_results.json，推回 main 之後網站會自動重新部署，關於本站頁就會顯示新成績。
 name: Evaluate 問問小老師
 
@@ -7,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: '要評估哪一個：ask＝問問小老師 20 題；agent＝Agent 體驗館 10 個情境'
+        description: '要評估哪一個：ask＝問問小老師 20 題；agent＝Agent 體驗館 10 個情境；graphrag＝建知識圖譜並和一般 RAG 比較'
         type: choice
-        options: [ask, agent]
+        options: [ask, agent, graphrag]
         default: ask
 
 permissions:
@@ -42,6 +43,16 @@ jobs:
           python build_index.py
           python test_agent.py
           python agent_eval.py
+      - name: 建知識圖譜，比較一般 RAG 和 GraphRAG
+        if: inputs.target == 'graphrag'
+        working-directory: server
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
+        run: |
+          python build_index.py
+          python graphrag.py --build
+          python eval.py --relations
       - name: 把結果存回 repo（推到 main 會觸發部署）
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,7 +60,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/eval_results.json
-          if [ -f src/data/agent_eval.json ]; then git add src/data/agent_eval.json; fi
+          for f in src/data/agent_eval.json src/data/graphrag_eval.json src/data/graph.json server/data/graph.json server/data/chunks.json server/data/site_data.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "eval: 更新評估結果（${{ inputs.target }}）"
           git pull --rebase origin main

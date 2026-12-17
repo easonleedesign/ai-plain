@@ -25,6 +25,7 @@ import json
 import math
 import os
 import re
+import sys
 import time
 from collections import Counter, defaultdict, deque
 from pathlib import Path
@@ -34,6 +35,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+
+try:
+    from . import graphrag  # uvicorn server.app:app
+except ImportError:
+    import graphrag  # 在 server 資料夾執行
 
 DATA = Path(__file__).resolve().parent / "data" / "chunks.json"
 CHUNKS: list[dict] = json.loads(DATA.read_text(encoding="utf-8"))
@@ -244,12 +250,13 @@ agent_count = {"day": "", "n": 0}
 
 class Ask(BaseModel):
     question: str = Field(min_length=2, max_length=200)
+    mode: str = Field(default="rag", pattern="^(rag|graph)$")   # graph＝GraphRAG（server/graphrag.py）
 
 
 @app.get("/health")
 def health():
     return {"ok": True, "chunks": len(CHUNKS), "ai": bool(get_client()), "model": OPENAI_MODEL,
-            "agent": True, "mcp": bool(mcp_server)}
+            "agent": True, "mcp": bool(mcp_server), "graph": bool(graphrag.graph())}
 
 
 @app.post("/agent")
@@ -275,6 +282,13 @@ def agent(body: Ask, request: Request):
 def ask(body: Ask, request: Request):
     question = body.question.strip()
     check_limits(client_ip(request))
+    if body.mode == "graph" and get_client():
+        try:
+            res = graphrag.answer_graph(question, sys.modules[__name__])
+            if res:
+                return res
+        except Exception as e:  # 圖出問題就退回一般 RAG
+            print("graphrag failed:", type(e).__name__, e)
     return answer_question(question)
 
 
