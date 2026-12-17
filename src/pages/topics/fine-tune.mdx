@@ -1,0 +1,81 @@
+---
+layout: ../../layouts/Topic.astro
+slug: fine-tune
+title: 我怎麼微調一個白話模型
+kicker: 進階・實作紀錄
+oneliner: 微調就是拿幾百組範例，給一個小模型做「職前訓練」，讓它把一件事做得又快又穩。這頁記錄我怎麼教一個小模型把專業說明改寫成白話。
+quiz:
+  - q: 微調最適合解決哪一種問題？
+    o: ["讓模型知道今天的新聞", "讓模型穩定用某種固定的風格或格式做事", "讓模型不需要電腦就能跑"]
+    a: 1
+    w: 微調擅長教「做事的方式」。最新的資料比較適合用 RAG 給它看。
+  - q: LoRA 為什麼比較省？
+    o: ["它把模型刪掉一半", "它不改原模型，只訓練一小塊外掛", "它不需要任何訓練資料"]
+    a: 1
+    w: 原模型凍結不動，只訓練不到 1% 的參數，免費的 GPU 也跑得動。
+  - q: 為什麼要留一部分資料「訓練時不給模型看」？
+    o: ["檔案太大放不下", "考試要用沒看過的題目，才知道它是真的學會還是背答案", "沒有特別原因"]
+    a: 1
+    w: 用看過的題目考，分數會好看但不準。
+refs:
+  - label: "Hu et al., 2021, LoRA: Low-Rank Adaptation of Large Language Models"
+    href: https://arxiv.org/abs/2106.09685
+  - label: "Dettmers et al., 2023, QLoRA: Efficient Finetuning of Quantized LLMs"
+    href: https://arxiv.org/abs/2305.14314
+  - label: "Zheng et al., 2023, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+    href: https://arxiv.org/abs/2306.05685
+  - label: "本站的訓練程式、資料和評估工具（GitHub）"
+    href: https://github.com/easonleedesign/ai-plain/tree/main/ml
+---
+import RewriteResults from '../../components/demos/RewriteResults.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+import Band from '../../components/Band.astro';
+
+<Analogy title="交代 SOP，還是帶新人實習" miss="新人實習完會真的「懂」。模型微調後只是更習慣某種寫法，它不會因此多知道事實；原文寫錯，它也會照著改寫錯的內容。">
+
+想讓新同事寫出好懂的文案，有兩種方法。
+
+第一種是寫一份很仔細的 SOP（提示詞），每次交代工作都附上。快、不用花錢，但每次都要講一遍，而且他偶爾還是會忘。
+
+第二種是帶他實習：給他看幾百份「改之前、改之後」的範例，練到變成習慣。花一點時間，但之後只要說「改成白話」，他就知道要怎麼做。微調就是第二種。
+
+</Analogy>
+
+<Band title="我做了哪幾步">
+
+<ol class="steps">
+  <li><span class="kind">資料</span><span>請大模型寫 600 組「專業說明 → 白話」範例，主題涵蓋 70 個 AI 名詞和 6 種文件（新聞稿、論文摘要、產品規格…）。用程式檢查重複、長度和簡體字，再抽 50 組由人看過。</span></li>
+  <li><span class="kind">切分</span><span>480 組訓練、60 組在訓練中檢查、60 組留到最後考試，三份完全不重疊。</span></li>
+  <li><span class="kind tool">訓練</span><span>在 Google Colab 免費的 T4 GPU 上，用 4-bit 載入一個約 2B 的開源小模型，只訓練 LoRA 小外掛。</span></li>
+  <li><span class="kind tool">評估</span><span>同一份考卷給三種做法：原模型、原模型加上很仔細的提示詞、微調後的模型。由另一個大模型當評審打分，再算長度和句子長短。</span></li>
+  <li><span class="kind ask">決定</span><span>比較分數和成本，決定值不值得把小模型放上網站。</span></li>
+</ol>
+
+</Band>
+
+<RewriteResults />
+
+<Misconceptions items={[
+  { wrong: '微調可以讓模型學會新知識', right: '微調比較會改「風格和做法」。要它知道最新或公司內部的資料，用 RAG 比較可靠也比較便宜。' },
+  { wrong: '一定要先微調才能用', right: '先試好的提示詞。很多時候提示詞就夠了；提示詞做不到、或要大量便宜地跑，才值得微調。' },
+  { wrong: '資料越多越好', right: '品質比數量重要。幾百組乾淨、一致的範例，常比幾萬組亂七八糟的資料有用。' }
+]} />
+
+<Uses items={[
+  { t: '固定格式的報告', d: '每天的客服紀錄自動整理成同一種格式。' },
+  { t: '品牌語氣', d: '讓文案一律用公司的說話方式，不用每次附上一長串規則。' },
+  { t: '便宜又快的小模型', d: '大模型示範、小模型學起來，之後用小模型處理大量重複的工作。' }
+]} />
+
+<Engineer>
+
+- 資料：`ml/make_dataset.py` 產生 JSONL，格式 `{"instruction","input","output"}`；`ml/check_dataset.py` 檢查完全重複、3-gram Jaccard ≥ 0.8 的近似重複、長度分布和 OpenCC s2tw 找到的簡體字，並輸出 50 筆人工審查清單。
+- 訓練：`ml/train_lora.ipynb`，transformers + PEFT，bitsandbytes NF4 4-bit（QLoRA 的做法），r=16、alpha=32，只對回答部分算 loss（題目的 label 設成 -100），T4 用 fp16。
+- 比較：同一個模型用 `disable_adapter()` 暫時拔掉 LoRA，就能在同一份記憶體裡比較原模型和微調後的模型。
+- 評估：`ml/evaluate.py` 用 LLM-as-a-judge，同一題的版本一起給評審、順序打亂、不標名字，減少位置偏差和自我偏好；先用一好一差的資料檢查評審分不分得出來。
+- 小心：評審也是模型，會偏好比較長或比較像自己寫法的答案；重要的結論要搭配人工抽查。
+
+</Engineer>

@@ -1,0 +1,65 @@
+---
+layout: ../../layouts/Topic.astro
+slug: rlhf
+title: RLHF：用人的喜好教 AI
+oneliner: RLHF 就是請很多人比較 AI 的兩個回答、選出比較好的那個，再用這些選擇訓練 AI，讓它越來越會講人想聽、看得懂的話。
+quiz:
+  - q: RLHF 裡的「人類回饋」通常長什麼樣子？
+    o: ["人直接改寫 AI 的程式碼", "人比較兩個回答，選比較好的那個", "人幫 AI 上網查資料"]
+    a: 1
+    w: 比較兩個答案比直接打分數容易，也比較一致。
+  - q: DPO 和傳統 RLHF 最大的差別是？
+    o: ["DPO 不需要人類偏好資料", "DPO 直接用「選了哪個、沒選哪個」來訓練，不用另外訓練一個打分模型", "DPO 只能用在圖片"]
+    a: 1
+    w: DPO 把流程簡化了，但一樣需要偏好資料。
+  - q: 如果標註的人偏好「越長越好」，訓練出來的 AI 可能會？
+    o: ["回答變得囉嗦", "回答變得更正確", "完全沒有影響"]
+    a: 0
+    w: AI 會學到標註者的偏好，包括不好的偏好。所以標註規則很重要。
+refs:
+  - label: "Ouyang et al., 2022, Training language models to follow instructions with human feedback"
+    href: https://arxiv.org/abs/2203.02155
+  - label: "Rafailov et al., 2023, Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    href: https://arxiv.org/abs/2305.18290
+  - label: "Christiano et al., 2017, Deep Reinforcement Learning from Human Preferences"
+    href: https://arxiv.org/abs/1706.03741
+---
+import PreferenceVote from '../../components/demos/PreferenceVote.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<PreferenceVote />
+
+<Analogy title="試吃會" miss="試吃的人吃得出鹹淡，但 AI 的回答對不對，標註的人不一定看得出來。所以 RLHF 會讓 AI 更討喜，不保證更正確，有時甚至會學到「講得很有自信」比較受歡迎。">
+
+新品上市前，食品公司會辦試吃會：同一道菜做兩種口味，請大家選比較喜歡的。
+
+廚師不需要每個人說出「好吃幾分」，只要知道大家比較常選哪一種，就知道配方該往哪個方向調。
+
+RLHF 也一樣：AI 寫兩個回答，人選比較好的，AI 再照著大家的選擇調整說話方式。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: 'RLHF 讓 AI 學會新知識', right: '它主要調整的是「怎麼回答」：語氣、長短、要不要拒絕、會不會亂講。知識大多是預訓練時學的。' },
+  { wrong: '人選的一定比較好', right: '標註的人會累、會有偏見，也可能偏好聽起來比較厲害但錯的答案。所以要有清楚的標註規則和抽查。' },
+  { wrong: '只有大公司做得到', right: '有了 DPO 這種方法，幾百到幾千筆偏好資料、一張免費 GPU，就能在小模型上做實驗。' }
+]} />
+
+<Uses items={[
+  { t: '聊天機器人的說話方式', d: '讓 ChatGPT、Claude 這類助理回答得清楚、有禮貌，該拒絕的會拒絕。' },
+  { t: '你按的讚和倒讚', d: '很多 AI 產品回答旁的讚、倒讚按鈕，就是在收集偏好資料。' },
+  { t: '本站的白話模型', d: '上面的投票資料可以再拿去訓練「我怎麼微調一個白話模型」裡的小模型。' }
+]} />
+
+<Engineer>
+
+- 傳統 RLHF 三步：先用範例做監督式微調（SFT）→ 用偏好配對訓練一個獎勵模型（reward model）→ 用強化學習（常見是 PPO）讓模型拿高分，同時用 KL 懲罰避免離原模型太遠。
+- DPO 省掉獎勵模型和強化學習，直接用 `(prompt, chosen, rejected)` 三元組計算損失：讓 chosen 的機率相對 rejected 提高，β 控制能離原模型多遠。
+- 上面的示範匯出的 JSONL 就是 DPO 格式，可以直接給 Hugging Face TRL 的 `DPOTrainer` 用。
+- 示範的配對來自本站白話改寫資料集的測試集：每題有一個好版本和一個刻意寫差（留著術語、太囉嗦、漏重點、比喻不貼切）的版本。
+- 常見問題：獎勵駭客（模型學會鑽打分規則的漏洞）、偏好長答案、標註者之間意見不一致。
+
+</Engineer>

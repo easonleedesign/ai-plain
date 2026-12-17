@@ -167,6 +167,8 @@ GOAL_TOPICS = [
     (r"提示|prompt|指令|怎麼問", "prompt"),
     (r"資料|文件|知識庫|rag|客服", "rag"),
     (r"agent|代理|自動|工具", "agent"),
+    (r"微調|fine.?tun|lora|訓練自己的|小模型", "fine-tune"),
+    (r"rlhf|dpo|偏好|對齊", "rlhf"),
     (r"錢|費用|計費|token", "token"),
     (r"錯|亂講|幻覺|可信", "hallucination"),
 ]

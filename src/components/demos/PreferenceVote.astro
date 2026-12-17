@@ -1,0 +1,109 @@
+---
+// RLHF／DPO 的「人類偏好」示範：同一段原文的兩個白話版本，讀者選比較好懂的。
+// 每一票存成 DPO 格式 {prompt, chosen, rejected}，只存在讀者自己的瀏覽器，可以匯出成 JSONL。
+// 配對來自 ml/data/preference_pairs.json（白話改寫資料集的 test 部分，一好一差）。
+const found = import.meta.glob('../../data/preference_pairs.json', { eager: true, import: 'default' });
+const pairs = (Object.values(found)[0] ?? []) as { id: number; prompt: string; good: string; bad: string; issue: string }[];
+---
+<div class="band plane">
+  <div class="wrap" id="pv">
+    <h2>動手試試：兩個版本，哪個比較好懂？</h2>
+    {pairs.length === 0 ? <p class="note">投票題目整理中。</p> : <>
+      <p>這就是 RLHF 裡「人類回饋」的樣子：同一段原文有兩種白話寫法，你選比較好懂的那個。你的每一票會存成一筆訓練資料。</p>
+      <p class="note" data-count aria-live="polite"></p>
+      <div class="card pv-src">
+        <p class="kicker2" style="margin:0">原文</p>
+        <p data-src style="margin:0"></p>
+      </div>
+      <div class="cards" style="margin-top:12px">
+        {[0, 1].map(i => (
+          <div class="card">
+            <p class="kicker2" style="margin:0">版本 {i === 0 ? 'A' : 'B'}</p>
+            <p data-opt={i} style="margin:0"></p>
+            <div class="btns"><button class="btn" type="button" data-pick={i}>{i === 0 ? 'A' : 'B'} 比較好懂</button></div>
+          </div>
+        ))}
+      </div>
+      <p class="verdict" data-verdict hidden></p>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn main" type="button" data-next hidden>下一題</button>
+        <button class="btn" type="button" data-export>下載我的投票（JSONL）</button>
+        <button class="btn" type="button" data-reset>清除我的投票</button>
+      </div>
+      <p class="note">投票只存在你這台裝置的瀏覽器，不會上傳。下載的檔案每行一筆 {'{"prompt","chosen","rejected"}'}，就是 DPO 訓練要的格式。</p>
+      <script type="application/json" data-pairs set:html={JSON.stringify(pairs).replace(/</g, '\\u003c')} />
+    </>}
+  </div>
+</div>
+<script>
+  type Pair = { id: number; prompt: string; good: string; bad: string; issue: string };
+  type Vote = { id: number; prompt: string; chosen: string; rejected: string; agree: boolean };
+  const KEY = 'ai-plain-dpo';
+  const INSTRUCTION = '把這段改寫成一般人看得懂的白話：\n\n';
+  const root = document.getElementById('pv');
+  const raw = root?.querySelector('[data-pairs]')?.textContent;
+  if (root && raw) {
+    const pairs: Pair[] = JSON.parse(raw);
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const load = (): Vote[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+    const save = (v: Vote[]) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* 無痕模式存不了也沒關係 */ } };
+    let votes = load(), cur: Pair | null = null, order: [string, string] = ['', ''];
+
+    const count = () => {
+      const agree = votes.filter(v => v.agree).length;
+      $('[data-count]').textContent = votes.length
+        ? `你已經投了 ${votes.length} 票，其中 ${agree} 票和資料集的標註一樣。`
+        : `共 ${pairs.length} 題，投幾題都可以。`;
+    };
+    const show = () => {
+      const left = pairs.filter(p => !votes.some(v => v.id === p.id));
+      const pool = left.length ? left : pairs;
+      cur = pool[Math.floor(Math.random() * pool.length)];
+      order = Math.random() < 0.5 ? [cur.good, cur.bad] : [cur.bad, cur.good];
+      $('[data-src]').textContent = cur.prompt;
+      root.querySelectorAll<HTMLElement>('[data-opt]').forEach(el => { el.textContent = order[Number(el.dataset.opt)]; });
+      root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach(b => { b.disabled = false; b.classList.remove('main'); });
+      $('[data-verdict]').hidden = true;
+      $('[data-next]').hidden = true;
+      count();
+    };
+    root.addEventListener('click', e => {
+      const t = e.target as HTMLElement;
+      const pick = t.closest<HTMLButtonElement>('[data-pick]');
+      if (pick && cur && !pick.disabled) {
+        const i = Number(pick.dataset.pick);
+        const chosen = order[i], rejected = order[1 - i];
+        const agree = chosen === cur.good;
+        votes = votes.filter(v => v.id !== cur!.id).concat({ id: cur.id, prompt: INSTRUCTION + cur.prompt, chosen, rejected, agree });
+        save(votes);
+        root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach(b => { b.disabled = true; });
+        pick.classList.add('main');
+        const v = $('[data-verdict]');
+        v.hidden = false;
+        v.className = 'verdict ' + (agree ? 'good' : 'bad');
+        v.textContent = agree
+          ? `你和資料集的標註一樣。另一個版本的問題是：${cur.issue}。`
+          : `資料集標註的是另一個版本比較好，它認為你選的這個「${cur.issue}」。不過偏好本來就因人而異，這也是 RLHF 難的地方。`;
+        $('[data-next]').hidden = false;
+        count();
+      }
+      if (t.closest('[data-next]')) show();
+      if (t.closest('[data-reset]')) { votes = []; save(votes); show(); }
+      if (t.closest('[data-export]')) {
+        if (!votes.length) { $('[data-count]').textContent = '還沒有投票，先選一題吧。'; return; }
+        const text = votes.map(({ prompt, chosen, rejected }) => JSON.stringify({ prompt, chosen, rejected })).join('\n') + '\n';
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: 'application/jsonl' }));
+        a.download = 'my-preferences.jsonl';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+    });
+    show();
+  }
+</script>
+<style>
+  .pv-src{border-left:4px solid #9b8cff}
+  [data-pick]:disabled{opacity:.6;cursor:default}
+  [data-pick].main:disabled{opacity:1}
+</style>

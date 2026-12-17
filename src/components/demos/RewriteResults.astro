@@ -1,0 +1,64 @@
+---
+// 白話改寫模型的實驗結果：資料集範例、評審準不準、三種做法比較、表現最差的幾題。
+// 資料由 GitHub Actions「白話改寫模型」產生；還沒跑的部分會顯示「整理中」。
+const one = (g: Record<string, unknown>) => Object.values(g)[0] as any;
+const pairs = one(import.meta.glob('../../data/preference_pairs.json', { eager: true, import: 'default' })) ?? [];
+const judge = one(import.meta.glob('../../data/rewrite_judge_check.json', { eager: true, import: 'default' }));
+const compare = one(import.meta.glob('../../data/rewrite_eval.json', { eager: true, import: 'default' }));
+const sample = pairs[0];
+const ORDER = ['base', 'base_prompt', 'lora'];
+const systems = compare ? ORDER.filter(k => compare.systems[k]).map(k => compare.systems[k]) : [];
+const pct = (x: number) => Math.round(x * 100);
+---
+<div class="band plane">
+  <div class="wrap">
+    <h2>實驗紀錄</h2>
+
+    <h3>1. 準備 600 組「原文 → 白話」</h3>
+    <p>每組都有原文和好的白話版本。480 組拿來訓練、60 組在訓練中檢查有沒有背答案、最後 60 組留到考試才用。</p>
+    {sample ? (
+      <div class="cards">
+        <div class="card"><p class="kicker2" style="margin:0">原文</p><p style="margin:0">{sample.prompt}</p></div>
+        <div class="card"><p class="kicker2" style="margin:0">白話</p><p style="margin:0">{sample.good}</p></div>
+      </div>
+    ) : <p class="note">資料整理中。</p>}
+
+    <h3 style="margin-top:28px">2. 先檢查評審</h3>
+    {judge ? <>
+      <p>評分交給另一個大模型當評審。先拿資料裡一好一差的版本給它打分，好版本拿到比較高分的比例是 <b>{pct(judge.good_wins)}%</b>（{judge.items} 題），所以它分得出好壞，可以拿來當評審。</p>
+      <div class="cards">
+        {['good', 'bad'].map(k => judge.systems[k] && (
+          <div class="card"><p class="kicker2" style="margin:0">{judge.systems[k].name}</p>
+            <p style="margin:0">白話程度 <b>{judge.systems[k].plain}</b>／5　正確性 <b>{judge.systems[k].correct}</b>／5</p></div>
+        ))}
+      </div>
+    </> : <p class="note">評審檢查整理中。</p>}
+
+    <h3 style="margin-top:28px">3. 三種做法比一比</h3>
+    {systems.length ? <>
+      <div class="table-wrap">
+        <table class="rr">
+          <thead><tr><th>做法</th><th>白話程度</th><th>正確性</th><th>平均字數</th><th>句子平均字數</th><th>每百字英文術語</th></tr></thead>
+          <tbody>{systems.map((s: any) => <tr><th>{s.name}</th><td>{s.plain}</td><td>{s.correct}</td><td>{s.length}</td><td>{s.sentence_length}</td><td>{s.jargon_per_100}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="note">{compare.items} 題 test 資料，評審 {compare.judge_model}，{compare.date}。白話程度和正確性是 1 到 5 分；句子越短、英文術語越少，通常越好讀。</p>
+      {compare.worst?.length > 0 && <details style="margin-top:12px">
+        <summary>{compare.worst_system}表現最差的 {Math.min(3, compare.worst.length)} 題</summary>
+        {compare.worst.slice(0, 3).map((w: any) => (
+          <div class="card" style="margin-top:10px">
+            <p style="margin:0"><b>原文</b>：{w.input}</p>
+            <p style="margin:0"><b>改寫</b>：{w.output}</p>
+            <p class="note" style="margin:0">白話 {w.plain}、正確 {w.correct}。評審說：{w.note}</p>
+          </div>
+        ))}
+      </details>}
+    </> : <p class="note">模型正在訓練，比較結果出來後會放在這裡：原模型、原模型加上寫得很仔細的提示詞、微調後的模型。</p>}
+  </div>
+</div>
+<style>
+  .table-wrap{overflow-x:auto}
+  table.rr{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface);border-radius:14px;overflow:hidden}
+  .rr th,.rr td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+  .rr td{font-variant-numeric:tabular-nums}
+</style>

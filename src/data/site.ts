@@ -10,13 +10,15 @@ export const TOPICS: Topic[] = [
   { slug: 'prompt', title: '提示詞', desc: '像交代新同事做事，講越清楚越好。', level: '核心', minutes: 7 },
   { slug: 'rag', title: 'RAG', desc: '讓 AI 先翻資料再回答，像開書考。', level: '進階', minutes: 8 },
   { slug: 'agent', title: 'AI Agent', desc: '會自己規劃、用工具，把事情做完的助理。', level: '進階', minutes: 8 },
-  { slug: 'ai-scam', title: '辨識 AI 詐騙', desc: '假聲音、假影片、假客服的六個訊號。', level: '生活', minutes: 6 }
+  { slug: 'ai-scam', title: '辨識 AI 詐騙', desc: '假聲音、假影片、假客服的六個訊號。', level: '生活', minutes: 6 },
+  { slug: 'fine-tune', title: '我怎麼微調一個白話模型', desc: '用 600 組範例給小模型做職前訓練的實作紀錄。', level: '進階', minutes: 9 },
+  { slug: 'rlhf', title: 'RLHF', desc: '請人比較兩個回答，用人的喜好教 AI 說話。', level: '進階', minutes: 7 }
 ];
 
 export const ROUTES = [
   { title: '5 分鐘懂 AI', who: '完全新手、想知道大家在講什麼', items: ['what-is-ai', 'llm', 'hallucination', 'ai-scam'] },
   { title: '想用 AI 幫忙工作', who: '上班族、主管、想提升效率的人', items: ['llm', 'prompt', 'hallucination', 'rag'] },
-  { title: '想當 AI 工程師', who: '學生、轉職者', items: ['what-is-ai', 'llm', 'token', 'rag', 'agent'] }
+  { title: '想當 AI 工程師', who: '學生、轉職者', items: ['what-is-ai', 'llm', 'token', 'rag', 'agent', 'fine-tune'] }
 ];
 
 // 問問小老師的後端網址（Render）。本機測試可以用環境變數 PUBLIC_ASK_API 換成別的網址。
@@ -25,7 +27,7 @@ export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API || 'https://ai-pl
 
 export const COMING = [
   ...(ASK_API ? [] : [{ title: '問問小老師', desc: '只根據本站文章回答的問答機器人，每個回答都附出處。' }]),
-  { title: '白話改寫模型', desc: '用微調訓練一個把專業說明翻成白話的小模型。' }
+  { title: 'GraphRAG', desc: '把文章裡的概念和關係畫成知識圖譜，回答「A 和 B 有什麼關係」這類問題。' }
 ];
 
 export const GLOSSARY: { term: string; plain: string; topic?: string }[] = [
@@ -47,9 +49,11 @@ export const GLOSSARY: { term: string; plain: string; topic?: string }[] = [
   { term: 'AI Agent', plain: '會自己規劃步驟、使用工具完成任務的 AI。', topic: 'agent' },
   { term: 'Function Calling', plain: 'AI 判斷要呼叫哪個工具、要帶什麼資料的能力。', topic: 'agent' },
   { term: 'MCP', plain: '讓 AI 接上各種工具和資料的共通規格，像 USB-C。', topic: 'agent' },
-  { term: '微調（Fine-tuning）', plain: '用特定資料再訓練模型，讓它在某件事上更拿手。' },
-  { term: 'LoRA', plain: '一種省資源的微調方法，不改整個模型，只加一小塊。' },
-  { term: 'RLHF', plain: '請人類幫回答打分數，再用分數訓練模型，讓回答更合人意。', topic: 'llm' },
+  { term: '微調（Fine-tuning）', plain: '用特定資料再訓練模型，讓它在某件事上更拿手。', topic: 'fine-tune' },
+  { term: 'LoRA', plain: '一種省資源的微調方法，不改整個模型，只加一小塊。', topic: 'fine-tune' },
+  { term: '量化（Quantization）', plain: '把模型裡的數字存得粗一點，檔案變小、跑得動，品質只掉一點點。', topic: 'fine-tune' },
+  { term: 'RLHF', plain: '請人類比較 AI 的兩個回答、選比較好的，再用這些選擇訓練模型。', topic: 'rlhf' },
+  { term: 'DPO', plain: '直接用「選了哪個、沒選哪個」訓練模型的方法，比 RLHF 簡單。', topic: 'rlhf' },
   { term: 'Deepfake（深偽）', plain: '用 AI 做出的假影片、假聲音或假照片。', topic: 'ai-scam' }
 ];
 

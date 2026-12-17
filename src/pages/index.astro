@@ -12,7 +12,7 @@ const latest = (news.items as Item[]).filter(i => i.ai_summary && /^https?:\/\//
 const ev = (evalData as any).summary as { correct: number; inside: number } | undefined;
 const correct = ev && ev.inside ? Math.round((ev.correct / ev.inside) * 100) : null;
 // 主題卡大小：第一個是入口，放大；其餘交錯
-const sizes = ['s-6 r-2 t-yellow', 's-3', 's-3', 's-3', 's-3 t-line', 's-4', 's-4 t-line', 's-4'];
+const sizes = ['s-6 r-2 t-yellow', 's-3', 's-3', 's-3', 's-3 t-line', 's-4', 's-4 t-line', 's-4', 's-6', 's-6 t-line'];
 const terms = GLOSSARY.slice(0, 6);
 import trendsData from '../data/trends.json';
 const hot = ((trendsData as any).trend?.ranking ?? []).slice(0, 3).map((r: any) => r.keyword);

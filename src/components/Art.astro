@@ -104,6 +104,17 @@ const line = 'stroke:#7f8fd9;stroke-opacity:.45;stroke-width:1.5;fill:none';
     <path d="M40 118 C72 116 90 104 116 108 S160 92 206 86" stroke="#9b8cff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round" />
     {[[104,90],[162,60],[206,34]].map(([x,y],i)=> <circle cx={x} cy={y} r={i===2?10:7} fill={i===2?S:S2} class={i%2?'pu2':'pu'} />)}
   </>}
+  {kind === 'fine-tune' && <>
+    <circle cx="104" cy="82" r="46" fill={S} class="fl" />
+    <g class="fl2"><rect x="146" y="36" width="44" height="44" rx="12" fill={S3} /><path d="M158 58 H178 M168 48 V68" stroke="#fff" stroke-width="4" stroke-linecap="round" /></g>
+    <path d="M140 66 L150 60" stroke="#4655d8" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" />
+    {[0,1,2,3,4].map(i=> <rect x={40+i*14} y={140-i*8-8} width="9" height={i*8+8} rx="3" fill={i===4?A:'#dde3f6'} />)}
+  </>}
+  {kind === 'rlhf' && <>
+    <g class="fl"><rect x="30" y="34" width="80" height="92" rx="18" fill="#fff" stroke="#c9d2f5" />{[0,1,2].map(i=> <rect x="44" y={54+i*16} width={i===2?32:52} height="7" rx="3.5" fill="#dde3f6" />)}</g>
+    <g class="fl2"><rect x="130" y="34" width="80" height="92" rx="18" fill="#fff" stroke="#4655d8" stroke-opacity=".5" stroke-width="2" />{[0,1,2].map(i=> <rect x="144" y={54+i*16} width={i===2?32:52} height="7" rx="3.5" fill={A} opacity={1-i*.25} />)}</g>
+    <circle cx="200" cy="40" r="16" fill={S2} class="pu" /><path d="M192 40 L198 46 L208 34" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </>}
   {kind === 'soon' && <>
     <circle cx="120" cy="80" r="40" fill="none" stroke="#b8a8ff" stroke-width="2" class="dash sp" />
     <polygon points="120,52 144,66 144,94 120,108 96,94 96,66" fill={S3} class="sp-r" />
