@@ -47,7 +47,7 @@ import Band from '../../components/Band.astro';
 <Band title="我做了哪幾步">
 
 <ol class="steps">
-  <li><span class="kind">資料</span><span>請大模型寫 600 組「專業說明 → 白話」範例，主題涵蓋 70 個 AI 名詞和 6 種文件（新聞稿、論文摘要、產品規格…）。用程式檢查重複、長度和簡體字，再抽 50 組由人看過。</span></li>
+  <li><span class="kind">資料</span><span>請大模型寫 600 組「專業說明 → 白話」範例，主題涵蓋 70 個 AI 名詞和 6 種文件（新聞稿、論文摘要、產品規格…）。用程式檢查重複、長度和簡體字，再抽 50 組列成清單，給人逐筆檢查。</span></li>
   <li><span class="kind">切分</span><span>480 組訓練、60 組在訓練中檢查、60 組留到最後考試，三份完全不重疊。</span></li>
   <li><span class="kind tool">訓練</span><span>在 Google Colab 免費的 T4 GPU 上，用 4-bit 載入一個約 2B 的開源小模型，只訓練 LoRA 小外掛。</span></li>
   <li><span class="kind tool">評估</span><span>同一份考卷給三種做法：原模型、原模型加上很仔細的提示詞、微調後的模型。由另一個大模型當評審打分，再算長度和句子長短。</span></li>
