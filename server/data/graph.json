@@ -1,0 +1,1618 @@
+{
+ "nodes": [
+  {
+   "id": "AI Agent",
+   "name": "AI Agent",
+   "aliases": [
+    "Agent"
+   ],
+   "desc": "會規劃步驟並使用工具完成任務的 AI。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "AI（人工智慧）",
+   "name": "AI（人工智慧）",
+   "aliases": [
+    "AI",
+    "人工智慧"
+   ],
+   "desc": "能執行智慧任務的技術。",
+   "topics": [
+    "agent",
+    "hallucination",
+    "prompt",
+    "rag",
+    "rlhf",
+    "token",
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "LLM（大型語言模型）",
+   "name": "LLM（大型語言模型）",
+   "aliases": [
+    "LLM"
+   ],
+   "desc": "通常是 Agent 的大腦。",
+   "topics": [
+    "agent",
+    "fine-tune",
+    "llm",
+    "rag",
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "工具",
+   "name": "工具",
+   "aliases": [],
+   "desc": "Agent 可使用的外部能力。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "Function Calling",
+   "name": "Function Calling",
+   "aliases": [],
+   "desc": "AI 指定要呼叫的工具和資料。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "MCP",
+   "name": "MCP",
+   "aliases": [
+    "Model Context Protocol"
+   ],
+   "desc": "連接 AI、工具與資料來源的共通規格。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "ReAct 迴圈",
+   "name": "ReAct 迴圈",
+   "aliases": [
+    "ReAct"
+   ],
+   "desc": "想、呼叫工具、看結果並重複的流程。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "最小權限",
+   "name": "最小權限",
+   "aliases": [],
+   "desc": "只給 Agent 完成任務所需的權限。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "人工確認",
+   "name": "人工確認",
+   "aliases": [
+    "human-in-the-loop"
+   ],
+   "desc": "由人確認重要或危險的步驟。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "危險動作",
+   "name": "危險動作",
+   "aliases": [],
+   "desc": "花錢、寄信或刪除等高風險操作。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "假指示",
+   "name": "假指示",
+   "aliases": [],
+   "desc": "網頁上可能誤導 Agent 的指示。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "外部資料來源",
+   "name": "外部資料來源",
+   "aliases": [],
+   "desc": "AI 應用可連接的外部資料。",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "步驟",
+   "name": "步驟",
+   "aliases": [],
+   "desc": "",
+   "topics": [
+    "agent"
+   ]
+  },
+  {
+   "id": "微調（Fine-tuning）",
+   "name": "微調（Fine-tuning）",
+   "aliases": [
+    "微調"
+   ],
+   "desc": "用特定資料再訓練模型",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "模型",
+   "name": "模型",
+   "aliases": [],
+   "desc": "經訓練後執行任務的系統",
+   "topics": [
+    "fine-tune",
+    "rlhf",
+    "token",
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "小模型",
+   "name": "小模型",
+   "aliases": [],
+   "desc": "參數較少、適合處理任務的模型",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "提示詞（Prompt）",
+   "name": "提示詞（Prompt）",
+   "aliases": [
+    "提示詞",
+    "Prompt"
+   ],
+   "desc": "交代模型要做什麼的文字",
+   "topics": [
+    "fine-tune",
+    "prompt"
+   ]
+  },
+  {
+   "id": "範例資料",
+   "name": "範例資料",
+   "aliases": [
+    "範例"
+   ],
+   "desc": "供模型學習的示範內容",
+   "topics": [
+    "fine-tune",
+    "prompt"
+   ]
+  },
+  {
+   "id": "LoRA",
+   "name": "LoRA",
+   "aliases": [],
+   "desc": "只訓練一小塊外掛的微調方法",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "量化（Quantization）",
+   "name": "量化（Quantization）",
+   "aliases": [
+    "量化"
+   ],
+   "desc": "用較粗的數字表示模型參數",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "大模型",
+   "name": "大模型",
+   "aliases": [],
+   "desc": "用來示範或評審的大型模型",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "風格與格式",
+   "name": "風格與格式",
+   "aliases": [],
+   "desc": "文字呈現的方式或固定格式",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "新知識",
+   "name": "新知識",
+   "aliases": [
+    "最新或公司內部資料"
+   ],
+   "desc": "模型需要知道的新資訊",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "RAG（檢索增強生成）",
+   "name": "RAG（檢索增強生成）",
+   "aliases": [
+    "RAG"
+   ],
+   "desc": "提供資料給模型參考的方法",
+   "topics": [
+    "fine-tune",
+    "hallucination",
+    "llm",
+    "rag",
+    "token"
+   ]
+  },
+  {
+   "id": "評估",
+   "name": "評估",
+   "aliases": [],
+   "desc": "比較模型表現的過程",
+   "topics": [
+    "fine-tune"
+   ]
+  },
+  {
+   "id": "幻覺",
+   "name": "幻覺",
+   "aliases": [
+    "hallucination"
+   ],
+   "desc": "AI 講出錯誤或不存在的內容",
+   "topics": [
+    "hallucination",
+    "llm"
+   ]
+  },
+  {
+   "id": "訓練",
+   "name": "訓練",
+   "aliases": [],
+   "desc": "讓模型學習的過程",
+   "topics": [
+    "hallucination",
+    "llm",
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "Token",
+   "name": "Token",
+   "aliases": [],
+   "desc": "模型預測的文字單位",
+   "topics": [
+    "hallucination",
+    "llm",
+    "token"
+   ]
+  },
+  {
+   "id": "訓練資料",
+   "name": "訓練資料",
+   "aliases": [],
+   "desc": "用來訓練模型的資料",
+   "topics": [
+    "hallucination",
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "解碼抽樣隨機性",
+   "name": "解碼抽樣隨機性",
+   "aliases": [],
+   "desc": "解碼時抽樣帶來的隨機性",
+   "topics": [
+    "hallucination"
+   ]
+  },
+  {
+   "id": "檢索結果",
+   "name": "檢索結果",
+   "aliases": [],
+   "desc": "RAG 找到的資料內容",
+   "topics": [
+    "hallucination"
+   ]
+  },
+  {
+   "id": "Temperature（創意度）",
+   "name": "Temperature（創意度）",
+   "aliases": [
+    "temperature"
+   ],
+   "desc": "控制生成時的創意度",
+   "topics": [
+    "hallucination",
+    "llm"
+   ]
+  },
+  {
+   "id": "可靠資料",
+   "name": "可靠資料",
+   "aliases": [],
+   "desc": "可供回答依據的可信資料",
+   "topics": [
+    "hallucination"
+   ]
+  },
+  {
+   "id": "上下文視窗",
+   "name": "上下文視窗",
+   "aliases": [
+    "context window"
+   ],
+   "desc": "限制一次能看的 Token 數量",
+   "topics": [
+    "llm",
+    "token"
+   ]
+  },
+  {
+   "id": "RLHF",
+   "name": "RLHF",
+   "aliases": [],
+   "desc": "用人類回饋調整回答風格的方法",
+   "topics": [
+    "llm",
+    "rlhf"
+   ]
+  },
+  {
+   "id": "Transformer 架構",
+   "name": "Transformer 架構",
+   "aliases": [
+    "Transformer"
+   ],
+   "desc": "LLM 多半採用的架構",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "id": "輸入法",
+   "name": "輸入法",
+   "aliases": [],
+   "desc": "會建議下一個字的打字工具",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "id": "對話",
+   "name": "對話",
+   "aliases": [],
+   "desc": "使用者與模型之間的交談內容",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "id": "回答多變",
+   "name": "回答多變",
+   "aliases": [],
+   "desc": "同一問題可能出現不同回答",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "id": "回答風格",
+   "name": "回答風格",
+   "aliases": [],
+   "desc": "模型回答呈現的方式",
+   "topics": [
+    "llm"
+   ]
+  },
+  {
+   "id": "新同事",
+   "name": "新同事",
+   "aliases": [],
+   "desc": "用來比喻 AI 的生活角色",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "背景",
+   "name": "背景",
+   "aliases": [],
+   "desc": "說明事情背景或對象",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "目標",
+   "name": "目標",
+   "aliases": [],
+   "desc": "說明希望完成的任務",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "格式",
+   "name": "格式",
+   "aliases": [],
+   "desc": "指定回答的呈現方式",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "Zero-shot / Few-shot",
+   "name": "Zero-shot / Few-shot",
+   "aliases": [
+    "Zero-shot",
+    "Few-shot"
+   ],
+   "desc": "不給範例或提供範例的提問方式",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "System prompt",
+   "name": "System prompt",
+   "aliases": [
+    "系統提示詞"
+   ],
+   "desc": "設定角色與規則的前置指示",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "Chain-of-thought",
+   "name": "Chain-of-thought",
+   "aliases": [
+    "思維鏈"
+   ],
+   "desc": "要求模型先推理再回答的指示",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "結構化輸出",
+   "name": "結構化輸出",
+   "aliases": [],
+   "desc": "要求 AI 依指定結構輸出",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "JSON",
+   "name": "JSON",
+   "aliases": [],
+   "desc": "可供程式處理的資料格式",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "schema",
+   "name": "schema",
+   "aliases": [
+    "結構描述"
+   ],
+   "desc": "描述輸出資料結構的規格",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "Prompt injection",
+   "name": "Prompt injection",
+   "aliases": [
+    "提示詞注入"
+   ],
+   "desc": "夾帶忽略前置指示等內容的攻擊方式",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "資安風險",
+   "name": "資安風險",
+   "aliases": [],
+   "desc": "可能危害 AI 應用安全的問題",
+   "topics": [
+    "prompt"
+   ]
+  },
+  {
+   "id": "資料",
+   "name": "資料",
+   "aliases": [
+    "文件資料"
+   ],
+   "desc": "提供給 AI 查找和回答的內容。",
+   "topics": [
+    "rag"
+   ]
+  },
+  {
+   "id": "檢索",
+   "name": "檢索",
+   "aliases": [
+    "找資料"
+   ],
+   "desc": "從資料中找出相關內容。",
+   "topics": [
+    "rag"
+   ]
+  },
+  {
+   "id": "文件切塊",
+   "name": "文件切塊",
+   "aliases": [
+    "chunking"
+   ],
+   "desc": "把文件切成較小的資料塊。",
+   "topics": [
+    "rag"
+   ]
+  },
+  {
+   "id": "Embedding（向量）",
+   "name": "Embedding（向量）",
+   "aliases": [
+    "embedding"
+   ],
+   "desc": "把文字轉成一串數字。",
+   "topics": [
+    "rag",
+    "token"
+   ]
+  },
+  {
+   "id": "向量資料庫",
+   "name": "向量資料庫",
+   "aliases": [],
+   "desc": "用文字意思來找資料的資料庫。",
+   "topics": [
+    "rag"
+   ]
+  },
+  {
+   "id": "問題",
+   "name": "問題",
+   "aliases": [],
+   "desc": "使用者提出、交給 AI 回答的內容。",
+   "topics": [
+    "rag"
+   ]
+  },
+  {
+   "id": "回答",
+   "name": "回答",
+   "aliases": [],
+   "desc": "AI 產生的文字回應",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "人類標註者",
+   "name": "人類標註者",
+   "aliases": [
+    "標註的人"
+   ],
+   "desc": "比較回答並選出較好答案的人",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "偏好資料",
+   "name": "偏好資料",
+   "aliases": [],
+   "desc": "人們選擇較喜歡回答的資料",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "DPO",
+   "name": "DPO",
+   "aliases": [],
+   "desc": "直接用偏好選擇訓練模型的方法",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "監督式微調（SFT）",
+   "name": "監督式微調（SFT）",
+   "aliases": [
+    "SFT"
+   ],
+   "desc": "用範例微調模型的方式",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "獎勵模型",
+   "name": "獎勵模型",
+   "aliases": [
+    "reward model"
+   ],
+   "desc": "依偏好資料學習打分的模型",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "強化學習",
+   "name": "強化學習",
+   "aliases": [],
+   "desc": "依獎勵調整模型的訓練方法",
+   "topics": [
+    "rlhf",
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "PPO",
+   "name": "PPO",
+   "aliases": [],
+   "desc": "常用於 RLHF 的強化學習方法",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "KL 懲罰",
+   "name": "KL 懲罰",
+   "aliases": [],
+   "desc": "避免模型偏離原模型的懲罰",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "預訓練",
+   "name": "預訓練",
+   "aliases": [],
+   "desc": "模型主要學習知識的訓練階段",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "標註規則",
+   "name": "標註規則",
+   "aliases": [],
+   "desc": "指引標註者比較回答的規則",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "獎勵駭客",
+   "name": "獎勵駭客",
+   "aliases": [],
+   "desc": "模型鑽打分規則漏洞的風險",
+   "topics": [
+    "rlhf"
+   ]
+  },
+  {
+   "id": "Tokenizer",
+   "name": "Tokenizer",
+   "aliases": [],
+   "desc": "將文字切成 token 的工具",
+   "topics": [
+    "token"
+   ]
+  },
+  {
+   "id": "子詞切法",
+   "name": "子詞切法",
+   "aliases": [
+    "subword"
+   ],
+   "desc": "把文字切成子詞單位的方法",
+   "topics": [
+    "token"
+   ]
+  },
+  {
+   "id": "BPE",
+   "name": "BPE",
+   "aliases": [],
+   "desc": "從常見字元組合合併出 token 的方法",
+   "topics": [
+    "token"
+   ]
+  },
+  {
+   "id": "API",
+   "name": "API",
+   "aliases": [],
+   "desc": "提供 AI 服務的介面",
+   "topics": [
+    "token"
+   ]
+  },
+  {
+   "id": "機器學習",
+   "name": "機器學習",
+   "aliases": [],
+   "desc": "給電腦例子，讓它自己找出規則",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "深度學習",
+   "name": "深度學習",
+   "aliases": [],
+   "desc": "用多層神經網路來學習",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "推論",
+   "name": "推論",
+   "aliases": [],
+   "desc": "用訓練好的模型做預測",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "監督式學習",
+   "name": "監督式學習",
+   "aliases": [],
+   "desc": "用有標準答案的資料學習",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "非監督式學習",
+   "name": "非監督式學習",
+   "aliases": [],
+   "desc": "用沒有答案的資料學習",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "神經網路",
+   "name": "神經網路",
+   "aliases": [],
+   "desc": "深度學習用來學習的網路",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "過擬合",
+   "name": "過擬合",
+   "aliases": [],
+   "desc": "只記住訓練資料，遇新資料就失準",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "資料偏差",
+   "name": "資料偏差",
+   "aliases": [],
+   "desc": "訓練資料不具代表性的情況",
+   "topics": [
+    "what-is-ai"
+   ]
+  },
+  {
+   "id": "新資料",
+   "name": "新資料",
+   "aliases": [],
+   "desc": "模型訓練時沒看過的資料",
+   "topics": [
+    "what-is-ai"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "AI Agent",
+   "t": "AI（人工智慧）",
+   "rel": "是一種",
+   "chunk": 79
+  },
+  {
+   "s": "AI Agent",
+   "t": "工具",
+   "rel": "會使用",
+   "chunk": 0
+  },
+  {
+   "s": "AI Agent",
+   "t": "LLM（大型語言模型）",
+   "rel": "通常包含",
+   "chunk": 2
+  },
+  {
+   "s": "AI Agent",
+   "t": "工具",
+   "rel": "通常包含",
+   "chunk": 2
+  },
+  {
+   "s": "AI Agent",
+   "t": "工具",
+   "rel": "只能使用接上的",
+   "chunk": 2
+  },
+  {
+   "s": "AI Agent",
+   "t": "步驟",
+   "rel": "會規劃",
+   "chunk": 5
+  },
+  {
+   "s": "AI Agent",
+   "t": "步驟",
+   "rel": "根據結果調整",
+   "chunk": 5
+  },
+  {
+   "s": "AI Agent",
+   "t": "假指示",
+   "rel": "可能照做",
+   "chunk": 1
+  },
+  {
+   "s": "AI Agent",
+   "t": "最小權限",
+   "rel": "需要限制",
+   "chunk": 1
+  },
+  {
+   "s": "危險動作",
+   "t": "人工確認",
+   "rel": "需要先經過",
+   "chunk": 4
+  },
+  {
+   "s": "Function Calling",
+   "t": "工具",
+   "rel": "用來指定",
+   "chunk": 4
+  },
+  {
+   "s": "MCP",
+   "t": "工具",
+   "rel": "統一連接",
+   "chunk": 4
+  },
+  {
+   "s": "MCP",
+   "t": "外部資料來源",
+   "rel": "統一連接",
+   "chunk": 4
+  },
+  {
+   "s": "ReAct 迴圈",
+   "t": "工具",
+   "rel": "包含呼叫",
+   "chunk": 4
+  },
+  {
+   "s": "危險動作",
+   "t": "人工確認",
+   "rel": "應由人決定",
+   "chunk": 5
+  },
+  {
+   "s": "微調（Fine-tuning）",
+   "t": "範例資料",
+   "rel": "使用",
+   "chunk": 14
+  },
+  {
+   "s": "範例資料",
+   "t": "小模型",
+   "rel": "用來訓練",
+   "chunk": 14
+  },
+  {
+   "s": "提示詞（Prompt）",
+   "t": "模型",
+   "rel": "每次交代都附上",
+   "chunk": 15
+  },
+  {
+   "s": "微調（Fine-tuning）",
+   "t": "風格與格式",
+   "rel": "養成習慣",
+   "chunk": 15
+  },
+  {
+   "s": "微調（Fine-tuning）",
+   "t": "新知識",
+   "rel": "不會教會",
+   "chunk": 15
+  },
+  {
+   "s": "大模型",
+   "t": "範例資料",
+   "rel": "產生",
+   "chunk": 16
+  },
+  {
+   "s": "LoRA",
+   "t": "模型",
+   "rel": "只訓練外掛",
+   "chunk": 16
+  },
+  {
+   "s": "量化（Quantization）",
+   "t": "模型",
+   "rel": "以4-bit載入",
+   "chunk": 16
+  },
+  {
+   "s": "評估",
+   "t": "模型",
+   "rel": "比較",
+   "chunk": 16
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "新知識",
+   "rel": "適合提供",
+   "chunk": 17
+  },
+  {
+   "s": "提示詞（Prompt）",
+   "t": "微調（Fine-tuning）",
+   "rel": "先試再決定",
+   "chunk": 17
+  },
+  {
+   "s": "大模型",
+   "t": "小模型",
+   "rel": "示範給",
+   "chunk": 18
+  },
+  {
+   "s": "小模型",
+   "t": "模型",
+   "rel": "處理",
+   "chunk": 18
+  },
+  {
+   "s": "評估",
+   "t": "LLM（大型語言模型）",
+   "rel": "由LLM評審",
+   "chunk": 19
+  },
+  {
+   "s": "LoRA",
+   "t": "模型",
+   "rel": "不改動",
+   "chunk": 20
+  },
+  {
+   "s": "LoRA",
+   "t": "模型",
+   "rel": "只訓練不到1%的參數",
+   "chunk": 20
+  },
+  {
+   "s": "微調（Fine-tuning）",
+   "t": "模型",
+   "rel": "用特定資料再訓練",
+   "chunk": 82
+  },
+  {
+   "s": "LoRA",
+   "t": "微調（Fine-tuning）",
+   "rel": "是一種",
+   "chunk": 83
+  },
+  {
+   "s": "量化（Quantization）",
+   "t": "模型",
+   "rel": "讓檔案變小",
+   "chunk": 84
+  },
+  {
+   "s": "AI（人工智慧）",
+   "t": "幻覺",
+   "rel": "可能產生",
+   "chunk": 21
+  },
+  {
+   "s": "訓練",
+   "t": "Token",
+   "rel": "目標是預測",
+   "chunk": 26
+  },
+  {
+   "s": "訓練資料",
+   "t": "幻覺",
+   "rel": "雜訊過時會造成",
+   "chunk": 26
+  },
+  {
+   "s": "解碼抽樣隨機性",
+   "t": "幻覺",
+   "rel": "可能造成",
+   "chunk": 26
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "檢索結果",
+   "rel": "以檢索結果為據",
+   "chunk": 26
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "幻覺",
+   "rel": "用來緩解",
+   "chunk": 26
+  },
+  {
+   "s": "Temperature（創意度）",
+   "t": "幻覺",
+   "rel": "降低可緩解",
+   "chunk": 26
+  },
+  {
+   "s": "可靠資料",
+   "t": "幻覺",
+   "rel": "能減少亂編",
+   "chunk": 27
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "幻覺",
+   "rel": "能明顯減少",
+   "chunk": 27
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "Token",
+   "rel": "預測下一個",
+   "chunk": 32
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "輸入法",
+   "rel": "比喻成",
+   "chunk": 29
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "對話",
+   "rel": "會考慮",
+   "chunk": 29
+  },
+  {
+   "s": "上下文視窗",
+   "t": "Token",
+   "rel": "限制可讀",
+   "chunk": 32
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "訓練",
+   "rel": "依靠",
+   "chunk": 30
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "RAG（檢索增強生成）",
+   "rel": "需要另外接",
+   "chunk": 30
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "幻覺",
+   "rel": "猜錯時會出現",
+   "chunk": 30
+  },
+  {
+   "s": "Temperature（創意度）",
+   "t": "回答多變",
+   "rel": "調高會增加",
+   "chunk": 30
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "Transformer 架構",
+   "rel": "多半採用",
+   "chunk": 32
+  },
+  {
+   "s": "Token",
+   "t": "LLM（大型語言模型）",
+   "rel": "是處理文字單位",
+   "chunk": 32
+  },
+  {
+   "s": "訓練",
+   "t": "RLHF",
+   "rel": "包含",
+   "chunk": 32
+  },
+  {
+   "s": "RLHF",
+   "t": "回答風格",
+   "rel": "用來調整",
+   "chunk": 32
+  },
+  {
+   "s": "AI（人工智慧）",
+   "t": "新同事",
+   "rel": "比喻成",
+   "chunk": 34
+  },
+  {
+   "s": "背景",
+   "t": "AI（人工智慧）",
+   "rel": "交代清楚有助於",
+   "chunk": 34
+  },
+  {
+   "s": "目標",
+   "t": "AI（人工智慧）",
+   "rel": "交代清楚有助於",
+   "chunk": 34
+  },
+  {
+   "s": "格式",
+   "t": "AI（人工智慧）",
+   "rel": "交代清楚有助於",
+   "chunk": 34
+  },
+  {
+   "s": "提示詞（Prompt）",
+   "t": "AI（人工智慧）",
+   "rel": "清楚可減少猜錯",
+   "chunk": 35
+  },
+  {
+   "s": "範例資料",
+   "t": "格式",
+   "rel": "幫助掌握",
+   "chunk": 37
+  },
+  {
+   "s": "Zero-shot / Few-shot",
+   "t": "範例資料",
+   "rel": "可在提示詞放入",
+   "chunk": 38
+  },
+  {
+   "s": "System prompt",
+   "t": "AI（人工智慧）",
+   "rel": "設定角色與規則",
+   "chunk": 38
+  },
+  {
+   "s": "Chain-of-thought",
+   "t": "AI（人工智慧）",
+   "rel": "要求先推理再回答",
+   "chunk": 38
+  },
+  {
+   "s": "結構化輸出",
+   "t": "JSON",
+   "rel": "要求輸出",
+   "chunk": 38
+  },
+  {
+   "s": "結構化輸出",
+   "t": "schema",
+   "rel": "提供",
+   "chunk": 38
+  },
+  {
+   "s": "Prompt injection",
+   "t": "資安風險",
+   "rel": "是重要",
+   "chunk": 38
+  },
+  {
+   "s": "範例資料",
+   "t": "格式",
+   "rel": "讓 AI 掌握",
+   "chunk": 39
+  },
+  {
+   "s": "提示詞（Prompt）",
+   "t": "AI（人工智慧）",
+   "rel": "用來交代做事",
+   "chunk": 75
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "AI（人工智慧）",
+   "rel": "讓其先查再答",
+   "chunk": 40
+  },
+  {
+   "s": "AI（人工智慧）",
+   "t": "資料",
+   "rel": "根據資料回答",
+   "chunk": 40
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "檢索",
+   "rel": "先找相關資料",
+   "chunk": 76
+  },
+  {
+   "s": "檢索",
+   "t": "資料",
+   "rel": "找相關資料",
+   "chunk": 40
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "資料",
+   "rel": "回答前提供",
+   "chunk": 42
+  },
+  {
+   "s": "RAG（檢索增強生成）",
+   "t": "AI（人工智慧）",
+   "rel": "不用重新訓練",
+   "chunk": 42
+  },
+  {
+   "s": "檢索",
+   "t": "AI（人工智慧）",
+   "rel": "找錯會導致答錯",
+   "chunk": 41
+  },
+  {
+   "s": "資料",
+   "t": "AI（人工智慧）",
+   "rel": "過時會使答案錯",
+   "chunk": 42
+  },
+  {
+   "s": "資料",
+   "t": "AI（人工智慧）",
+   "rel": "太多會使答案變差",
+   "chunk": 42
+  },
+  {
+   "s": "文件切塊",
+   "t": "Embedding（向量）",
+   "rel": "轉成向量",
+   "chunk": 44
+  },
+  {
+   "s": "問題",
+   "t": "Embedding（向量）",
+   "rel": "也轉成向量",
+   "chunk": 44
+  },
+  {
+   "s": "Embedding（向量）",
+   "t": "向量資料庫",
+   "rel": "存入",
+   "chunk": 44
+  },
+  {
+   "s": "向量資料庫",
+   "t": "檢索",
+   "rel": "用來找資料",
+   "chunk": 78
+  },
+  {
+   "s": "檢索",
+   "t": "資料",
+   "rel": "找出最相似的",
+   "chunk": 44
+  },
+  {
+   "s": "檢索",
+   "t": "LLM（大型語言模型）",
+   "rel": "連同問題交給",
+   "chunk": 44
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "資料",
+   "rel": "根據資料回答",
+   "chunk": 44
+  },
+  {
+   "s": "RLHF",
+   "t": "回答",
+   "rel": "請人比較",
+   "chunk": 46
+  },
+  {
+   "s": "人類標註者",
+   "t": "回答",
+   "rel": "選出較好",
+   "chunk": 46
+  },
+  {
+   "s": "RLHF",
+   "t": "模型",
+   "rel": "用選擇訓練",
+   "chunk": 46
+  },
+  {
+   "s": "RLHF",
+   "t": "回答",
+   "rel": "調整",
+   "chunk": 47
+  },
+  {
+   "s": "RLHF",
+   "t": "回答",
+   "rel": "不保證",
+   "chunk": 47
+  },
+  {
+   "s": "模型",
+   "t": "預訓練",
+   "rel": "多數知識來自",
+   "chunk": 48
+  },
+  {
+   "s": "RLHF",
+   "t": "標註規則",
+   "rel": "需要清楚",
+   "chunk": 48
+  },
+  {
+   "s": "RLHF",
+   "t": "監督式微調（SFT）",
+   "rel": "包含",
+   "chunk": 50
+  },
+  {
+   "s": "監督式微調（SFT）",
+   "t": "模型",
+   "rel": "用範例訓練",
+   "chunk": 50
+  },
+  {
+   "s": "偏好資料",
+   "t": "獎勵模型",
+   "rel": "用來訓練",
+   "chunk": 50
+  },
+  {
+   "s": "RLHF",
+   "t": "強化學習",
+   "rel": "使用",
+   "chunk": 50
+  },
+  {
+   "s": "PPO",
+   "t": "強化學習",
+   "rel": "是一種",
+   "chunk": 50
+  },
+  {
+   "s": "KL 懲罰",
+   "t": "模型",
+   "rel": "用來避免偏離",
+   "chunk": 50
+  },
+  {
+   "s": "DPO",
+   "t": "獎勵模型",
+   "rel": "省掉",
+   "chunk": 50
+  },
+  {
+   "s": "DPO",
+   "t": "強化學習",
+   "rel": "省掉",
+   "chunk": 50
+  },
+  {
+   "s": "DPO",
+   "t": "模型",
+   "rel": "用來訓練",
+   "chunk": 51
+  },
+  {
+   "s": "DPO",
+   "t": "偏好資料",
+   "rel": "需要",
+   "chunk": 51
+  },
+  {
+   "s": "DPO",
+   "t": "RLHF",
+   "rel": "簡化",
+   "chunk": 51
+  },
+  {
+   "s": "模型",
+   "t": "獎勵駭客",
+   "rel": "可能出現",
+   "chunk": 50
+  },
+  {
+   "s": "AI（人工智慧）",
+   "t": "Token",
+   "rel": "讀取單位是",
+   "chunk": 52
+  },
+  {
+   "s": "Token",
+   "t": "AI（人工智慧）",
+   "rel": "衡量可讀量與費用",
+   "chunk": 52
+  },
+  {
+   "s": "AI（人工智慧）",
+   "t": "Token",
+   "rel": "把句子拆成",
+   "chunk": 53
+  },
+  {
+   "s": "上下文視窗",
+   "t": "Token",
+   "rel": "限制可看數量",
+   "chunk": 54
+  },
+  {
+   "s": "上下文視窗",
+   "t": "AI（人工智慧）",
+   "rel": "超出就看不到",
+   "chunk": 54
+  },
+  {
+   "s": "模型",
+   "t": "Tokenizer",
+   "rel": "各有自己的",
+   "chunk": 56
+  },
+  {
+   "s": "BPE",
+   "t": "子詞切法",
+   "rel": "是例子",
+   "chunk": 56
+  },
+  {
+   "s": "上下文視窗",
+   "t": "Token",
+   "rel": "限制輸入與輸出 token 總數",
+   "chunk": 56
+  },
+  {
+   "s": "API",
+   "t": "Token",
+   "rel": "按 token 數量計費",
+   "chunk": 56
+  },
+  {
+   "s": "Token",
+   "t": "Embedding（向量）",
+   "rel": "先轉成",
+   "chunk": 56
+  },
+  {
+   "s": "Embedding（向量）",
+   "t": "模型",
+   "rel": "轉換後由模型計算",
+   "chunk": 56
+  },
+  {
+   "s": "上下文視窗",
+   "t": "RAG（檢索增強生成）",
+   "rel": "超過時可用",
+   "chunk": 56
+  },
+  {
+   "s": "Token",
+   "t": "API",
+   "rel": "按輸入與輸出數量計費",
+   "chunk": 57
+  },
+  {
+   "s": "上下文視窗",
+   "t": "Token",
+   "rel": "定義為可看 token 上限",
+   "chunk": 73
+  },
+  {
+   "s": "AI（人工智慧）",
+   "t": "模型",
+   "rel": "學完後得到",
+   "chunk": 67
+  },
+  {
+   "s": "機器學習",
+   "t": "監督式學習",
+   "rel": "分為",
+   "chunk": 62
+  },
+  {
+   "s": "機器學習",
+   "t": "非監督式學習",
+   "rel": "分為",
+   "chunk": 62
+  },
+  {
+   "s": "機器學習",
+   "t": "強化學習",
+   "rel": "分為",
+   "chunk": 62
+  },
+  {
+   "s": "LLM（大型語言模型）",
+   "t": "深度學習",
+   "rel": "是……的一種",
+   "chunk": 62
+  },
+  {
+   "s": "深度學習",
+   "t": "神經網路",
+   "rel": "使用多層",
+   "chunk": 62
+  },
+  {
+   "s": "訓練",
+   "t": "模型",
+   "rel": "調整",
+   "chunk": 62
+  },
+  {
+   "s": "推論",
+   "t": "模型",
+   "rel": "使用訓練好的",
+   "chunk": 62
+  },
+  {
+   "s": "過擬合",
+   "t": "訓練資料",
+   "rel": "只記住",
+   "chunk": 62
+  },
+  {
+   "s": "過擬合",
+   "t": "新資料",
+   "rel": "遇到就失準",
+   "chunk": 62
+  },
+  {
+   "s": "資料偏差",
+   "t": "模型",
+   "rel": "會使模型帶偏",
+   "chunk": 62
+  }
+ ]
+}
