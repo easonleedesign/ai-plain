@@ -26,7 +26,7 @@ const layers = [
 ];
 
 const flow = [
-  { kind: '資料', text: '文章從 MDX 切成段落（一句話解釋、比喻、誤解、測驗……），加上 22 個名詞，共 73 段。' },
+  { kind: '資料', text: '文章從 MDX 切成段落（一句話解釋、比喻、誤解、測驗……），加上 24 個名詞，共 88 段。' },
   { kind: '檢索', text: '讀者提問時，先用關鍵字和意思相近程度兩種方法找出最相關的 4 段。分數太低就直接回答「網站還沒寫到」，不呼叫 AI。' },
   { kind: '生成', text: '把 4 段交給 AI，規定只能根據這些段落回答、150 字以內、每句標上段落編號。' },
   { kind: '出處', text: '程式讀出回答裡的 [1]、[2]，只把真的被引用的段落列成出處連結。' },
@@ -38,6 +38,10 @@ const courses = [
   { feature: '評估題組', unit: '微調課：模型評估；解決方案規劃：KPI 設計' },
   { feature: '三層架構與部署', unit: '解決方案規劃：系統架構、可行性與風險' },
   { feature: 'AI 趨勢', unit: '資料分析：pandas 時間序列、python-igraph 網絡和社群偵測、Plotly 互動圖表、政府開放資料清理' },
+  { feature: 'Agent 體驗館', unit: 'Agent：Function Calling、工具設計、MCP 服務、情境測試' },
+  { feature: '白話改寫模型', unit: '微調課：資料集建構、LoRA／QLoRA、LLM 評審和模型評估' },
+  { feature: '「哪個比較好懂」投票', unit: '微調課：RLHF 和 DPO 的偏好資料' },
+  { feature: 'GraphRAG 實驗', unit: 'Agent：知識圖譜、RAG 進階和方法比較' },
   { feature: '互動小實驗', unit: '爬蟲：視覺網頁實務、互動圖表' },
 ];
 
@@ -53,6 +57,7 @@ const log = [
   { d: '12/15', t: '規劃網站，做出第一版：8 個主題、學習地圖、名詞辭典' },
   { d: '12/16', t: '定名「AI 說人話」，搬到 Astro，時程縮短到 12/31' },
   { d: '12/17', t: '部署到 GitHub Pages；問問小老師、AI 新聞雷達上線；完成 20 題評估；改版成 Organic AI 風格' },
+  { d: '12/17', t: 'AI 趨勢、Agent 體驗館和 MCP 服務上線；做了白話改寫模型的資料集和訓練筆記本、RLHF 投票、GraphRAG 實驗' },
 ];
 ---
 <Base title="關於本站" description="AI 說人話的製作動機、系統架構、問問小老師的評估成績和開發紀錄。" current="about">
@@ -130,7 +135,7 @@ const log = [
         <ol class="steps">
           {log.map(l => <li><span class="kind">{l.d}</span><span>{l.t}</span></li>)}
         </ol>
-        <p class="note push">接下來：Agent 體驗館、AI 趨勢圖表、把名詞辭典做成 MCP 服務、用 LoRA 微調一個白話改寫小模型。</p>
+        <p class="note push">接下來：在 Colab 上真的訓練白話改寫模型，把評估結果放上「我怎麼微調一個白話模型」那課。</p>
       </div>
     </div>
   </div>

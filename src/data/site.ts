@@ -27,7 +27,6 @@ export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API || 'https://ai-pl
 
 export const COMING = [
   ...(ASK_API ? [] : [{ title: '問問小老師', desc: '只根據本站文章回答的問答機器人，每個回答都附出處。' }]),
-  { title: 'GraphRAG', desc: '把文章裡的概念和關係畫成知識圖譜，回答「A 和 B 有什麼關係」這類問題。' }
 ];
 
 export const GLOSSARY: { term: string; plain: string; topic?: string }[] = [
