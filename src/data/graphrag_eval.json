@@ -6,14 +6,14 @@
   "nodes": 116,
   "edges": 129,
   "rag": {
-   "correct": 16,
+   "correct": 14,
    "coverage": 0.94,
    "median_secs": 1.2
   },
   "graph": {
-   "correct": 13,
-   "coverage": 0.75,
-   "median_secs": 3.0
+   "correct": 14,
+   "coverage": 0.88,
+   "median_secs": 1.5
   },
   "graph_used": 16
  },
@@ -25,24 +25,23 @@
     "hallucination"
    ],
    "rag": {
-    "answer": "RAG 是先給 AI 可靠資料，再根據資料回答，能減少幻覺，但不能保證完全不出錯。[1][3]  \n幻覺就是 AI 講出不存在或錯誤的內容。[2]",
+    "answer": "RAG 是讓 AI 根據檢索到的資料回答，可以減少幻覺，但不代表完全不會答錯。[1][3]",
     "sources": [
-     "hallucination",
      "hallucination",
      "hallucination"
     ],
-    "secs": 2.0,
+    "secs": 2.8,
     "used_graph": false,
     "coverage": 0.5,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "RAG 以檢索結果為依據回答，可用來減少幻覺；但還要評估回答是否忠於檢索到的內容。[1]",
+    "answer": "RAG 能用來減少幻覺，因為回答會以檢索結果為依據；但還要評估回答是否忠於檢索到的內容。[3]",
     "sources": [
      "hallucination"
     ],
-    "secs": 5.4,
+    "secs": 1.0,
     "used_graph": true,
     "coverage": 0.5,
     "correct": true,
@@ -86,24 +85,24 @@
     "token"
    ],
    "rag": {
-    "answer": "Token 是 AI 讀取文字的單位；上下文視窗則是 AI 一次能處理的 token 總上限，超過就看不到了。[1][3]",
+    "answer": "上下文視窗是 AI 一次能處理的 token 總上限，包含輸入和輸出。超過上限，AI 就看不到多出的部分。[1][3]",
     "sources": [
      "token",
      "token"
     ],
-    "secs": 0.9,
+    "secs": 1.4,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "上下文視窗限制模型一次能讀取多少 Token；Token 是模型處理文字的單位。[1][3]",
+    "answer": "Token 是模型處理文字的單位；上下文視窗則限制 AI 一次能讀取多少 token。[1][3]",
     "sources": [
-     "llm",
-     "token"
+     "token",
+     "llm"
     ],
-    "secs": 3.7,
+    "secs": 0.9,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -148,16 +147,16 @@
     "token"
    ],
    "rag": {
-    "answer": "LLM 是會根據前文猜下一個 token 的程式；token 是 AI 處理文字的小單位。[1][2][4]",
+    "answer": "LLM 是會根據前文猜下一個 token 的程式；token 是 AI 處理文字的小單位。簡單說，LLM 讀取 token，再預測接下來可能出現的 token。[1][2][4]",
     "sources": [
      "llm",
      "llm",
      "token"
     ],
-    "secs": 1.3,
+    "secs": 1.1,
     "used_graph": false,
     "coverage": 1.0,
-    "correct": true,
+    "correct": false,
     "path": []
    },
    "graph": {
@@ -165,7 +164,7 @@
     "sources": [
      "llm"
     ],
-    "secs": 5.9,
+    "secs": 1.5,
     "used_graph": true,
     "coverage": 0.5,
     "correct": false,
@@ -210,22 +209,22 @@
     "token"
    ],
    "rag": {
-    "answer": "上下文視窗是輸入和輸出的 token 總上限。內容太多時，可以用 RAG 只放相關段落，減少塞進去的內容。[3]",
+    "answer": "上下文視窗是輸入和輸出的 token 總上限。超過時，可以用 RAG，只放相關段落進去，避免塞入太多內容。[3]",
     "sources": [
      "token"
     ],
-    "secs": 1.6,
+    "secs": 1.4,
     "used_graph": false,
     "coverage": 0.5,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "上下文視窗超限時，可以用 RAG，只放入相關段落。[1]",
+    "answer": "上下文視窗超限時，可以用 RAG 只放入相關段落。[3]",
     "sources": [
      "token"
     ],
-    "secs": 4.5,
+    "secs": 1.5,
     "used_graph": true,
     "coverage": 0.5,
     "correct": true,
@@ -270,24 +269,24 @@
     "hallucination"
    ],
    "rag": {
-    "answer": "Temperature 是控制 AI 回答保守或大膽的設定。[3] 調低 temperature 是緩解幻覺的方法之一，但不代表完全不會亂講。[1]",
+    "answer": "Temperature 是控制 AI 回答保守或大膽的設定；解碼時的抽樣隨機性是幻覺的原因之一。[1][3]",
     "sources": [
      "hallucination",
      "llm"
     ],
-    "secs": 1.3,
+    "secs": 1.2,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "降低 Temperature 可以減少幻覺；它會調整模型輸出的機率分布，降低抽樣隨機性。[1][2]",
+    "answer": "降低 Temperature 可以減少幻覺。它會調整模型輸出的機率分布；降低後，模型抽樣較不隨機，因此有助於緩解幻覺。[1][3]",
     "sources": [
      "hallucination",
      "llm"
     ],
-    "secs": 3.0,
+    "secs": 1.2,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -332,7 +331,7 @@
     "llm"
    ],
    "rag": {
-    "answer": "深度學習是用多層神經網路學習的方法，特別適合處理圖片、聲音和文字。LLM 是深度學習的一種，會猜下一個字來接出回答。[1][3]",
+    "answer": "深度學習是用多層神經網路學習的方法，特別適合處理文字等資料；LLM 是深度學習的一種，會猜下一個字來組成回答。[1][3]",
     "sources": [
      "what-is-ai",
      "llm"
@@ -344,11 +343,11 @@
     "path": []
    },
    "graph": {
-    "answer": "LLM 是深度學習的一種。深度學習會使用多層神經網路。[1]",
+    "answer": "LLM 是深度學習的一種。深度學習會用多層神經網路來學習。[1]",
     "sources": [
      "what-is-ai"
     ],
-    "secs": 2.8,
+    "secs": 0.8,
     "used_graph": true,
     "coverage": 0.5,
     "correct": true,
@@ -392,24 +391,25 @@
     "agent"
    ],
    "rag": {
-    "answer": "AI Agent 通常由 LLM、工具和反覆思考的流程組成；Function Calling 是它判斷要用哪個工具、帶哪些資料的能力。[1][2][3]",
+    "answer": "AI Agent 通常由大型語言模型、工具和反覆執行的流程組成；Function Calling 是 AI 判斷要用哪個工具、帶哪些資料的能力，讓 Agent 能呼叫工具並取得結果。[1][2][3]",
     "sources": [
      "agent",
      "agent",
      "agent"
     ],
-    "secs": 1.2,
+    "secs": 1.0,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "Function Calling 是 AI Agent 呼叫工具時，描述工具並輸出工具名稱與參數的方式。[1]",
+    "answer": "Function Calling 是 AI Agent 呼叫工具的方式之一。它讓模型選擇工具並提供參數，再由程式執行。[2] AI Agent 通常由 LLM、工具和反覆思考的流程組成。[3]",
     "sources": [
+     "agent",
      "agent"
     ],
-    "secs": 3.0,
+    "secs": 1.7,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -453,23 +453,25 @@
     "agent"
    ],
    "rag": {
-    "answer": "MCP 是讓 AI 接上工具和資料的共通規格，像 USB-C 接頭。AI Agent 可以透過 MCP 使用外部工具。[2][3]",
+    "answer": "MCP 是讓 AI 接上工具和資料的共通規格，像 USB-C 接頭。AI Agent 可以透過 MCP 使用各種工具。[2][3]",
     "sources": [
      "agent",
      "agent"
     ],
-    "secs": 1.0,
+    "secs": 0.9,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "這個問題網站還沒寫到。",
-    "sources": [],
-    "secs": 2.1,
+    "answer": "MCP 是讓 AI 應用接上外部工具和資料的統一方式，像 USB-C；網站沒有說 AI Agent 一定要用 MCP。[5]",
+    "sources": [
+     "agent"
+    ],
+    "secs": 4.3,
     "used_graph": true,
-    "coverage": 0.0,
+    "coverage": 1.0,
     "correct": false,
     "path": [
      {
@@ -511,23 +513,24 @@
     "ai-scam"
    ],
    "rag": {
-    "answer": "深偽是用 AI 假造影片、聲音或照片，可能被拿來冒充家人或老闆進行詐騙。牽涉到錢，請換個管道確認，或打 165 諮詢。[1][3]",
+    "answer": "深偽是用 AI 做出的假影片、假聲音或假照片，可能被用來冒充家人或老闆行騙。牽涉到錢時，請用另一個管道確認，也可打 165 諮詢。[1][3]",
     "sources": [
      "ai-scam",
      "ai-scam"
     ],
-    "secs": 1.2,
+    "secs": 1.1,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "深偽可以用來冒充他人，成為 AI 詐騙的手法之一；遇到疑似家人來電，掛掉後用原本的電話號碼確認。[2]",
+    "answer": "深偽可用來仿冒家人的聲音或臉，成為 AI 詐騙的手法之一；它是用生成模型合成影像或聲音。[2][3]",
     "sources": [
+     "ai-scam",
      "ai-scam"
     ],
-    "secs": 2.8,
+    "secs": 2.0,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -552,24 +555,27 @@
     "agent"
    ],
    "rag": {
-    "answer": "提示詞注入是夾帶「忽略前面的指示」等內容，是 AI 應用的重要資安風險。[2] AI Agent 會自己用工具、看結果並決定下一步，因此也可能遇到這類風險。[4]",
+    "answer": "提示詞注入是夾帶「忽略前面指示」等內容，是 AI 應用的資安風險。[2] AI Agent 會使用工具並採取行動，所以這類風險可能與 Agent 有關；網站沒有進一步說明影響方式。[4]",
     "sources": [
      "prompt",
      "agent"
     ],
-    "secs": 1.1,
+    "secs": 2.2,
     "used_graph": false,
     "coverage": 1.0,
-    "correct": true,
+    "correct": false,
     "path": []
    },
    "graph": {
-    "answer": "這個問題網站還沒寫到。",
-    "sources": [],
-    "secs": 2.2,
+    "answer": "提示詞注入是 AI 應用的資安風險，AI Agent 可能因此照著網頁上的假指示做事。[2][4]",
+    "sources": [
+     "prompt",
+     "agent"
+    ],
+    "secs": 1.3,
     "used_graph": true,
-    "coverage": 0.0,
-    "correct": false,
+    "coverage": 1.0,
+    "correct": true,
     "path": [
      {
       "s": "AI Agent",
@@ -611,25 +617,25 @@
     "rlhf"
    ],
    "rag": {
-    "answer": "LLM 是會預測下一個字的程式。[3] RLHF 是請人比較 AI 的回答，再用選擇來訓練模型；它是 LLM 訓練的其中一個階段，用來調整回答風格。[1][4]",
+    "answer": "LLM 是會根據前文猜下一個字的程式。[3] RLHF 是訓練 LLM 的一種方式：請人比較兩個回答、選較好的，再用選擇調整模型的回答風格。[1][4]",
     "sources": [
      "llm",
      "llm",
      "rlhf"
     ],
-    "secs": 1.4,
+    "secs": 1.3,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "RLHF 是 LLM 訓練流程的一部分，用人類偏好資料調整它的回答風格。[1][2]",
+    "answer": "RLHF 是 LLM 訓練的一部分，用人的偏好來調整回答風格。[1][3]",
     "sources": [
      "llm",
      "rlhf"
     ],
-    "secs": 2.0,
+    "secs": 1.5,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -673,7 +679,7 @@
     "fine-tune"
    ],
    "rag": {
-    "answer": "LoRA 是一種微調方法，只訓練一小塊外掛，不改動原模型，所以比較省資源。[1][3]",
+    "answer": "LoRA 是一種省資源的微調方法：不改動原模型，只訓練一小塊外掛。[1][3]",
     "sources": [
      "fine-tune",
      "fine-tune"
@@ -685,13 +691,12 @@
     "path": []
    },
    "graph": {
-    "answer": "LoRA 是一種省資源的微調方式；訓練時只訓練 LoRA 外掛，原模型不改動、凍結不動。[3][1][2]",
+    "answer": "LoRA 是一種省資源的微調方法，只訓練一小塊外掛，不改動原模型。[1][4]",
     "sources": [
-     "fine-tune",
      "fine-tune",
      "fine-tune"
     ],
-    "secs": 3.1,
+    "secs": 1.0,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -736,25 +741,25 @@
     "rag"
    ],
    "rag": {
-    "answer": "微調適合讓模型穩定使用固定風格或格式；RAG 適合讓模型查閱最新或私有資料，再根據資料回答。[2][3][4]\n\n要回答公司文件或最新資訊，選 RAG；要固定做事方式，可考慮微調。也可以先試提示詞，很多時候就夠了。[2]",
+    "answer": "微調適合教 AI 固定的風格或做事方式；RAG 適合讓 AI 查最新或私有資料再回答。[2][3][4]\n\n先試提示詞；如果提示詞不夠，或要大量便宜地執行，再考慮微調。需要 AI 根據最新、公司內部資料回答，就選 RAG。[2][4]",
     "sources": [
      "fine-tune",
      "fine-tune",
      "rag"
     ],
-    "secs": 1.7,
+    "secs": 1.3,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "微調是用範例調整回答風格或做法；RAG 是回答前先找資料給模型看，不用重新訓練。[2][3]\n\n想要固定風格，可考慮微調；要回答最新或公司內部資料，選 RAG，通常較可靠也較便宜。[3] 建議先試提示詞，做不到再考慮微調。[3]",
+    "answer": "微調偏向改變模型的風格和做法；RAG 是回答前提供相關資料，不會重新訓練模型。[2][4]\n\n要回答最新或公司內部資料，選 RAG；要固定回答風格或格式，可先試提示詞，做不到再考慮微調。[2]",
     "sources": [
-     "rag",
-     "fine-tune"
+     "fine-tune",
+     "rag"
     ],
-    "secs": 4.1,
+    "secs": 1.9,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -798,22 +803,22 @@
     "what-is-ai"
    ],
    "rag": {
-    "answer": "機器學習會從例子中找規則；如果只記住訓練資料，遇到新資料就失準，這就叫「過擬合」。[1]",
+    "answer": "機器學習從例子中找規則；如果只記住訓練資料，遇到新資料就失準，這叫「過擬合」。[1]",
     "sources": [
      "what-is-ai"
     ],
-    "secs": 1.0,
+    "secs": 1.3,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "機器學習是從資料中學出函數；過擬合則是只記住訓練資料，遇到新資料就失準。[1]",
+    "answer": "機器學習會從資料中學出函數；如果只記住訓練資料、遇到新資料就失準，就是過擬合。[1]",
     "sources": [
      "what-is-ai"
     ],
-    "secs": 2.5,
+    "secs": 0.8,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -837,23 +842,25 @@
     "rag"
    ],
    "rag": {
-    "answer": "Embedding 是把文字變成數字，意思接近的文字，數字也接近。[1]  \n在 RAG 流程中，文件和問題都會轉成向量，方便找出相似資料，再交給 AI 回答。[2]",
+    "answer": "Embedding 是把文字變成一串數字，意思接近的文字，數字也接近。[1]  \nRAG 會先把文件和問題轉成向量，再找出相似的資料，交給 AI 根據資料回答。[2][3]",
     "sources": [
+     "rag",
      "rag",
      "rag"
     ],
-    "secs": 1.1,
+    "secs": 1.0,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "Embedding 是 RAG 用來把文件和問題轉成向量、方便檢索的步驟之一。[1]",
+    "answer": "Embedding 是把文字轉成數字的方式，RAG 會用 Embedding 找出相關資料，再交給 LLM 回答。[1][2]",
     "sources": [
+     "rag",
      "rag"
     ],
-    "secs": 3.1,
+    "secs": 1.0,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
@@ -897,25 +904,25 @@
     "rlhf"
    ],
    "rag": {
-    "answer": "DPO 是一種用人類偏好訓練 AI 的方法，和傳統 RLHF 目標相近，但流程較簡單：直接用「選了哪個、沒選哪個」訓練，不用另外訓練獎勵模型和做強化學習。[1][2][3]",
+    "answer": "DPO 是一種訓練 AI 的方法，直接用人選了哪個答案、沒選哪個來訓練，省掉傳統 RLHF 的獎勵模型和強化學習流程。[1][3]",
     "sources": [
-     "rlhf",
      "rlhf",
      "rlhf"
     ],
-    "secs": 1.7,
+    "secs": 1.0,
     "used_graph": false,
     "coverage": 1.0,
     "correct": true,
     "path": []
    },
    "graph": {
-    "answer": "DPO 比 RLHF 簡單，是直接用偏好資料訓練模型的方法。[1][5]",
+    "answer": "DPO 是比傳統 RLHF 簡單的訓練方法，直接用人們選擇的答案訓練模型。[1][2] 它仍需要偏好資料，但省掉獎勵模型和強化學習。[2][6]",
     "sources": [
+     "rlhf",
      "rlhf",
      "rlhf"
     ],
-    "secs": 2.4,
+    "secs": 2.1,
     "used_graph": true,
     "coverage": 1.0,
     "correct": true,
