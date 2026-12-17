@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 from collections import defaultdict, deque
 from pathlib import Path
 
@@ -89,16 +90,23 @@ def build(client, model: str) -> dict:
     for slug, idxs in by_topic.items():
         title = chunks[idxs[0]]["title"]
         text = "\n\n".join(f"[{n}]（{chunks[i]['section']}）{chunks[i]['text']}" for n, i in enumerate(idxs, 1))
-        for attempt in range(3):
+        data = None
+        for attempt in range(4):
+            out = ""
             try:
                 resp = client.responses.create(model=model, input=EXTRACT.format(title=title, names=names, chunks=text),
-                                               max_output_tokens=4000, store=False)
-                m = re.search(r"\{.*\}", resp.output_text or "", re.S)
-                data = json.loads(m.group(0))
-                break
+                                               max_output_tokens=10000, store=False)
+                out = resp.output_text or ""
+                m = re.search(r"\{.*\}", out, re.S)
+                data = json.loads(m.group(0)) if m else None
+                if data:
+                    break
+                print("retry", slug, "回覆裡沒有 JSON：", out[:120].replace("\n", " "))
             except Exception as e:
-                print("retry", slug, type(e).__name__)
-        else:
+                print("retry", slug, type(e).__name__, out[:120].replace("\n", " "))
+            time.sleep(3 * (attempt + 1))
+        if not data:
+            print("放棄", slug)
             continue
         for nd in data.get("nodes", []):
             if isinstance(nd, dict) and nd.get("name"):
@@ -152,8 +160,11 @@ def link_entities(question: str, g: dict) -> list[str]:
     q = _norm(question)
     names = []
     for n in g["nodes"]:
-        for a in [n["name"], *n.get("aliases", [])]:
-            if a in STOP_ALIAS or len(_norm(a)) < 2:
+        forms = [n["name"], *n.get("aliases", [])]
+        # 「Deepfake（深偽）」這種名字，括號裡外各算一個說法
+        forms += [p for f in list(forms) for p in re.split(r"[（）()]", f) if p.strip() and p != f]
+        for a in forms:
+            if a.strip() in STOP_ALIAS or len(_norm(a)) < 2:
                 continue
             names.append((_norm(a), n["id"]))
     names.sort(key=lambda x: -len(x[0]))
