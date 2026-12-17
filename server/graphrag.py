@@ -44,6 +44,8 @@ EXTRACT = """你在替「AI 說人話」網站建立知識圖譜。下面是《{
 {chunks}"""
 
 STOP_ALIAS = {"AI", "模型", "資料", "工具", "程式"}  # 太常見的字不拿來比對問題
+# 抽概念時模型偶爾只留英文名字，這裡補上網站文章裡的中文說法，讓問題找得到它
+EXTRA_ALIASES = {"Prompt injection": ["提示詞注入", "注入攻擊"]}
 # 太籠統的概念：圖上找路時不經過它們，不然什麼都會被「AI」連在一起
 GENERIC = {"AI", "AI（人工智慧）", "人工智慧", "模型", "資料", "工具", "回答", "問題", "程式", "步驟"}
 
@@ -164,7 +166,7 @@ def link_entities(question: str, g: dict) -> list[str]:
     q = _norm(question)
     names = []
     for n in g["nodes"]:
-        forms = [n["name"], *n.get("aliases", [])]
+        forms = [n["name"], *n.get("aliases", []), *EXTRA_ALIASES.get(n["id"], [])]
         # 「Deepfake（深偽）」這種名字，括號裡外各算一個說法
         forms += [p for f in list(forms) for p in re.split(r"[（）()]", f) if p.strip() and p != f]
         for a in forms:
@@ -242,20 +244,17 @@ def answer_graph(question: str, app) -> dict | None:
     edges = subgraph(ents, g)
     if not edges:
         return None
+    # 段落：先放一般檢索的前兩名（圖上的關係常常太簡略），再放關係出處的段落，最多 6 段
     chunk_ids: list[int] = []
+    try:
+        for hit in app.retrieve(question)[:2]:
+            chunk_ids.append(app.CHUNKS.index(hit[0]))
+    except Exception:
+        pass
     for e in edges:
         if e["chunk"] not in chunk_ids:
             chunk_ids.append(e["chunk"])
-    # 加上一般檢索的第一名，避免圖上的關係太簡略
-    try:
-        hits = app.retrieve(question)
-        if hits:
-            top = app.CHUNKS.index(hits[0][0])
-            if top not in chunk_ids:
-                chunk_ids.append(top)
-    except Exception:
-        pass
-    chunk_ids = chunk_ids[:5]
+    chunk_ids = chunk_ids[:6]
     num = {cid: n for n, cid in enumerate(chunk_ids, 1)}
     name = {n["id"]: n["name"] for n in g["nodes"]}
     rel_lines = "\n".join(f"- {name[e['s']]} —{e['rel']}→ {name[e['t']]}" + (f" [{num[e['chunk']]}]" if e["chunk"] in num else "")

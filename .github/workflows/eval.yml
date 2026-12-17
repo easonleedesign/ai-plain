@@ -1,6 +1,6 @@
 # 評估題組：手動執行（Actions 頁面 > Evaluate 問問小老師 > Run workflow），選要評估哪一個。
 # ask：問問小老師 20 題，約 40 次 API 呼叫。agent：Agent 體驗館 10 個情境，約 30 次 API 呼叫。
-# graphrag：建知識圖譜（約 10 次）＋ 16 題關係問題比較一般 RAG 和 GraphRAG（約 70 次）。都不到 0.5 美元。
+# graphrag：建知識圖譜（約 10 次）＋ 16 題關係問題比較一般 RAG 和 GraphRAG（約 70 次）。graphrag-eval：不重建圖，只重跑比較（約 70 次）。都不到 0.5 美元。
 # 結果存回 src/data/eval_results.json，推回 main 之後網站會自動重新部署，關於本站頁就會顯示新成績。
 name: Evaluate 問問小老師
 
@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: '要評估哪一個：ask＝問問小老師 20 題；agent＝Agent 體驗館 10 個情境；graphrag＝建知識圖譜並和一般 RAG 比較'
+        description: '要評估哪一個：ask＝問問小老師 20 題；agent＝Agent 體驗館 10 個情境；graphrag＝建知識圖譜並和一般 RAG 比較；graphrag-eval＝用現有的圖只重跑比較'
         type: choice
-        options: [ask, agent, graphrag]
+        options: [ask, agent, graphrag, graphrag-eval]
         default: ask
 
 permissions:
@@ -52,6 +52,15 @@ jobs:
         run: |
           python build_index.py
           python graphrag.py --build
+          python eval.py --relations
+      - name: 用現有的知識圖譜，只重跑比較
+        if: inputs.target == 'graphrag-eval'
+        working-directory: server
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
+        run: |
+          python build_index.py
           python eval.py --relations
       - name: 把結果存回 repo（推到 main 會觸發部署）
         env:
