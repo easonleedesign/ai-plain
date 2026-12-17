@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import { TOPICS } from '../data/site';
+import news from '../data/news.json';
+
+type Item = {
+  id: string; source: string; source_id: string; lang: string;
+  title: string; title_zh: string; summary: string; level: string;
+  topic: string | null; url: string; published: string; ai_summary: boolean;
+};
+
+const items = ((news.items || []) as Item[])
+  .filter(i => /^https?:\/\//.test(i.url))
+  .sort((a, b) => b.published.localeCompare(a.published));
+
+const LEVELS = ['生活', '入門', '進階'];
+const sources = [...new Set(items.map(i => i.source))];
+const topicTitle = (slug: string | null) => TOPICS.find(t => t.slug === slug)?.title;
+
+// 依台灣日期分組，published 已經是 +08:00 的時間
+const WEEK = '日一二三四五六';
+const dayLabel = (d: string) => {
+  const [y, m, day] = d.split('-').map(Number);
+  const w = new Date(Date.UTC(y, m - 1, day)).getUTCDay();
+  return `${m} 月 ${day} 日（${WEEK[w]}）`;
+};
+const groups: { day: string; items: Item[] }[] = [];
+for (const it of items) {
+  const day = it.published.slice(0, 10);
+  const g = groups.at(-1);
+  if (g && g.day === day) g.items.push(it); else groups.push({ day, items: [it] });
+}
+
+const updated = news.updated ? String(news.updated).replace('T', ' ').slice(0, 16) : '';
+---
+<Base title="AI 新聞雷達" description="每天整理 AI 新聞，附白話摘要和難度標籤。" current="news">
+  <div class="band">
+    <div class="wrap">
+      <h1>AI 新聞雷達</h1>
+      <p class="lead">每天早上 7 點從 6 個新聞來源挑出 AI 相關的新聞，用白話寫成兩三句摘要，標上看懂需要的程度。想讀全文，點「看原文」。</p>
+      {updated && <p class="note">最後更新：{updated}（台灣時間）</p>}
+    </div>
+  </div>
+  <div class="band plane">
+    <div class="wrap">
+      {items.length === 0 ? (
+        <p class="note">雷達剛開機，第一批新聞明天早上 7 點會出現在這裡。先去<a href="/map">學習地圖</a>挑一課讀讀看吧。</p>
+      ) : (
+        <>
+          <div class="filters">
+            <div class="chips" role="group" aria-label="難度">
+              <button type="button" class="chip" data-level="" aria-pressed="true">全部</button>
+              {LEVELS.map(l => <button type="button" class="chip" data-level={l} aria-pressed="false">{l}</button>)}
+            </div>
+            <label class="note" for="srcSel">來源</label>
+            <select id="srcSel" class="srcsel">
+              <option value="">全部來源</option>
+              {sources.map(s => <option value={s}>{s}</option>)}
+            </select>
+          </div>
+          <p class="note legend-line"><b>生活</b>：跟你我日常有關，不用背景知識。<b>入門</b>：懂一點 AI 名詞就能看。<b>進階</b>：比較技術，適合想當工程師的人。</p>
+          {groups.map(g => (
+            <section class="day" data-day={g.day}>
+              <h2>{dayLabel(g.day)}</h2>
+              <div class="newslist">
+                {g.items.map(it => (
+                  <article class="card news" data-level={it.level} data-source={it.source}>
+                    <div class="meta">
+                      {it.level && <span class="tag live">{it.level}</span>}
+                      <span class="note">{it.source}{it.lang === 'en' ? '・英文' : ''}・{it.published.slice(11, 16)}</span>
+                    </div>
+                    <h3>{it.title_zh || it.title}</h3>
+                    {it.title_zh && it.title_zh !== it.title && <p class="orig" lang={it.lang === 'en' ? 'en' : 'zh-Hant'}>{it.title}</p>}
+                    {it.summary && <p>{it.summary}</p>}
+                    <div class="links">
+                      <a href={it.url} target="_blank" rel="noopener noreferrer nofollow">看原文</a>
+                      {it.topic && topicTitle(it.topic) && <a href={`/topics/${it.topic}`}>相關課程：{topicTitle(it.topic)}</a>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+          <p id="noMatch" class="note" hidden>這個條件下沒有新聞，換個難度或來源看看。</p>
+        </>
+      )}
+      <p class="note">摘要由 AI 依新聞來源提供的標題和簡介寫成，可能有誤或漏掉重點，請以原文為準。新聞版權屬於各來源。</p>
+    </div>
+  </div>
+</Base>
+<style>
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:6px}
+  .filters .chips{margin-bottom:0}
+  .srcsel{font:inherit;font-size:15px;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+  .legend-line{margin-top:10px}
+  .day h2{margin:28px 0 12px}
+  .newslist{display:grid;gap:14px;max-width:760px}
+  .news h3{margin:8px 0 4px;font-size:20px;line-height:1.4}
+  .news p{margin:6px 0}
+  .news .orig{font-size:14px;color:var(--soft)}
+  .news .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .news .meta .note{margin:0}
+  .news .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+</style>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
+  const sel = document.getElementById('srcSel') as HTMLSelectElement | null;
+  let level = '';
+  function apply() {
+    const src = sel?.value || '';
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('section.day').forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll<HTMLElement>('article.news').forEach(a => {
+        const ok = (!level || a.dataset.level === level) && (!src || a.dataset.source === src);
+        a.hidden = !ok;
+        if (ok) n++;
+      });
+      sec.hidden = n === 0;
+      shown += n;
+    });
+    const none = document.getElementById('noMatch');
+    if (none) none.hidden = shown > 0;
+  }
+  chips.forEach(c => c.addEventListener('click', () => {
+    level = c.dataset.level || '';
+    chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    apply();
+  }));
+  sel?.addEventListener('change', apply);
+</script>

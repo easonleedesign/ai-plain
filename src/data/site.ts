@@ -24,7 +24,6 @@ export const ROUTES = [
 export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API || 'https://ai-plain.onrender.com').trim();
 
 export const COMING = [
-  { title: 'AI 新聞雷達', desc: '每天整理 AI 新聞，附白話摘要和難度標籤。' },
   ...(ASK_API ? [] : [{ title: '問問小老師', desc: '只根據本站文章回答的問答機器人，每個回答都附出處。' }]),
   { title: 'Agent 體驗館', desc: '看 AI 助理怎麼一步步規劃、使用工具。' },
   { title: '白話改寫模型', desc: '用微調訓練一個把專業說明翻成白話的小模型。' }

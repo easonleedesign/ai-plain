@@ -1,4 +1,5 @@
 # 推到 main 分支時，自動建置並部署到 GitHub Pages。
+# 每天台灣時間早上 7 點（UTC 23:00）也會跑一次：先更新 AI 新聞雷達，再部署。
 # 第一次使用：到 repo 的 Settings > Pages，把 Source 設成「GitHub Actions」。
 # 用 build:artifact 輸出相對路徑，所以放在 https://<帳號>.github.io/<repo>/ 子路徑也能正常運作。
 name: Deploy to GitHub Pages
@@ -7,9 +8,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '0 23 * * *'
 
 permissions:
-  contents: read
+  contents: write   # 新聞雷達要把每天的新聞存回 repo
   pages: write
   id-token: write
 
@@ -27,6 +30,34 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+
+      # ---- AI 新聞雷達：只在每天排程或手動執行時跑，一般推送不跑，避免多花錢 ----
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: '3.12'
+      - name: 抓新聞、寫白話摘要
+        if: github.event_name != 'push'
+        continue-on-error: true   # 新聞抓失敗也照樣部署網站
+        env:
+          # 在 repo 的 Settings > Secrets and variables > Actions 新增 OPENAI_API_KEY；沒設定就只放原文標題和簡介
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          NEWS_MODEL: ${{ vars.NEWS_MODEL || 'gpt-6-luna' }}
+        run: |
+          pip install --quiet "openai>=1.60"
+          python news/radar.py
+      - name: 把新聞存回 repo
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/news.json
+          if git diff --cached --quiet; then echo "新聞沒有變動"; exit 0; fi
+          git commit -m "news: 每日更新 AI 新聞雷達"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - run: npm run build:artifact
         env:
           # 想換問問小老師的後端網址時，可以在 repo 的 Actions Variables 新增 ASK_API_URL；沒設定就用 src/data/site.ts 裡的網址。
