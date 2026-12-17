@@ -1,0 +1,105 @@
+---
+// 「你來當 LLM」：用預先準備的假機率示範「猜下一個字」與 temperature
+---
+<div class="band plane">
+  <div class="wrap">
+    <h2>動手試試：你來當 LLM</h2>
+    <div class="demo" id="nw">
+      <div>
+        <div class="chips" data-starts role="group" aria-label="選一個開頭"></div>
+        <div class="sentence" data-sentence aria-live="polite"></div>
+        <div class="bars" data-bars></div>
+        <div class="slider">
+          <label for="nw-temp">創意度（工程師叫它 temperature）：<span data-tempval>1.0</span></label>
+          <input id="nw-temp" type="range" min="0.2" max="2" step="0.1" value="1" />
+          <div class="ends"><span>保守：幾乎都選最高的</span><span>大膽：冷門的字也有機會</span></div>
+        </div>
+        <div class="btns">
+          <button class="btn main" data-sample type="button">讓 AI 抽一個字</button>
+          <button class="btn" data-reset type="button">重來</button>
+        </div>
+        <p class="note">機率是示範用的假資料，真的模型會有幾萬個候選字。</p>
+      </div>
+      <div class="explain">
+        <h3>剛剛發生了什麼</h3>
+        <p>每一條長條是一個「下一個字」的候選，越長代表越可能出現。點長條是你幫它選，按「讓 AI 抽一個字」是照機率抽籤。</p>
+        <p>把創意度往左拉，長的會更長，AI 幾乎每次講一樣的話。往右拉，差距變小，回答比較多變，也比較容易講出怪話。</p>
+        <p>真正的 LLM 就是一直重複這件事，一個字接一個字，直到它猜下一個是「結束」。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import { esc } from '../../scripts/progress';
+  const LM: Record<string, [string, number][]> = {
+    '今天天氣真': [['好', .55], ['熱', .2], ['冷', .12], ['悶', .08], ['差', .05]],
+    '今天天氣真好': [['，適合去河濱騎車', .4], ['，想出去走走', .35], ['，但聽說下午會下雨', .25]],
+    '今天天氣真熱': [['，好想喝手搖飲', .5], ['，冷氣開起來', .3], ['，出門記得防曬', .2]],
+    '今天天氣真冷': [['，晚上想吃火鍋', .55], ['，記得多穿一件', .3], ['，被窩出不去', .15]],
+    '今天天氣真悶': [['，好像快下雨了', .6], ['，心情也悶悶的', .4]],
+    '今天天氣真差': [['，還是待在家好了', .6], ['，不知道航班會不會延誤', .4]],
+    '我想喝一杯': [['珍珠奶茶', .42], ['咖啡', .3], ['水', .14], ['紅酒', .09], ['熱可可', .05]],
+    '我想喝一杯珍珠奶茶': [['，半糖少冰', .6], ['，要大杯的', .25], ['，可是我在減糖', .15]],
+    '我想喝一杯咖啡': [['，不然會睡著', .5], ['，冰美式就好', .35], ['，配一塊蛋糕', .15]],
+    '我想喝一杯水': [['，剛運動完好渴', .7], ['，順便吃維他命', .3]],
+    '我想喝一杯紅酒': [['，慶祝今天準時下班', .6], ['，配牛排剛好', .4]],
+    '我想喝一杯熱可可': [['，暖暖手', .7], ['，加棉花糖', .3]],
+    '捷運下一站是': [['台北車站', .38], ['市政府', .22], ['西門', .18], ['動物園', .12], ['淡水', .1]],
+    '捷運下一站是台北車站': [['，可轉乘台鐵與高鐵', .65], ['，人好多', .35]],
+    '捷運下一站是市政府': [['，跨年要提早出門', .55], ['，旁邊就是百貨公司', .45]],
+    '捷運下一站是西門': [['，左側車門開啟', .6], ['，要去吃麵線', .4]],
+    '捷運下一站是動物園': [['，貓熊館在等我', .55], ['，記得帶水', .45]],
+    '捷運下一站是淡水': [['，去看夕陽', .7], ['，買阿給吃', .3]]
+  };
+  const STARTS = ['今天天氣真', '我想喝一杯', '捷運下一站是'];
+  const root = document.getElementById('nw');
+  if (root) {
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    let start = STARTS[0], text = start, added = '', temp = 1;
+    const dist = () => {
+      const c = LM[text];
+      if (!c) return null;
+      const w = c.map(([t, p]) => [t, Math.pow(p, 1 / temp)] as [string, number]);
+      const sum = w.reduce((a, [, x]) => a + x, 0);
+      return w.map(([t, x]) => [t, x / sum] as [string, number]);
+    };
+    const render = () => {
+      q('[data-starts]').innerHTML = STARTS.map(s => `<button type="button" class="chip" data-start="${esc(s)}" aria-pressed="${s === start}">${esc(s)}…</button>`).join('');
+      const base = text.slice(0, text.length - added.length);
+      q('[data-sentence]').innerHTML = esc(base) + (added ? `<span class="new">${esc(added)}</span>` : '') + '<span class="cursor" aria-hidden="true"></span>';
+      const d = dist();
+      const sample = q<HTMLButtonElement>('[data-sample]');
+      if (!d) {
+        q('[data-bars]').innerHTML = '<p class="explain">這句話差不多說完了。真正的 LLM 會一直接下去，直到它猜下一個是「結束」。按「重來」或換一個開頭再試。</p>';
+        sample.disabled = true;
+        return;
+      }
+      sample.disabled = false;
+      const max = Math.max(...d.map(x => x[1]));
+      q('[data-bars]').innerHTML = d.map(([t, p], i) => `<button type="button" class="bar${p === max ? ' top' : ''}" data-i="${i}" aria-label="選「${esc(t)}」，機率 ${Math.round(p * 100)}%"><span class="tok">${esc(t)}</span><span class="track"><span class="fill" style="width:${(p * 100).toFixed(1)}%"></span></span><span class="pct">${Math.round(p * 100)}%</span></button>`).join('');
+    };
+    const pick = (i: number) => { const d = dist(); if (!d || !d[i]) return; added = d[i][0]; text += added; render(); };
+    q('[data-starts]').addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-start]');
+      if (!b) return;
+      start = b.dataset.start!; text = start; added = ''; render();
+    });
+    q('[data-bars]').addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]');
+      if (b) pick(Number(b.dataset.i));
+    });
+    q('[data-sample]').addEventListener('click', () => {
+      const d = dist(); if (!d) return;
+      let r = Math.random(), i = 0;
+      for (; i < d.length - 1; i++) { r -= d[i][1]; if (r <= 0) break; }
+      pick(i);
+    });
+    q('[data-reset]').addEventListener('click', () => { text = start; added = ''; render(); });
+    q<HTMLInputElement>('#nw-temp').addEventListener('input', e => {
+      temp = Number((e.target as HTMLInputElement).value);
+      q('[data-tempval]').textContent = temp.toFixed(1);
+      render();
+    });
+    render();
+  }
+</script>

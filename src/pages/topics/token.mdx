@@ -1,0 +1,59 @@
+---
+layout: ../../layouts/Topic.astro
+slug: token
+title: Token 是什麼？
+oneliner: Token 是 AI 讀文字的小單位。AI 一次能讀多少、使用要收多少錢，都是用 token 算。
+quiz:
+  - q: 為什麼很長的對話，AI 會忘記最前面講的事？
+    o: ["它故意不理你", "超過上下文視窗，最前面的 token 被擠掉了", "它的記憶體壞了"]
+    a: 1
+    w: AI 一次只能看固定數量的 token，太長時前面的部分就看不到了。
+  - q: 一個 token 一定等於一個字嗎？
+    o: ["是", "不是，可能是一個字、半個英文單字或一個常見詞", "只有英文才有 token"]
+    a: 1
+    w: 切法取決於模型的「字典」，常見的詞可以一塊搞定。
+  - q: 用 AI 的 API 時，費用通常怎麼算？
+    o: ["按使用時間", "按輸入和輸出的 token 數", "按問題的難度"]
+    a: 1
+    w: 多數服務依 token 計費，所以丟很長的文件會比較貴。
+refs:
+  - label: "Sennrich et al., 2016, Neural Machine Translation of Rare Words with Subword Units"
+    href: https://arxiv.org/abs/1508.07909
+---
+import TokenSplitter from '../../components/demos/TokenSplitter.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<TokenSplitter />
+
+<Analogy title="樂高積木和便條紙" miss="樂高積木大小固定，token 卻有長有短：常見的詞一塊，罕見的字可能要好幾塊。而且 AI 的「便條紙」很大，現在的模型常能放下一整本書的量。">
+
+AI 不是一個字一個字讀，而是先把句子拆成一塊塊「積木」，這些積木就是 token。
+
+AI 一次能看的積木有上限，像桌上只放得下固定張數的便條紙。對話太長，最早的那幾張就會被擠到桌子外面。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: '一個 token 就是一個字', right: '不一定。常見的詞可能一個 token，少見的英文單字可能被切成好幾塊。' },
+  { wrong: '聊多久 AI 都記得', right: '超過上下文視窗的部分，AI 就看不到了。重要的事可以在新對話裡再講一次。' },
+  { wrong: 'token 數只跟字數有關', right: '也跟語言和每個模型的切法有關，同一段話在不同模型可能差很多。' }
+]} />
+
+<Uses items={[
+  { t: '估算 AI 費用', d: '公司用 AI 處理大量文件前，先估 token 數就知道大概要花多少。' },
+  { t: '判斷能不能一次丟進去', d: '很長的合約或報告，要確認沒有超過模型的上下文視窗。' },
+  { t: '長對話開新視窗', d: '聊太久 AI 開始忘東忘西時，把重點整理好，開新對話再貼上。' }
+]} />
+
+<Engineer>
+
+- 現代模型多用子詞切法（subword），例如 BPE：從單一字元開始，把最常一起出現的組合合併成新的 token。
+- 每個模型有自己的 tokenizer 和詞彙表，同一段文字在不同模型的 token 數不同。
+- 上下文視窗 = 輸入 + 輸出的 token 總上限。超過時要截斷、摘要或用 RAG 只放相關段落。
+- API 計費通常分輸入 token 和輸出 token，輸出的單價通常比較高。
+- 每個 token 會先轉成一個向量（embedding），模型才開始計算。
+
+</Engineer>

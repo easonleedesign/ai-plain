@@ -1,0 +1,50 @@
+---
+// 判斷題卡片：「真的還是編的」「可疑還是正常」共用。
+interface Props {
+  id: string; title: string; intro?: string; note?: string;
+  labels: [string, string];
+  items: { text: string; answer: 0 | 1; why: string }[];
+}
+const { id, title, intro, note, labels, items } = Astro.props;
+---
+<div class="band plane">
+  <div class="wrap" id={id} data-choice>
+    <h2>{title}</h2>
+    {intro && <p>{intro}</p>}
+    <div class="cards">
+      {items.map((x, i) => (
+        <div class="card" data-i={i} data-answer={x.answer} data-why={x.why}>
+          <p style="margin:0">{x.text}</p>
+          <div class="btns" style="margin-top:auto">
+            <button class="btn" type="button" data-pick="0">{labels[0]}</button>
+            <button class="btn" type="button" data-pick="1">{labels[1]}</button>
+          </div>
+          <p class="verdict" hidden></p>
+        </div>
+      ))}
+    </div>
+    <p class="score" aria-live="polite" style="margin-top:14px"></p>
+    {note && <p class="note">{note}</p>}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach(root => {
+    let done = 0, right = 0;
+    const total = root.querySelectorAll('.card').length;
+    root.addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-pick]');
+      if (!b) return;
+      const card = b.closest<HTMLElement>('.card')!;
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      const ok = b.dataset.pick === card.dataset.answer;
+      done++; if (ok) right++;
+      card.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach(x => { x.disabled = true; if (x === b) x.classList.add('main'); });
+      const v = card.querySelector<HTMLElement>('.verdict')!;
+      v.hidden = false;
+      v.classList.add(ok ? 'good' : 'bad');
+      v.textContent = (ok ? '判斷正確。' : '這題比較難。') + card.dataset.why;
+      if (done === total) root.querySelector('.score')!.textContent = `你判斷對了 ${right} / ${total} 題。`;
+    });
+  });
+</script>

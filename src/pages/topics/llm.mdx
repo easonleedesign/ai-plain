@@ -1,0 +1,59 @@
+---
+layout: ../../layouts/Topic.astro
+slug: llm
+title: LLM 是什麼？
+oneliner: LLM 是一個很會「猜下一個字」的程式。猜得夠準，看起來就像在說話。
+quiz:
+  - q: LLM 最核心在做的事是什麼？
+    o: ["上網搜尋答案", "根據前文猜下一個字", "從資料庫查標準答案"]
+    a: 1
+    w: 它一個字一個字地猜，猜得夠準就像在說話。
+  - q: 把「創意度」調高會怎樣？
+    o: ["回答更正確", "回答更多變，也更容易怪怪的", "回答變得更短"]
+    a: 1
+    w: 冷門的字也有機會被抽到，所以更多變，但不一定更正確。
+  - q: LLM 講得很肯定，代表什麼？
+    o: ["一定是對的", "它查證過了", "只代表它覺得這樣接最順"]
+    a: 2
+    w: 語氣肯定不等於正確，重要的事要自己查證。
+refs:
+  - label: "Vaswani et al., 2017, Attention Is All You Need"
+    href: https://arxiv.org/abs/1706.03762
+  - label: "Ouyang et al., 2022, Training language models to follow instructions with human feedback"
+    href: https://arxiv.org/abs/2203.02155
+---
+import NextWord from '../../components/demos/NextWord.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<NextWord />
+
+<Analogy title="超級輸入法" miss="輸入法只看你剛打的幾個字。LLM 會把整段對話都考慮進去，所以你前面講過的事，它後面還記得（在一定長度內）。">
+
+手機打字時，輸入法會跳出「下一個字」的建議。LLM 也在做同一件事，只是它讀過的文字多到像整座圖書館，所以能接出整段通順的回答。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: '它會上網查最新資料', right: '不一定。LLM 本身只靠訓練時讀過的文字，要查新資料得另外接搜尋或資料庫（就是 RAG）。' },
+  { wrong: '它講得很肯定，所以一定對', right: '它是在猜最像的字，不是在查證。猜錯時也會講得很順，這叫「幻覺」。' },
+  { wrong: '同一個問題答案都一樣', right: '因為有抽籤的成分，同一題問兩次可能不一樣，創意度越高差越多。' }
+]} />
+
+<Uses items={[
+  { t: '寫信打草稿', d: '給它重點，請它寫成禮貌的 email，你再修。' },
+  { t: '整理會議記錄', d: '貼上逐字稿，請它列出決定事項和待辦。' },
+  { t: '看懂外文菜單', d: '翻譯之外，還能解釋這道菜是什麼。' }
+]} />
+
+<Engineer>
+
+- LLM（Large Language Model）多半是 Transformer 架構的解碼器，任務是「給前文，預測下一個 token 的機率分布」。
+- Token 是模型處理文字的單位，中文常是一到兩個字，英文常是半個到一個單字。
+- Temperature 會在 softmax 前把分數除以 T：T 小分布變尖，T 大分布變平。上面的滑桿就是這個公式。
+- 上下文視窗（context window）限制一次能看多少 token，超過的部分模型看不到。
+- 訓練通常分三段：大量文字的預訓練、指令微調、再用人類回饋（RLHF）調整回答風格。
+
+</Engineer>

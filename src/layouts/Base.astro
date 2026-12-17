@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description: string; current?: 'home' | 'map' | 'glossary' | 'topic' }
+const { title, description, current } = Astro.props;
+const fullTitle = title === 'AI 說人話' ? title : `${title}｜AI 說人話`;
+const nav = [
+  { href: '/', label: '首頁', key: 'home' },
+  { href: '/map', label: '學習地圖', key: 'map' },
+  { href: '/glossary', label: '名詞辭典', key: 'glossary' }
+];
+---
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="claude:search" content="用白話文解釋 AI 的科普網站。每個主題有一句話解釋、生活比喻、互動小實驗和三題小測驗，主題包括 LLM、Token、幻覺、提示詞、RAG、AI Agent 和 AI 詐騙辨識。白底黑字、灰色區塊、黃色重點，像一本好讀的入門書。" />
+  <meta name="description" content={description} />
+  <meta property="og:site_name" content="AI 說人話" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="theme-color" content="#ffe600" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" />
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="/">AI 說人話</a>
+      <nav aria-label="主選單">
+        {nav.map(n => <a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="band">
+    <div class="wrap">
+      <p>AI 說人話。用白話文解釋 AI，給沒有技術背景的人。之後會加入 AI 新聞雷達、問問小老師與 Agent 體驗館。</p>
+    </div>
+  </footer>
+</body>
+</html>

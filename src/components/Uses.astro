@@ -1,0 +1,12 @@
+---
+interface Props { title?: string; items: { t: string; d: string }[] }
+const { title = '生活中的應用', items } = Astro.props;
+---
+<div class="band">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <ul class="uses">
+      {items.map(x => <li><b>{x.t}</b><br />{x.d}</li>)}
+    </ul>
+  </div>
+</div>

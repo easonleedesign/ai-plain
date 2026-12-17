@@ -1,0 +1,58 @@
+---
+// 提示詞組合器：勾越多「交代事項」，AI 的回答越接近你要的
+---
+<div class="band plane">
+  <div class="wrap" id="pb">
+    <h2>動手試試：交代 AI 寫一則請假訊息</h2>
+    <div class="demo">
+      <div>
+        <p>勾選你要交代的內容，看提示詞和 AI 的回答怎麼變。</p>
+        <div class="toggles" data-toggles></div>
+      </div>
+      <div>
+        <h3>你的提示詞</h3>
+        <pre class="promptbox" data-prompt></pre>
+        <p style="margin-top:14px"><b>清楚程度</b></p>
+        <div class="meter"><span data-meter></span></div>
+        <h3 style="margin-top:18px">AI 可能的回答</h3>
+        <div class="explain"><p class="answer" data-out></p></div>
+        <p class="note">回答是示範用的範例，不是真的呼叫 AI。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import { esc } from '../../scripts/progress';
+  const PARTS = [
+    { k: 'who', label: '對象：寫給我的主管', text: '對象是我的主管。' },
+    { k: 'why', label: '原因與日期：12/20（五）帶小孩打預防針', text: '我 12/20（五）要帶小孩去打預防針，想請一天特休。' },
+    { k: 'handover', label: '交接：工作交給小林代理', text: '手上的報表會在 12/19 前交給小林代理。' },
+    { k: 'tone', label: '語氣：禮貌但簡短', text: '語氣禮貌但簡短。' },
+    { k: 'format', label: '格式：三句以內，不要客套開場', text: '三句以內，不要客套的開場白。' }
+  ];
+  const root = document.getElementById('pb');
+  if (root) {
+    root.querySelector('[data-toggles]')!.innerHTML = PARTS.map(p => `<label><input type="checkbox" data-k="${p.k}"><span>${esc(p.label)}</span></label>`).join('');
+    const render = () => {
+      const on = new Set([...root.querySelectorAll<HTMLInputElement>('[data-k]:checked')].map(x => x.dataset.k));
+      const picked = PARTS.filter(p => on.has(p.k));
+      root.querySelector('[data-prompt]')!.textContent = ['幫我寫一則請假訊息。', ...picked.map(p => p.text)].join('\n');
+      const m = root.querySelector<HTMLElement>('[data-meter]')!;
+      m.style.width = (20 + picked.length * 16) + '%';
+      const has = (k: string) => on.has(k);
+      let out: string;
+      if (!has('who') && !has('why')) out = '您好，我想請假，謝謝。（AI 不知道寫給誰、請哪天、為什麼，只好寫得很空泛。）';
+      else {
+        const greet = has('who') ? '主管您好，' : '您好，';
+        const body = has('why') ? '我 12/20（五）要帶小孩去打預防針，想請一天特休。' : '我想在近期請假一天。';
+        const hand = has('handover') ? '手上的報表會在 12/19 前交給小林代理。' : '';
+        const polite = has('format') ? '麻煩您核准，謝謝。' : (has('tone') ? '再麻煩您核准，謝謝。' : '不好意思造成您的困擾，若有任何需要配合的地方請隨時告訴我，再次感謝您的體諒與支持，謝謝。');
+        const opener = has('format') || has('tone') ? '' : '希望您一切都好。';
+        out = greet + opener + body + hand + polite;
+      }
+      root.querySelector('[data-out]')!.textContent = out;
+    };
+    root.addEventListener('change', render);
+    render();
+  }
+</script>

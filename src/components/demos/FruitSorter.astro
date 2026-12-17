@@ -1,0 +1,97 @@
+---
+// 「AI 怎麼學會分水果」：最近鄰居法（1-NN）。例子越多，猜得越準。
+---
+<div class="band plane">
+  <div class="wrap" id="fs">
+    <h2>動手試試：教 AI 分水果</h2>
+    <div class="demo">
+      <div>
+        <div class="svgbox"><svg data-plot viewBox="0 0 600 380" role="img" aria-label="水果散佈圖：橫軸是大小，縱軸是甜度"></svg></div>
+        <div class="legend" aria-hidden="true"><span>● 實心：給 AI 看的例子</span><span>○ 空心：AI 要猜的新水果</span><span>✕ 猜錯</span></div>
+      </div>
+      <div>
+        <div class="slider">
+          <label for="fs-n">給 AI 看幾個例子：<span data-n>3</span> 個</label>
+          <input id="fs-n" type="range" min="3" max="60" step="3" value="3" />
+          <div class="ends"><span>很少</span><span>很多</span></div>
+        </div>
+        <p class="big"><span data-acc></span></p>
+        <p data-msg></p>
+        <div class="explain">
+          <p>我們沒有告訴 AI「檸檬是小的、酸的」這種規則，只給它看例子。遇到新水果時，它找最像的那個例子，照抄答案。</p>
+          <p>點圖上任何地方放一顆新水果，看 AI 怎麼猜。</p>
+        </div>
+        <p class="note">水果的大小和甜度是示範用的模擬資料。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const root = document.getElementById('fs');
+  if (root) {
+    // 固定亂數種子，每次打開看到的資料都一樣
+    let seed = 7;
+    const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const gauss = () => { const u = 1 - rand(), v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const KINDS = [
+      { name: '檸檬', x: 5, y: 2.8, fill: '#f2d518' },
+      { name: '橘子', x: 7, y: 7, fill: '#f08a24' },
+      { name: '葡萄柚', x: 9.6, y: 4.6, fill: '#d9566b' }
+    ];
+    type P = { x: number; y: number; k: number; guess?: number };
+    const make = (k: number): P => ({ x: KINDS[k].x + gauss() * 1.1, y: KINDS[k].y + gauss() * 1.2, k });
+    const train: P[] = [], test: P[] = [];
+    for (let i = 0; i < 20; i++) for (let k = 0; k < 3; k++) train.push(make(k));
+    for (let i = 0; i < 10; i++) for (let k = 0; k < 3; k++) test.push(make(k));
+    const X0 = 2, X1 = 13, Y0 = 0, Y1 = 10, L = 50, R = 585, T = 15, B = 330;
+    const sx = (x: number) => L + (x - X0) / (X1 - X0) * (R - L);
+    const sy = (y: number) => B - (y - Y0) / (Y1 - Y0) * (B - T);
+    const nearest = (p: { x: number; y: number }, pts: P[]) => {
+      let best = pts[0], bd = Infinity;
+      for (const t of pts) { const d = (t.x - p.x) ** 2 + (t.y - p.y) ** 2; if (d < bd) { bd = d; best = t; } }
+      return best.k;
+    };
+    const svg = root.querySelector<SVGSVGElement>('[data-plot]')!;
+    const input = root.querySelector<HTMLInputElement>('#fs-n')!;
+    let added: { x: number; y: number } | null = null;
+    const draw = () => {
+      const n = Number(input.value);
+      const seen = train.slice(0, n);
+      let right = 0;
+      test.forEach(t => { t.guess = nearest(t, seen); if (t.guess === t.k) right++; });
+      const acc = Math.round(right / test.length * 100);
+      root.querySelector('[data-n]')!.textContent = String(n);
+      root.querySelector('[data-acc]')!.textContent = `猜對 ${right} / ${test.length} 顆（${acc}%）`;
+      root.querySelector('[data-msg]')!.textContent = n <= 6 ? '例子太少，AI 常常把橘子和葡萄柚搞混。把滑桿往右拉試試。' : acc >= 90 ? '例子夠多，AI 大部分都猜對了。剩下猜錯的，多半是長得真的很像的水果。' : '例子變多，猜對的也變多了。';
+      let g = '';
+      for (let v = 2; v <= 12; v += 2) g += `<line x1="${sx(v)}" x2="${sx(v)}" y1="${T}" y2="${B}" stroke="var(--line)" stroke-width="1"/><text x="${sx(v)}" y="${B + 18}" font-size="13" text-anchor="middle" fill="var(--soft)">${v}</text>`;
+      for (let v = 0; v <= 10; v += 2) g += `<line x1="${L}" x2="${R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 8}" y="${sy(v) + 4}" font-size="13" text-anchor="end" fill="var(--soft)">${v}</text>`;
+      g += `<text x="${(L + R) / 2}" y="${B + 40}" font-size="14" text-anchor="middle" fill="var(--ink)">大小（公分）→</text>`;
+      g += `<text x="14" y="${(T + B) / 2}" font-size="14" text-anchor="middle" fill="var(--ink)" transform="rotate(-90 14 ${(T + B) / 2})">甜度 →</text>`;
+      KINDS.forEach(k => { g += `<text x="${sx(k.x)}" y="${sy(k.y) - 42}" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${k.name}</text>`; });
+      test.forEach(t => {
+        const c = KINDS[t.guess!].fill;
+        g += `<circle cx="${sx(t.x)}" cy="${sy(t.y)}" r="7" fill="var(--bg)" stroke="${c}" stroke-width="3"/>`;
+        if (t.guess !== t.k) g += `<path d="M${sx(t.x) - 9} ${sy(t.y) - 9}l18 18M${sx(t.x) + 9} ${sy(t.y) - 9}l-18 18" stroke="var(--bad)" stroke-width="2.5"/>`;
+      });
+      seen.forEach(t => { g += `<circle cx="${sx(t.x)}" cy="${sy(t.y)}" r="7" fill="${KINDS[t.k].fill}" stroke="var(--ink)" stroke-width="1.5"/>`; });
+      if (added) {
+        const k = nearest(added, seen);
+        const px = sx(added.x), py = sy(added.y);
+        g += `<rect x="${px - 9}" y="${py - 9}" width="18" height="18" rx="4" fill="${KINDS[k].fill}" stroke="var(--ink)" stroke-width="2.5"/>`;
+        const tx = Math.min(Math.max(px, 110), 520);
+        g += `<rect x="${tx - 62}" y="${py - 46}" width="124" height="28" rx="8" fill="var(--ink)"/><text x="${tx}" y="${py - 27}" font-size="14" text-anchor="middle" fill="var(--bg)">AI 猜：${KINDS[k].name}</text>`;
+      }
+      svg.innerHTML = g;
+    };
+    svg.addEventListener('click', e => {
+      const r = svg.getBoundingClientRect();
+      const vx = (e.clientX - r.left) / r.width * 600, vy = (e.clientY - r.top) / r.height * 380;
+      if (vx < L || vx > R || vy < T || vy > B) return;
+      added = { x: X0 + (vx - L) / (R - L) * (X1 - X0), y: Y0 + (B - vy) / (B - T) * (Y1 - Y0) };
+      draw();
+    });
+    input.addEventListener('input', draw);
+    draw();
+  }
+</script>

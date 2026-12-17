@@ -1,0 +1,60 @@
+---
+layout: ../../layouts/Topic.astro
+slug: what-is-ai
+title: AI 是什麼？
+oneliner: AI 不是照著寫好的規則做事，而是看了很多例子之後，自己找出規則。
+quiz:
+  - q: 「機器學習」和傳統寫程式最大的差別是？
+    o: ["機器學習跑得比較快", "機器學習是給例子讓電腦自己找規則", "機器學習不需要電腦"]
+    a: 1
+    w: 傳統程式是人寫好規則，機器學習是給例子讓電腦自己歸納。
+  - q: 上面的水果實驗裡，AI 猜得更準的主要原因是？
+    o: ["我們教了它更多規則", "它看了更多例子", "它變得更有意識"]
+    a: 1
+    w: 例子越多、越多樣，AI 找到的規則就越可靠。
+  - q: 如果訓練用的例子都來自同一種人，會發生什麼事？
+    o: ["沒有影響", "AI 對其他人可能判斷不準", "AI 會自己補齊"]
+    a: 1
+    w: 資料有偏差，AI 學到的規則也會有偏差。
+refs:
+  - label: "Google Machine Learning Crash Course"
+    href: https://developers.google.com/machine-learning/crash-course
+---
+import FruitSorter from '../../components/demos/FruitSorter.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<FruitSorter />
+
+<Analogy title="教小孩認貓" miss="小孩看幾隻貓就學會了，AI 通常要看成千上萬個例子。而且 AI 只會在它看過的範圍裡猜，遇到完全沒看過的東西，它也會硬猜一個答案。">
+
+教小孩認貓，不會說「四隻腳、有鬍鬚、會喵喵叫的就是貓」。你只是一直指著說「這是貓」「那是狗」，看多了，小孩自己就會分。
+
+機器學習也是這樣：不寫規則，給很多例子，讓電腦自己找出規則。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: 'AI 有自己的想法', right: '現在的 AI 是從資料裡找規律的程式，沒有意識，也沒有自己的目的。' },
+  { wrong: 'AI 一定比人準', right: '在它學過的範圍裡常常很準，超出範圍或資料有偏差時，錯得比人還離譜。' },
+  { wrong: 'AI 就是機器人', right: '大部分 AI 沒有身體，是藏在手機、網站、相機裡的程式。' }
+]} />
+
+<Uses items={[
+  { t: '相簿自動認人', d: '手機相簿把同一個人的照片放在一起，就是學過很多臉的例子。' },
+  { t: '垃圾郵件過濾', d: '看過大量被標成垃圾信的例子，新的垃圾信也能擋下來。' },
+  { t: '導航預估塞車', d: '從過去的車流資料，猜你現在出門幾點會到。' }
+]} />
+
+<Engineer>
+
+- **機器學習**：從資料中學出一個函數 f(x) ≈ y。上面的實驗是最簡單的「最近鄰居法」（k-NN，k=1）。
+- **三大類**：監督式學習（有標準答案，例如分類）、非監督式學習（沒有答案，例如分群）、強化學習（從獎勵中學，例如下棋）。
+- **深度學習**：用多層神經網路自動學出特徵，特別適合圖片、聲音、文字。LLM 就是深度學習的一種。
+- **訓練與推論**：訓練是調整模型參數，推論是用訓練好的模型做預測。
+- **過擬合**：只記住訓練資料、遇到新資料就失準。要用沒看過的測試資料評估。
+- **資料偏差**：訓練資料不具代表性，模型就會帶著偏見。
+
+</Engineer>

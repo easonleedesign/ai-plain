@@ -1,0 +1,53 @@
+---
+// Agent 一步一步做事：想 → 用工具 → 看結果 → 再想 → 請你確認
+---
+<div class="band plane">
+  <div class="wrap" id="ag">
+    <h2>動手試試：看 AI 助理一步步做事</h2>
+    <p><b>你的要求：</b>「週六想帶小孩在台北找個室內的地方放電，幫我安排一下。」</p>
+    <div class="demo">
+      <ol class="steps" data-steps aria-live="polite"></ol>
+      <div>
+        <div class="btns" style="margin-top:0">
+          <button class="btn main" type="button" data-next>下一步</button>
+          <button class="btn" type="button" data-all>全部顯示</button>
+          <button class="btn" type="button" data-reset>重來</button>
+        </div>
+        <div class="explain" style="margin-top:16px">
+          <p><b>想</b>：AI 決定下一步要做什麼。</p>
+          <p><b>用工具</b>：AI 不是自己變出答案，而是呼叫工具，例如查天氣、找地點、看行事曆。這叫 Function Calling。</p>
+          <p><b>請你確認</b>：會改動你東西的事（加行程、付錢、寄信），好的 Agent 會先問你。</p>
+        </div>
+        <p class="note">工具結果與地點名稱都是虛構的示範資料。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import { esc } from '../../scripts/progress';
+  const STEPS: { kind: 'think' | 'tool' | 'result' | 'ask'; label: string; text: string }[] = [
+    { kind: 'think', label: '想', text: '要安排週六行程，我需要知道：天氣、適合小孩的室內地點、你那天什麼時候有空。' },
+    { kind: 'tool', label: '用工具', text: '呼叫 <code>check_weather(地點="台北", 日期="週六")</code>' },
+    { kind: 'result', label: '結果', text: '週六下雨機率 70%。→ 確定要找室內的地方。' },
+    { kind: 'tool', label: '用工具', text: '呼叫 <code>search_places(關鍵字="台北 親子 室內")</code>' },
+    { kind: 'result', label: '結果', text: '找到 3 個：星星科學館、彩虹室內遊樂場、大樹圖書館兒童區。' },
+    { kind: 'tool', label: '用工具', text: '呼叫 <code>read_calendar(日期="週六")</code>' },
+    { kind: 'result', label: '結果', text: '上午有空，下午 3 點有家庭聚餐。' },
+    { kind: 'think', label: '想', text: '安排在上午，選離家最近、適合小孩跑跳的彩虹室內遊樂場，10:00 到 12:00。' },
+    { kind: 'ask', label: '請你確認', text: '「週六上午 10 點到 12 點去彩虹室內遊樂場，中午前回來準備聚餐。要我把這個行程加進你的行事曆嗎？」' }
+  ];
+  const root = document.getElementById('ag');
+  if (root) {
+    let shown = 1;
+    const render = () => {
+      root.querySelector('[data-steps]')!.innerHTML = STEPS.slice(0, shown).map(s => `<li><span class="kind${s.kind === 'tool' ? ' tool' : s.kind === 'ask' ? ' ask' : ''}">${esc(s.label)}</span><span>${s.text}</span></li>`).join('');
+      const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+      next.disabled = shown >= STEPS.length;
+      next.textContent = shown >= STEPS.length ? '完成，等你回覆' : '下一步';
+    };
+    root.querySelector('[data-next]')!.addEventListener('click', () => { shown = Math.min(STEPS.length, shown + 1); render(); });
+    root.querySelector('[data-all]')!.addEventListener('click', () => { shown = STEPS.length; render(); });
+    root.querySelector('[data-reset]')!.addEventListener('click', () => { shown = 1; render(); });
+    render();
+  }
+</script>

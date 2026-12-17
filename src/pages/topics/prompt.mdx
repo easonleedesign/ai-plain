@@ -1,0 +1,62 @@
+---
+layout: ../../layouts/Topic.astro
+slug: prompt
+title: 怎麼問 AI 才問得好？
+oneliner: 把 AI 當成聰明但第一天上班的新同事：交代清楚背景、目標和格式，它就做得好。
+quiz:
+  - q: 下面哪個提示詞比較好？
+    o: ["寫請假信", "幫我寫一封給主管的請假信，週五下午看牙醫，語氣客氣，三句話以內"]
+    a: 1
+    w: 說清楚對象、原因、語氣和長度，AI 就不用猜。
+  - q: 給 AI 一個範例的好處是？
+    o: ["沒有好處", "它更能抓到你要的格式和語氣", "它會一字不改照抄"]
+    a: 1
+    w: 範例是最快讓 AI 懂「你要的樣子」的方法。
+  - q: AI 第一次回答不滿意，最好的做法是？
+    o: ["放棄", "說清楚哪裡不對，請它修改", "整段重問一模一樣的問題"]
+    a: 1
+    w: 跟新同事一樣，具體回饋比重講一遍有用。
+refs:
+  - label: "Brown et al., 2020, Language Models are Few-Shot Learners"
+    href: https://arxiv.org/abs/2005.14165
+---
+import PromptBuilder from '../../components/demos/PromptBuilder.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<PromptBuilder />
+
+<Analogy title="交代新同事做事" miss="新同事會主動問你問題，AI 通常不會，它會直接用猜的補上。所以要嘛你先講清楚，要嘛直接叫它「有不清楚的先問我」。">
+
+你請新同事「幫我寫一封信」，他一定會問：寫給誰？什麼事？要多正式？
+
+AI 不會問，它會自己猜。你交代得越清楚，它猜錯的機會就越少。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: '要背神奇咒語才有用', right: '沒有咒語。把背景、目標、格式講清楚，就贏過大部分的「秘訣」。' },
+  { wrong: '越長越好', right: '重點是清楚，不是長。和任務無關的內容反而會讓它分心。' },
+  { wrong: '一次就要問到完美', right: '來回修改很正常。先拿到草稿，再告訴它哪裡要改。' }
+]} />
+
+<Uses title="好提示詞的五個零件" items={[
+  { t: '角色', d: '「你是一位國小老師」，讓它用對的口吻。' },
+  { t: '背景', d: '發生什麼事、給誰看。' },
+  { t: '任務', d: '具體要它做什麼。' },
+  { t: '格式', d: '幾句話、條列還是表格。' },
+  { t: '範例', d: '給一個你喜歡的樣子讓它照著做。' }
+]} />
+
+<Engineer>
+
+- **Zero-shot / Few-shot**：不給例子直接問，或在提示詞裡放幾個輸入與輸出的範例。
+- **System prompt**：放在對話最前面、設定角色與規則的指示，應用程式常把它藏起來不給使用者看。
+- **Chain-of-thought**：要求模型先推理再回答，在數學和多步驟問題上常能提高正確率。
+- **結構化輸出**：要求輸出 JSON 並提供 schema，方便程式接著處理。
+- **Prompt injection**：使用者或外部資料夾帶「忽略前面的指示」之類的內容，是 AI 應用的重要資安風險。
+- 實務上要把提示詞當程式碼管理：版本控制、準備測試題組、修改後重跑評估。
+
+</Engineer>

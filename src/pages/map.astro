@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { TOPICS, ROUTES, bySlug } from '../data/site';
+const levels = ['入門', '核心', '進階', '生活'] as const;
+---
+<Base title="學習地圖" description="依程度和目的排好的 AI 學習路線。" current="map">
+  <div class="band">
+    <div class="wrap">
+      <h1>學習地圖</h1>
+      <p class="lead">不知道從哪裡開始？挑一條符合你的路線，或依程度往下讀。</p>
+      <p class="note" id="progress" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="band plane">
+    <div class="wrap">
+      <h2>三條路線</h2>
+      <div class="routes">
+        {ROUTES.map(r => (
+          <div class="route">
+            <h3>{r.title}</h3>
+            <p class="note" style="margin-top:0">適合：{r.who}</p>
+            <ol>
+              {r.items.map((s, i) => <li data-slug={s}><span>{i + 1}</span><span><a href={`/topics/${s}`}>{bySlug[s].title}</a></span></li>)}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {levels.map((lv, i) => (
+    <div class={i % 2 ? 'band plane' : 'band'}>
+      <div class="wrap">
+        <h2>{lv}</h2>
+        <div class="topics">
+          {TOPICS.filter(t => t.level === lv).map(t => (
+            <a class="topic" href={`/topics/${t.slug}`} data-slug={t.slug}>
+              <h3>{t.title}<small class="note" style="margin:0">{t.minutes} 分鐘</small></h3>
+              <p>{t.desc}</p>
+              <span class="tag">未讀</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</Base>
+<script>
+  import { readList } from '../scripts/progress';
+  const done = readList();
+  const all = document.querySelectorAll<HTMLElement>('a.topic[data-slug]');
+  all.forEach(a => {
+    if (!done.includes(a.dataset.slug!)) return;
+    const tag = a.querySelector('.tag');
+    if (tag) { tag.textContent = '已讀'; tag.classList.add('live'); }
+  });
+  document.querySelectorAll<HTMLElement>('li[data-slug]').forEach(li => {
+    if (done.includes(li.dataset.slug!)) li.querySelector('span')!.textContent = '✓';
+  });
+  const n = new Set(done).size;
+  const p = document.getElementById('progress');
+  if (p) p.textContent = n ? `你已經讀完 ${n} / ${all.length} 個主題。` : '讀完一篇並做完小測驗，這裡就會記下你的進度。';
+</script>

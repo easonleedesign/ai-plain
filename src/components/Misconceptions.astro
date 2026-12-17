@@ -1,0 +1,12 @@
+---
+interface Props { items: { wrong: string; right: string }[] }
+const { items } = Astro.props;
+---
+<div class="band plane2">
+  <div class="wrap">
+    <h2>常見誤解</h2>
+    <div class="mis">
+      {items.map(x => <div><b>{x.wrong}</b>{x.right}</div>)}
+    </div>
+  </div>
+</div>

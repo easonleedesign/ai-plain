@@ -1,0 +1,77 @@
+---
+// Token 切切看：簡化版切法，示範「AI 是怎麼把文字切成小塊」以及上下文視窗滿了會怎樣
+---
+<div class="band plane">
+  <div class="wrap" id="tk">
+    <h2>動手試試：把一句話切成 token</h2>
+    <div class="demo">
+      <div>
+        <label class="note" for="tk-text">輸入或修改文字</label>
+        <textarea id="tk-text">我今天在捷運上用 ChatGPT 寫了一封 email，花了 3 分鐘。</textarea>
+        <div class="btns">
+          <button class="btn" type="button" data-long>貼一段長文看看</button>
+          <button class="btn" type="button" data-short>回到短句</button>
+        </div>
+        <div class="toks" data-toks aria-live="polite"></div>
+      </div>
+      <div>
+        <p class="big" data-count></p>
+        <p data-detail></p>
+        <p><b>AI 的便條紙</b>（假設一次只能放 60 個 token）</p>
+        <div class="meter"><span data-meter></span></div>
+        <p data-window style="margin-top:10px"></p>
+        <p class="note">這是簡化的切法，用來說明概念。實際切法和數量依每個模型的「字典」而不同。</p>
+      </div>
+    </div>
+  </div>
+</div>
+<style is:global>
+  .toks .t0{background:var(--plane)}.toks .t1{background:#fff3a0;color:#111}.toks .t2{background:var(--plane2);outline:1px solid var(--line)}.toks .t3{background:#cfe6ff;color:#111}
+  .toks .drop{opacity:.35;text-decoration:line-through}
+</style>
+<script>
+  import { esc } from '../../scripts/progress';
+  const WORDS = new Set('今天 捷運 一封 分鐘 我們 因為 所以 可以 什麼 時候 人工 智慧 問題 工作 學習 資料 台灣 台北 手機 電腦 知道 覺得 喜歡 不是 沒有 已經 還是 如果 但是 這個 那個 一個 大家 現在 明天 昨天 時間 朋友 老師 學生 會議 報告 主管 同事 下午 上午 晚上 早上 客戶 公司 需要 整理 記錄 重點 回覆 信件'.split(' '));
+  const LIMIT = 60;
+  const LONG = '下午三點的會議重點整理：第一，客戶希望下週五前收到新版報價。第二，設計稿需要再改兩個地方，主管請小林負責。第三，下個月的活動預算還沒確定，要等財務回覆。另外提醒大家，明天早上九點有系統維護，九點到十點之間無法登入公司信箱，請提前把需要的資料下載好。如果有任何問題，請在今天晚上之前回覆這封信件。';
+  function tokenize(s: string) {
+    const out: string[] = [];
+    let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      let m: RegExpMatchArray | null;
+      if ((m = s.slice(i).match(/^ ?[A-Za-z]+/))) {
+        const w = m[0];
+        if (w.trim().length <= 5) out.push(w);
+        else { out.push(w.slice(0, w.length - w.trim().length + 4)); for (let j = w.length - w.trim().length + 4; j < w.length; j += 4) out.push(w.slice(j, j + 4)); }
+        i += w.length;
+      } else if ((m = s.slice(i).match(/^ ?\d{1,3}/))) { out.push(m[0]); i += m[0].length; }
+      else if (/[一-鿿]/.test(ch)) { const two = s.slice(i, i + 2); if (WORDS.has(two)) { out.push(two); i += 2; } else { out.push(ch); i += 1; } }
+      else { out.push(ch); i += 1; }
+    }
+    return out;
+  }
+  const root = document.getElementById('tk');
+  if (root) {
+    const ta = root.querySelector<HTMLTextAreaElement>('#tk-text')!;
+    const SHORT = ta.value;
+    const render = () => {
+      const toks = tokenize(ta.value);
+      const over = Math.max(0, toks.length - LIMIT);
+      root.querySelector('[data-toks]')!.innerHTML = toks.map((t, i) => `<span class="t${i % 4}${i < over ? ' drop' : ''}">${esc(t)}</span>`).join('');
+      const chars = [...ta.value.replace(/\s/g, '')].length;
+      root.querySelector('[data-count]')!.textContent = `${toks.length} 個 token`;
+      root.querySelector('[data-detail]')!.textContent = `${chars} 個字元。注意「ChatGPT」被切成兩塊，常見的詞（像「今天」）可以一塊搞定。`;
+      const m = root.querySelector<HTMLElement>('[data-meter]')!;
+      m.style.width = Math.min(100, toks.length / LIMIT * 100) + '%';
+      m.classList.toggle('full', over > 0);
+      root.querySelector('[data-window]')!.textContent = over > 0
+        ? `超過了 ${over} 個 token。最前面劃掉的部分，AI 會看不到，這就是長對話「前面的事它忘了」的原因。`
+        : `還剩 ${LIMIT - toks.length} 個 token 的空間。`;
+    };
+    ta.addEventListener('input', render);
+    root.querySelector('[data-long]')!.addEventListener('click', () => { ta.value = LONG; render(); });
+    root.querySelector('[data-short]')!.addEventListener('click', () => { ta.value = SHORT; render(); });
+    render();
+  }
+</script>

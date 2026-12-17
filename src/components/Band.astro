@@ -1,0 +1,11 @@
+---
+// 全寬色帶區塊。tone: 'plane'（深灰）| 'plane2'（淺灰）| 不填（白）
+interface Props { tone?: 'plane' | 'plane2'; title?: string }
+const { tone, title } = Astro.props;
+---
+<div class:list={['band', tone]}>
+  <div class="wrap">
+    {title && <h2>{title}</h2>}
+    <slot />
+  </div>
+</div>

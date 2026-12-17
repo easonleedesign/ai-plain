@@ -1,0 +1,59 @@
+---
+layout: ../../layouts/Topic.astro
+slug: rag
+title: RAG 是什麼？
+oneliner: RAG 就是讓 AI「開書考」：先去找相關的資料，再根據資料回答。
+quiz:
+  - q: RAG 主要解決什麼問題？
+    o: ["讓 AI 打字更快", "讓 AI 根據你給的最新、私有資料回答", "讓 AI 不用耗電"]
+    a: 1
+    w: AI 沒讀過你公司的文件，RAG 讓它先查再答。
+  - q: 如果找不到相關資料，好的 RAG 系統應該？
+    o: ["隨便編一個答案", "說「資料裡沒有」", "回答上一題的答案"]
+    a: 1
+    w: 找不到就說找不到，這是 RAG 減少亂講的關鍵。
+  - q: 「開書考」比喻中，「書」指的是？
+    o: ["AI 的大腦", "你提供的文件資料庫", "網路上所有的網頁"]
+    a: 1
+    w: 書是你準備的資料，例如規章、手冊、FAQ。
+refs:
+  - label: "Lewis et al., 2020, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+    href: https://arxiv.org/abs/2005.11401
+---
+import OpenBook from '../../components/demos/OpenBook.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<OpenBook />
+
+<Analogy title="閉書考和開書考" miss="開書考的學生自己會判斷哪一頁有用。RAG 的「找資料」是程式在做，找錯頁，AI 就會根據錯的資料回答。所以資料怎麼切、怎麼找，跟 AI 本身一樣重要。">
+
+一般的 AI 像在考閉書考，只能靠記憶，忘了就亂猜。
+
+RAG 讓它考開書考：先翻到相關的那幾頁，再根據那幾頁回答。書上沒寫的，就說沒寫。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: 'RAG 就是重新訓練 AI', right: '不是。AI 本身沒變，只是回答前先把相關資料塞給它看。換資料不用重訓。' },
+  { wrong: '有 RAG 就不會出錯', right: '找錯資料、資料本身過時，答案一樣會錯。要定期更新資料，並讓回答附上出處。' },
+  { wrong: '資料丟越多越好', right: 'AI 一次能看的量有限，丟太多無關資料反而會讓答案變差。' }
+]} />
+
+<Uses items={[
+  { t: '公司內部問答', d: '員工問請假規定，AI 根據員工手冊回答並附上條文。' },
+  { t: '客服機器人', d: '根據產品說明書和 FAQ 回答客戶問題。' },
+  { t: '社區公告助手', d: '就像上面的示範，根據管委會公告回答住戶問題。' }
+]} />
+
+<Engineer>
+
+- 流程：文件切塊（chunking）→ 轉成向量（embedding）→ 存入向量資料庫 → 問題也轉成向量 → 找最相似的幾塊 → 連同問題一起交給 LLM。
+- 上面的示範用「兩字詞重疊率」代替向量相似度，並排除太常見的詞，概念相同但簡單很多。
+- 常見工具：LangChain / LlamaIndex 串流程，Chroma、pgvector、FAISS 當向量資料庫。
+- 進階技巧：混合檢索（關鍵字 + 向量）、重新排序（rerank）、改寫問題再檢索。
+- 評估：檢索命中率、回答忠實度、以及「找不到時有沒有拒答」。
+
+</Engineer>

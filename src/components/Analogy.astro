@@ -1,0 +1,17 @@
+---
+// 生活比喻 + 比喻不準的地方（誠實說明比喻的極限）
+interface Props { title: string; miss: string }
+const { title, miss } = Astro.props;
+---
+<div class="band">
+  <div class="wrap cols">
+    <div class="prose-body">
+      <h2>生活比喻：{title}</h2>
+      <slot />
+    </div>
+    <div>
+      <h2>比喻不準的地方</h2>
+      <p>{miss}</p>
+    </div>
+  </div>
+</div>

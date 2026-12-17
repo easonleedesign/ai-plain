@@ -1,0 +1,98 @@
+---
+// 閉書考 vs 開書考：用虛構的社區公告示範 RAG 的「先找資料、再回答」
+---
+<div class="band plane">
+  <div class="wrap" id="ob">
+    <h2>動手試試：同一題，閉書考和開書考</h2>
+    <p>下面的「課本」是一份社區管理室公告。選一題或自己打一題，看兩種 AI 怎麼回答。</p>
+    <div class="chips" data-presets role="group" aria-label="選一個問題"></div>
+    <form class="ask" data-form>
+      <label class="note" for="ob-q" style="flex-basis:100%">或自己問（例如：訪客可以停多久？）</label>
+      <input id="ob-q" type="text" autocomplete="off" placeholder="輸入問題" />
+      <button class="btn main" type="submit">問問看</button>
+    </form>
+    <div class="exam">
+      <div class="closed">
+        <h3>閉書考 <span class="tag">沒有 RAG</span></h3>
+        <p class="answer" data-closed></p>
+      </div>
+      <div class="open">
+        <h3>開書考 <span class="tag live">有 RAG</span></h3>
+        <p class="answer" data-open></p>
+        <div class="found" data-found></div>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">課本：社區公告全文</h3>
+    <div class="book" data-book></div>
+    <p class="note">公告是虛構的示範資料。這裡用「兩個字一組比對」找相關段落，忽略「可以」「管理」這類到處都有的詞；真正的 RAG 會用向量（embedding）比對意思。</p>
+  </div>
+</div>
+<script>
+  import { esc } from '../../scripts/progress';
+  const DOCS = [
+    { t: '垃圾與資源回收', b: '垃圾車每週一、二、四、五、六晚上 7:30 到社區大門口，週三與週日停收。資源回收請在週二、週五分類後一起拿下樓。' },
+    { t: '包裹代收', b: '管理室代收包裹，平日 9:00 到 21:00 可以領取。生鮮包裹請在當天領走。包裹超過 7 天未領，會通知寄件人退回。' },
+    { t: '訪客停車', b: '訪客車位在 B1，請先在管理室登記車號，每次最多停 3 小時。住戶車位不可借給訪客。' },
+    { t: '游泳池開放時間', b: '游泳池只在夏季（5 月到 10 月）開放，每天 6:00 到 21:00。每週一下午清潔，暫停開放。冬天（11 月到隔年 4 月）不開放。' },
+    { t: '管理費繳費', b: '管理費每兩個月繳一次，可以用超商代收、銀行轉帳，或在管理室繳現金。逾期一個月會在公布欄提醒。' },
+    { t: '寵物規定', b: '社區可以養寵物。寵物進出公共區域請牽繩或放在提籠，搭電梯時請抱起。寵物便溺請主人立即清理。' }
+  ];
+  const PRESETS = [
+    { q: '垃圾車幾點來？', closed: '垃圾車大多晚上 8 點左右到，每天都會收。' },
+    { q: '包裹放多久會被退回？', closed: '一般包裹大概可以放 14 天。' },
+    { q: '游泳池冬天有開嗎？', closed: '游泳池通常全年開放，冬天會有溫水。' },
+    { q: '可以養寵物嗎？', closed: '大部分社區都可以養，沒有特別規定。' },
+    { q: '健身房幾點開？', closed: '健身房通常早上 6 點開到晚上 10 點。' }
+  ];
+  const clean = (s: string) => s.replace(/[\s，。、？?！!：:（）()「」]/g, '');
+  const grams = (s: string) => { const c = clean(s), g = new Set<string>(); for (let i = 0; i < c.length - 1; i++) g.add(c.slice(i, i + 2)); return [...g]; };
+  // 出現在 3 段以上的詞太常見，比對時忽略（概念上類似 TF-IDF 的 IDF）
+  const DF: Record<string, number> = {};
+  DOCS.forEach(d => grams(d.t + d.b).forEach(x => { DF[x] = (DF[x] || 0) + 1; }));
+  const keyGrams = (q: string) => grams(q).filter(x => (DF[x] || 0) < 3);
+  const search = (q: string) => {
+    const g = keyGrams(q);
+    if (!g.length) return [];
+    return DOCS.map((d, i) => { const hits = g.filter(x => (d.t + d.b).includes(x)); return { i, d, hits, score: hits.length / g.length }; }).sort((a, b) => b.score - a.score);
+  };
+  const mark = (s: string, hits: string[]) => { let out = esc(s); hits.forEach(h => { const e = esc(h); out = out.split(e).join(`<mark>${e}</mark>`); }); return out; };
+  const root = document.getElementById('ob');
+  if (root) {
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const input = q<HTMLInputElement>('#ob-q');
+    const ask = (question: string, closed?: string) => {
+      q('[data-closed]').textContent = closed || '沒開書時，AI 只能憑訓練時的印象猜。它可能講得很像真的，但跟這個社區的規定無關。';
+      const top = search(question).filter(x => x.score >= 0.15).slice(0, 2);
+      root.querySelectorAll<HTMLElement>('[data-doc]').forEach(el => el.classList.toggle('hit', top.some(x => String(x.i) === el.dataset.doc)));
+      if (!top.length) {
+        q('[data-open]').textContent = '我翻了公告，裡面沒有提到這件事，所以不亂猜。建議直接問管理室。';
+        q('[data-found]').innerHTML = '';
+        return;
+      }
+      const best = top[0];
+      const kg = keyGrams(question);
+      const sent = best.d.b.split('。').filter(Boolean).map(s => ({ s, n: kg.filter(x => s.includes(x)).length + (/\d/.test(s) ? .5 : 0) })).sort((a, b) => b.n - a.n)[0].s;
+      q('[data-open]').textContent = `根據公告〈${best.d.t}〉：${sent}。`;
+      q('[data-found]').innerHTML = '<p class="note" style="margin:0">AI 翻到的段落：</p>' + top.map(x => `<div><b>${esc(x.d.t)}<span class="score">相關度 ${Math.round(x.score * 100)}%</span></b>${mark(x.d.b, x.hits)}</div>`).join('');
+    };
+    q('[data-presets]').innerHTML = PRESETS.map((p, i) => `<button type="button" class="chip" data-p="${i}" aria-pressed="${i === 0}">${esc(p.q)}</button>`).join('');
+    q('[data-book]').innerHTML = DOCS.map((d, i) => `<div data-doc="${i}"><b>${esc(d.t)}</b><br>${esc(d.b)}</div>`).join('');
+    q('[data-presets]').addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-p]');
+      if (!b) return;
+      root.querySelectorAll('[data-presets] .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+      const p = PRESETS[Number(b.dataset.p)];
+      input.value = p.q;
+      ask(p.q, p.closed);
+    });
+    q('[data-form]').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (!v) return;
+      root.querySelectorAll('[data-presets] .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      ask(v, PRESETS.find(x => x.q === v)?.closed);
+    });
+    input.value = PRESETS[0].q;
+    ask(PRESETS[0].q, PRESETS[0].closed);
+  }
+</script>

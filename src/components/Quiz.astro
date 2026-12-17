@@ -1,0 +1,44 @@
+---
+// 三題小測驗。答完全部題目後，把這一課記成「已讀」（存在讀者自己的瀏覽器）。
+interface Props { id: string; items: { q: string; o: string[]; a: number; w: string }[] }
+const { id, items } = Astro.props;
+---
+<div class="quiz" data-quiz={id} data-items={JSON.stringify(items)}>
+  {items.map((x, qi) => (
+    <div class="q" data-q={qi}>
+      <p>{qi + 1}. {x.q}</p>
+      <div class="opts">{x.o.map((o, oi) => <button type="button" class="opt" data-o={oi}>{o}</button>)}</div>
+      <p class="why" hidden></p>
+    </div>
+  ))}
+  <p class="score" aria-live="polite"></p>
+</div>
+<script>
+  import { markRead } from '../scripts/progress';
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach(box => {
+    const id = box.dataset.quiz!;
+    const qs = JSON.parse(box.dataset.items || '[]');
+    const answered: Record<number, boolean> = {};
+    box.addEventListener('click', e => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.opt');
+      if (!b) return;
+      const qEl = b.closest<HTMLElement>('.q')!;
+      const qi = Number(qEl.dataset.q), x = qs[qi];
+      if (qi in answered) return;
+      answered[qi] = Number(b.dataset.o) === x.a;
+      qEl.querySelectorAll<HTMLButtonElement>('.opt').forEach(o => {
+        if (Number(o.dataset.o) === x.a) o.classList.add('right');
+        if (o === b) o.classList.add('picked');
+        if (o === b && !answered[qi]) o.classList.add('wrongpick');
+      });
+      const why = qEl.querySelector<HTMLElement>('.why')!;
+      why.hidden = false;
+      why.textContent = (answered[qi] ? '答對了。' : '再想想。') + x.w;
+      if (Object.keys(answered).length === qs.length) {
+        const n = Object.values(answered).filter(Boolean).length;
+        box.querySelector('.score')!.textContent = `答對 ${n} / ${qs.length} 題。這一課已記成「已讀」。`;
+        markRead(id);
+      }
+    });
+  });
+</script>

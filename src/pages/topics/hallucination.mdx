@@ -1,0 +1,70 @@
+---
+layout: ../../layouts/Topic.astro
+slug: hallucination
+title: AI 為什麼會亂講？
+oneliner: AI 是在猜「最像正確答案的句子」，不是在查資料。猜錯時，它照樣講得頭頭是道，這叫「幻覺」。
+quiz:
+  - q: AI 回答附了書名和數字，代表什麼？
+    o: ["一定有這本書", "它查過了", "書名和數字也可能是它編的"]
+    a: 2
+    w: 書名、人名、統計數字都是幻覺的常見重災區，要自己查證。
+  - q: 哪一種問題最容易出現幻覺？
+    o: ["很常見的常識", "冷門、很新或很細節的事", "數學加法"]
+    a: 1
+    w: 訓練資料裡越少見的東西，AI 越容易用「看起來合理」的內容補上。
+  - q: 降低幻覺比較有效的做法是？
+    o: ["叫它不要說謊", "給它可靠資料，並要求附出處", "把問題問得更兇"]
+    a: 1
+    w: 給資料再回答（就是 RAG）、要求標出處，都能明顯減少亂編。
+refs:
+  - label: "Ji et al., 2023, Survey of Hallucination in Natural Language Generation"
+    href: https://arxiv.org/abs/2202.03629
+---
+import ChoiceCards from '../../components/demos/ChoiceCards.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<ChoiceCards
+  id="hc"
+  title="試試看：真的還是 AI 編的？"
+  intro="下面四句都是「AI 回答」的口氣。你分得出哪些是真的、哪些是編的嗎？"
+  labels={['真的', '編的']}
+  note="這四句是本站為了練習寫的。重點是：編的句子聽起來一樣有自信。"
+  items={[
+    { text: '在一大氣壓下，水加熱到攝氏 100 度會沸騰。', answer: 0, why: '這是常識，也查得到。' },
+    { text: '根據王大明 2019 年的著作《夜市經濟與人工智慧》，台灣有 87% 的夜市攤販使用 AI 點餐。', answer: 1, why: '這本書和數字都是編的。有書名、有年份、有百分比，看起來很專業，正是幻覺最常見的樣子。' },
+    { text: '地球繞太陽一圈大約要 365 天。', answer: 0, why: '這是真的，所以才有一年 365 天（外加閏年調整）。' },
+    { text: '一項大型研究發現，人在睡前看手機會讓隔天記憶力下降 42%。', answer: 1, why: '「一項研究」沒說是誰做的，數字又很精確，這類說法要特別小心。這句是編的。' }
+  ]}
+/>
+
+<Analogy title="考試時不會也要寫滿的學生" miss="學生知道自己在亂寫，AI 不知道。它沒有「我不確定」的感覺，除非被特別訓練或要求，它通常不會主動說不知道。">
+
+有些學生考試遇到不會的題目，不會空白，會寫一段看起來很像答案的內容。
+
+AI 也是這樣：它的工作是接出最順的句子，就算不知道答案，也會接出一段「很像答案」的話。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: 'AI 亂講是故意騙人', right: '它沒有「騙」的意圖，只是在猜最像的字。但結果一樣可能誤導你。' },
+  { wrong: '新版 AI 已經不會亂講了', right: '會越來越少，但不會完全消失。重要的事，例如醫療、法律、金錢，一定要查原始來源。' },
+  { wrong: '有附連結就是真的', right: '連結本身也可能是編的。點進去看，確認內容真的有講這件事。' }
+]} />
+
+<Uses title="怎麼跟 AI 相處才安全" items={[
+  { t: '要求附出處', d: '請它列出來源，再點進去確認。' },
+  { t: '自己給資料', d: '把官方文件貼給它，請它「只根據這份資料」回答。' },
+  { t: '交叉查證', d: '重要數字用搜尋引擎或官方網站再查一次。' }
+]} />
+
+<Engineer>
+
+- **幻覺（hallucination）**：模型輸出流暢但不符合事實或不符合輸入資料的內容。
+- 原因包括：訓練目標是預測下一個 token 而不是求真、訓練資料的雜訊與過時、解碼時的抽樣隨機性。
+- 緩解方法：RAG（以檢索結果為依據）、要求引用並驗證、降低 temperature、讓模型可以回答「不知道」、用另一個模型或規則檢查輸出。
+- 評估：用有標準答案的題組測事實正確率，RAG 系統還要測「回答是否忠於檢索到的段落」（faithfulness）。
+
+</Engineer>

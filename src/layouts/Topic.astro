@@ -1,0 +1,44 @@
+---
+// 所有主題頁（src/pages/topics/*.mdx）共用的版型。
+// 結構：一句話解釋 → MDX 內文（比喻、互動、誤解、應用、工程師版）→ 小測驗 → 參考來源 → 下一課
+import Base from './Base.astro';
+import Quiz from '../components/Quiz.astro';
+import { TOPICS } from '../data/site';
+
+const { frontmatter } = Astro.props;
+const { slug, title, kicker, oneliner, quiz = [], refs = [] } = frontmatter;
+const i = TOPICS.findIndex(t => t.slug === slug);
+const next = TOPICS[i + 1];
+const meta = TOPICS[i];
+---
+<Base title={title} description={oneliner} current="topic">
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker">{kicker ?? meta?.level}・約 {meta?.minutes ?? 6} 分鐘</p>
+      <h1>{title}</h1>
+      <p class="oneliner">{oneliner}</p>
+    </div>
+  </div>
+
+  <slot />
+
+  <div class="band plane">
+    <div class="wrap">
+      <h2>三題小測驗</h2>
+      <Quiz id={slug} items={quiz} />
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      {refs.length > 0 && <>
+        <h3>參考來源</h3>
+        <ul class="refs">{refs.map((r: { label: string; href: string }) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+      </>}
+      <div class="btns">
+        {next ? <a class="btn main" href={`/topics/${next.slug}`}>下一課：{next.title}</a> : <a class="btn main" href="/map">回學習地圖</a>}
+        <a class="btn" href="/">回首頁</a>
+      </div>
+    </div>
+  </div>
+</Base>

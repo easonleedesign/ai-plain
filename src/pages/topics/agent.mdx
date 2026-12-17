@@ -1,0 +1,61 @@
+---
+layout: ../../layouts/Topic.astro
+slug: agent
+title: AI Agent 是什麼？
+oneliner: 一般 AI 只會回答，AI Agent 會自己動手：想一下、用工具、看結果，再決定下一步。
+quiz:
+  - q: AI Agent 和一般聊天機器人最大的差別是？
+    o: ["Agent 比較會聊天", "Agent 會自己使用工具、分步驟完成任務", "Agent 不需要 LLM"]
+    a: 1
+    w: Agent 會規劃步驟、呼叫工具，並根據結果調整。
+  - q: 為什麼 Agent 在付錢或寄信前應該先問你？
+    o: ["因為它很有禮貌", "因為這些動作做了就收不回來", "因為它不會用"]
+    a: 1
+    w: 會花錢、會影響別人、無法復原的事，應該由人決定。
+  - q: MCP 比較像下面哪個東西？
+    o: ["USB-C 接頭", "一顆新的 CPU", "一種程式語言"]
+    a: 0
+    w: MCP 是統一的接頭規格，讓各種工具用同一種方式接上 AI。
+refs:
+  - label: "Yao et al., 2022, ReAct: Synergizing Reasoning and Acting in Language Models"
+    href: https://arxiv.org/abs/2210.03629
+  - label: "Model Context Protocol 官方網站"
+    href: https://modelcontextprotocol.io
+---
+import AgentSteps from '../../components/demos/AgentSteps.astro';
+import Analogy from '../../components/Analogy.astro';
+import Misconceptions from '../../components/Misconceptions.astro';
+import Uses from '../../components/Uses.astro';
+import Engineer from '../../components/Engineer.astro';
+
+<AgentSteps />
+
+<Analogy title="會自己跑腿的助理" miss="真的助理會察覺「這件事怪怪的」，Agent 不一定會。它可能照著網頁上的假指示做事，所以權限要給得剛好，重要的步驟要有人把關。">
+
+一般的 AI 像諮詢專線：你問，它答，事情還是你自己去做。
+
+AI Agent 像一位會跑腿的助理：你說「幫我安排週六帶小孩出去玩」，它會自己查天氣、找地點、看營業時間，最後拿一個方案回來問你。
+
+</Analogy>
+
+<Misconceptions items={[
+  { wrong: 'Agent 什麼都能自己做', right: '它只能用你接給它的工具，沒有工具就只能說。' },
+  { wrong: '交給 Agent 就不用管了', right: '它可能走錯步驟或被錯誤資訊誤導。花錢、寄信、刪除這類動作，應該讓它先問你。' },
+  { wrong: 'Agent 是另一種新的 AI 模型', right: 'Agent 通常是「LLM + 工具 + 一個反覆思考的流程」，大腦還是 LLM。' }
+]} />
+
+<Uses items={[
+  { t: '整理行程', d: '查天氣、找地點、排時間，最後給你一份可以確認的計畫。' },
+  { t: '寫程式助手', d: '讀程式碼、跑測試、看錯誤訊息、再修改，一直到測試通過。' },
+  { t: '資料整理', d: '下載報表、清理資料、畫成圖表，最後寫一段摘要。' }
+]} />
+
+<Engineer>
+
+- **ReAct 迴圈**：Thought（想）→ Action（呼叫工具）→ Observation（看結果）→ 重複，直到可以回答。上面的示範就是這個流程。
+- **Function Calling**：開發者用 JSON schema 描述工具，模型輸出「要呼叫哪個工具、參數是什麼」，由程式真正執行，再把結果餵回模型。
+- **MCP（Model Context Protocol）**：統一 AI 應用和外部工具、資料來源的接法，像 USB-C 一樣，一個工具寫一次，各種 AI 應用都能接。
+- **安全設計**：最小權限、危險動作需要人確認（human-in-the-loop）、限制迴圈步數與花費、記錄每一步方便除錯。
+- **框架**：LangChain / LangGraph、各家 Agent SDK。重點是流程設計和評估，不是框架本身。
+
+</Engineer>
