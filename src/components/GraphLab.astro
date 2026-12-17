@@ -39,7 +39,8 @@ for (const e of graph?.edges ?? []) {
           </div>
         ))}
       </div>
-      <p class="note">{sum.total} 題關係問題，同一位 AI 評審判斷答對沒有，{sum.date}。知識圖譜有 {sum.nodes} 個概念、{sum.edges} 條關係，GraphRAG 有 {sum.graph_used} 題真的用到圖，其他題找不到對應的概念，改用一般 RAG。</p>
+      <p class="note">{sum.total} 題關係問題，同一位 AI 評審判斷答對沒有，{sum.date}。知識圖譜有 {sum.nodes} 個概念、{sum.edges} 條關係，{sum.graph_used < sum.total ? `GraphRAG 有 ${sum.graph_used} 題真的用到圖，其他題找不到對應的概念，改用一般 RAG。` : '每一題 GraphRAG 都用到了圖。'}</p>
+      <p>我們的結論：在這麼小的網站上，兩種方法答對的題數差不多。同樣的題目重跑一次，AI 評審的判斷就可能差一兩題，所以差一題不算分出高下。GraphRAG 的好處是能說出概念「怎麼連起來」，例如提示詞注入會讓 AI Agent 照著網頁上的假指示做事；代價是要先多花一筆費用建圖，回答也稍微慢一點。文章越多、課與課之間的關係越複雜，圖的幫助才會越明顯。</p>
       <details>
         <summary>每一題的結果</summary>
         <div class="table-wrap"><table class="rr">
