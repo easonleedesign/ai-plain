@@ -1,0 +1,144 @@
+---
+// GraphRAG 實驗（開發提示詞手冊第 10 項）：本站的知識圖譜，加上一般 RAG 和 GraphRAG 的比較結果。
+// 資料由 GitHub Actions「Evaluate 問問小老師」選 graphrag 產生：src/data/graph.json、src/data/graphrag_eval.json。
+const one = (g: Record<string, unknown>) => Object.values(g)[0] as any;
+const graph = one(import.meta.glob('../data/graph.json', { eager: true, import: 'default' }));
+const ev = one(import.meta.glob('../data/graphrag_eval.json', { eager: true, import: 'default' }));
+const sum = ev?.summary;
+const pct = (x: number) => Math.round(x * 100);
+
+// 只畫關係最多的 30 個概念，手機上才看得清楚；完整的關係用下面的選單查
+const degree: Record<string, number> = {};
+for (const e of graph?.edges ?? []) { degree[e.s] = (degree[e.s] || 0) + 1; degree[e.t] = (degree[e.t] || 0) + 1; }
+const nodes = (graph?.nodes ?? []).filter((n: any) => degree[n.id]).sort((a: any, b: any) => degree[b.id] - degree[a.id]);
+const top = new Set(nodes.slice(0, 30).map((n: any) => n.id));
+const plot = graph ? {
+  nodes: nodes.filter((n: any) => top.has(n.id)).map((n: any) => ({ id: n.id, name: n.name, desc: n.desc, d: degree[n.id] })),
+  edges: graph.edges.filter((e: any) => top.has(e.s) && top.has(e.t)).map((e: any) => ({ s: e.s, t: e.t, rel: e.rel })),
+} : null;
+const name = Object.fromEntries((graph?.nodes ?? []).map((n: any) => [n.id, n.name]));
+const rels: Record<string, { other: string; text: string; slug: string; section: string }[]> = {};
+for (const e of graph?.edges ?? []) {
+  const text = `${name[e.s]} ${e.rel} ${name[e.t]}`;
+  (rels[e.s] ||= []).push({ other: e.t, text, slug: e.slug, section: e.section });
+  (rels[e.t] ||= []).push({ other: e.s, text, slug: e.slug, section: e.section });
+}
+---
+<div class="band" id="graphrag">
+  <div class="wrap">
+    <h2>GraphRAG 實驗：問「關係」的時候誰比較強？</h2>
+    <p>一般 RAG 找「跟問題最像的段落」。問「A 和 B 有什麼關係」時，答案常常分散在兩課，最像的段落不一定剛好講到關係。GraphRAG 先把每一課的概念和關係整理成一張圖，回答時沿著圖上的關係找資料。</p>
+
+    {sum ? <>
+      <div class="gl-cols">
+        {['rag', 'graph'].map(m => (
+          <div class="card">
+            <p class="kicker2" style="margin:0">{m === 'rag' ? '一般 RAG' : 'GraphRAG'}</p>
+            <p class="gl-big">{sum[m].correct}<span>／{sum.total} 題答對</span></p>
+            <p class="note" style="margin:0">出處涵蓋該讀的課 {pct(sum[m].coverage)}%・回應時間中位數 {sum[m].median_secs} 秒</p>
+          </div>
+        ))}
+      </div>
+      <p class="note">{sum.total} 題關係問題，同一位 AI 評審判斷答對沒有，{sum.date}。知識圖譜有 {sum.nodes} 個概念、{sum.edges} 條關係，GraphRAG 有 {sum.graph_used} 題真的用到圖，其他題找不到對應的概念，改用一般 RAG。</p>
+      <details>
+        <summary>每一題的結果</summary>
+        <div class="table-wrap"><table class="rr">
+          <thead><tr><th>問題</th><th>一般 RAG</th><th>GraphRAG</th></tr></thead>
+          <tbody>{ev.rows.map((r: any) => <tr><td>{r.q}</td><td>{r.rag.correct ? '✓ 答對' : '✗'}</td><td>{r.graph.correct ? '✓ 答對' : '✗'}</td></tr>)}</tbody>
+        </table></div>
+      </details>
+    </> : <p class="note">比較結果整理中。</p>}
+
+    {plot && plot.nodes.length > 0 && <>
+      <h3 style="margin-top:28px">本站的知識圖譜</h3>
+      <p class="note">圈越大代表關係越多。這裡只畫關係最多的 {plot.nodes.length} 個概念；想看某個概念的所有關係，用下面的選單。</p>
+      <div class="plot" id="plotGraph" data-h="520" role="img" aria-label="本站概念之間的關係圖"></div>
+      <label class="note" for="glPick" style="display:block;margin:18px 0 6px">選一個概念，看它跟誰有關係</label>
+      <select id="glPick" class="search" style="max-width:360px">
+        {nodes.map((n: any) => <option value={n.id}>{n.name}（{degree[n.id]}）</option>)}
+      </select>
+      <div id="glRels">
+        {nodes.map((n: any, i: number) => (
+          <ul class="gl-rels" data-for={n.id} hidden={i !== 0}>
+            {(rels[n.id] || []).map(r => <li>{r.text}<br /><a href={`/topics/${r.slug}`}>出處：{r.section}</a></li>)}
+          </ul>
+        ))}
+      </div>
+      <script type="application/json" id="glData" set:html={JSON.stringify({ plot }).replace(/</g, '\\u003c')} />
+    </>}
+  </div>
+</div>
+<style>
+  .gl-cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:16px 0 8px}
+  .gl-big{font-size:clamp(32px,5vw,44px);font-weight:700;margin:4px 0;line-height:1.1}
+  .gl-big span{font-size:16px;font-weight:500;color:var(--soft);margin-left:4px}
+  .table-wrap{overflow-x:auto}
+  table.rr{border-collapse:collapse;width:100%;background:var(--surface);border-radius:14px;overflow:hidden;margin-top:10px}
+  .rr th,.rr td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+  .plot{width:100%;min-height:360px}
+  .gl-rels{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+  .gl-rels li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+  .gl-rels a{font-size:14px}
+</style>
+<script>
+  const raw = document.getElementById('glData')?.textContent;
+  if (raw) {
+    const { plot } = JSON.parse(raw);
+    const pick = document.getElementById('glPick') as HTMLSelectElement;
+    pick.addEventListener('change', () => {
+      document.querySelectorAll<HTMLElement>('#glRels [data-for]').forEach(ul => { ul.hidden = ul.dataset.for !== pick.value; });
+    });
+
+    // 力導向排版：有關係的互相拉、所有點互相推，跑 300 輪。起點排成圓形，每次結果都一樣。
+    const N = plot.nodes.length, idx: Record<string, number> = {};
+    plot.nodes.forEach((n: any, i: number) => { idx[n.id] = i; });
+    const P = plot.nodes.map((_: any, i: number) => [Math.cos(2 * Math.PI * i / N), Math.sin(2 * Math.PI * i / N)]);
+    const E = plot.edges.map((e: any) => [idx[e.s], idx[e.t]]);
+    const k = 1.6 / Math.sqrt(N);
+    for (let it = 0, t = 0.12; it < 300; it++, t *= 0.99) {
+      const D = P.map(() => [0, 0]);
+      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.hypot(dx, dy) || 0.01, f = k * k / d;
+        D[i][0] += dx / d * f; D[i][1] += dy / d * f; D[j][0] -= dx / d * f; D[j][1] -= dy / d * f;
+      }
+      for (const [a, b] of E) {
+        const dx = P[a][0] - P[b][0], dy = P[a][1] - P[b][1], d = Math.hypot(dx, dy) || 0.01, f = d * d / k;
+        D[a][0] -= dx / d * f; D[a][1] -= dy / d * f; D[b][0] += dx / d * f; D[b][1] += dy / d * f;
+      }
+      for (let i = 0; i < N; i++) {
+        const d = Math.hypot(D[i][0], D[i][1]) || 1, s = Math.min(d, t) / d;
+        P[i][0] += D[i][0] * s - P[i][0] * 0.01; P[i][1] += D[i][1] * s - P[i][1] * 0.01;
+      }
+    }
+    const el = document.getElementById('plotGraph')!;
+    const narrow = window.matchMedia('(max-width: 640px)').matches;
+    const ink = '#151a3d', maxD = Math.max(...plot.nodes.map((n: any) => n.d));
+    const draw = async () => {
+      const mod: any = await import('plotly.js-basic-dist-min');
+      const Plotly = mod.default ?? mod;
+      const edgeX: (number | null)[] = [], edgeY: (number | null)[] = [];
+      for (const [a, b] of E) { edgeX.push(P[a][0], P[b][0], null); edgeY.push(P[a][1], P[b][1], null); }
+      Plotly.newPlot(el, [
+        { type: 'scatter', mode: 'lines', x: edgeX, y: edgeY, hoverinfo: 'skip', showlegend: false,
+          line: { color: 'rgba(127,143,217,.45)', width: 1.5 } },
+        { type: 'scatter', mode: 'markers+text', showlegend: false,
+          x: P.map((p: number[]) => p[0]), y: P.map((p: number[]) => p[1]),
+          text: plot.nodes.map((n: any) => n.name), textposition: 'top center',
+          textfont: { size: narrow ? 11 : 13, color: ink },
+          customdata: plot.nodes.map((n: any) => [n.desc || '', n.d]),
+          hovertemplate: '%{text}<br>%{customdata[0]}<br>%{customdata[1]} 條關係<extra></extra>',
+          marker: { size: plot.nodes.map((n: any) => 12 + 22 * Math.sqrt(n.d / maxD)),
+                    color: plot.nodes.map((n: any) => n.d >= maxD / 2 ? '#4655d8' : '#9b8cff'),
+                    line: { color: '#fff', width: 2 }, opacity: 0.92 } },
+      ], {
+        height: Number(el.dataset.h) * (narrow ? 0.8 : 1), margin: { l: 10, r: 10, t: 24, b: 10 },
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', dragmode: false, hovermode: 'closest',
+        font: { family: 'Hanken Grotesk, Noto Sans TC, sans-serif', color: ink, size: 13 },
+        xaxis: { visible: false, fixedrange: true }, yaxis: { visible: false, fixedrange: true },
+      }, { displayModeBar: false, responsive: true });
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); draw(); } }, { rootMargin: '200px' }).observe(el);
+    } else draw();
+  }
+</script>

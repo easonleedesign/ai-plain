@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import { ASK_API } from '../data/site';
 
 const samples = ['RAG 是什麼？', '為什麼 AI 會一本正經地亂講？', 'token 跟收費有什麼關係？', '家人用新 LINE 帳號借錢怎麼辦？'];
+const relSamples = ['RAG 和幻覺有什麼關係？', 'LoRA 和微調有什麼關係？', 'MCP 和 AI Agent 有什麼關係？'];
 import Art from '../components/Art.astro';
+import GraphLab from '../components/GraphLab.astro';
 ---
 <Base title="問問小老師" description="只根據本站文章回答的 AI 問答，每個回答都附出處。" current="ask">
   <div class="band">
@@ -24,8 +26,14 @@ import Art from '../components/Art.astro';
             <input id="question" class="search" type="text" maxlength="200" placeholder="例如：AI Agent 跟聊天機器人差在哪？" autocomplete="off" required />
             <button class="btn main" type="submit" id="askBtn">問</button>
           </div>
+          <fieldset class="modes">
+            <legend class="note">怎麼找資料</legend>
+            <label><input type="radio" name="mode" value="rag" checked /> 一般 RAG：找最像的段落</label>
+            <label><input type="radio" name="mode" value="graph" /> GraphRAG：沿著概念之間的關係找</label>
+          </fieldset>
           <div class="chips">
             {samples.map(s => <button type="button" class="chip" data-q={s}>{s}</button>)}
+            {relSamples.map(s => <button type="button" class="chip rel" data-q={s} data-mode="graph">{s}</button>)}
           </div>
         </form>
       ) : (
@@ -35,6 +43,7 @@ import Art from '../components/Art.astro';
       <p class="note">小老師用 AI 產生回答，可能會出錯，重要的事請點出處回到原文確認。問題會送到 OpenAI 產生回答，請不要輸入個人資料。</p>
     </div>
   </div>
+  <GraphLab />
 </Base>
 <style>
   .askrow{display:flex;gap:10px;align-items:flex-start;max-width:640px}
@@ -46,6 +55,13 @@ import Art from '../components/Art.astro';
   .answer p{margin:0 0 10px}
   .answer ul{margin:6px 0 0;padding-left:20px}
   .answer .src{font-size:15px;color:var(--soft)}
+  .modes{border:0;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .modes legend{padding:0;margin-bottom:6px}
+  .modes label{display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
+  .modes input{width:18px;height:18px;accent-color:var(--ink)}
+  .chip.rel{border-style:dashed}
+  .answer .path{list-style:none;padding:0;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+  .answer .path li{font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 </style>
 <script>
   const box = document.querySelector<HTMLElement>(".askbox")!;
@@ -55,6 +71,7 @@ import Art from '../components/Art.astro';
   const btn = document.getElementById('askBtn') as HTMLButtonElement | null;
   const out = document.getElementById('answer')!;
 
+  const mode = () => (document.querySelector<HTMLInputElement>('input[name=mode]:checked')?.value || 'rag');
   const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
   function show(html: string) { out.hidden = false; out.innerHTML = html; }
@@ -70,7 +87,7 @@ import Art from '../components/Art.astro';
       const r = await fetch(api + '/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question: q, mode: mode() }),
         signal: ctl.signal
       });
       const data = await r.json().catch(() => ({}));
@@ -88,7 +105,11 @@ import Art from '../components/Art.astro';
       const list = src.length
         ? `<p class="src">出處</p><ul class="src">${src.map(s => `<li><a href="${esc(s.url)}">[${s.n}]《${esc(s.title)}》${esc(s.section)}</a></li>`).join('')}</ul>`
         : '';
-      show(`<p>${body}</p>${list}`);
+      const path = (data.path || []) as { s: string; rel: string; t: string }[];
+      const rel = data.mode === 'graph' && path.length
+        ? `<p class="src">用到的關係</p><ul class="path">${path.map(p => `<li>${esc(p.s)} ${esc(p.rel)} ${esc(p.t)}</li>`).join('')}</ul>`
+        : (mode() === 'graph' ? '<p class="src">這題在知識圖譜上找不到對應的概念，改用一般 RAG 回答。</p>' : '');
+      show(`<p>${body}</p>${rel}${list}`);
     } catch {
       show('<p>小老師暫時連不上，請稍後再試。</p>');
     } finally {
@@ -104,6 +125,7 @@ import Art from '../components/Art.astro';
   });
   document.querySelectorAll<HTMLButtonElement>('.chip').forEach(c => c.addEventListener('click', () => {
     input!.value = c.dataset.q!;
+    if (c.dataset.mode) document.querySelector<HTMLInputElement>(`input[name=mode][value=${c.dataset.mode}]`)!.checked = true;
     ask(c.dataset.q!);
   }));
 </script>
