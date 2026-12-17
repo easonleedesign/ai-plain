@@ -22,6 +22,8 @@ const groups = Array.from({ length: net.communities }, (_, i) =>
 const top = series[0];
 const strongest = [...net.edges].sort((a, b) => b.weight - a.weight)[0];
 const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
+const val = (r: any) => Number(r.count ?? r.sites ?? 0);
+const fmt = (n: number) => n.toLocaleString('en-US');
 ---
 <Base title="AI 趨勢" description="從新聞雷達的資料看最近大家在談哪些 AI 話題，再用一份政府開放資料練習用資料說故事。" current="trends">
   <div class="band">
@@ -78,7 +80,7 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
       <div class="wrap stack">
         <div>
           <h2>用資料說故事：被停掉的詐騙網站</h2>
-          <p class="lead">警政署 165 反詐騙專線會請業者停掉詐騙網站的網址，並把清單公開。我們拿 {fraud.period} 的 {fraud.total} 筆紀錄，看看詐騙網站都長什麼樣子。這裡只放統計數字，不列出任何網址。</p>
+          <p class="lead">警政署 165 反詐騙專線會請業者停掉詐騙網站的網址，並把清單公開。我們拿 {fraud.period} 的 {fmt(fraud.total)} 筆紀錄，看看詐騙網站都長什麼樣子。這裡只放統計數字，不列出任何網址。</p>
         </div>
         {fraud.charts.map((c: any) => (
           <section class="card chart-card">
@@ -89,7 +91,7 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
               <summary>看數字</summary>
               <div class="tbl"><table>
                 <thead><tr><th scope="col">項目</th><th scope="col">網站數</th><th scope="col">占比</th></tr></thead>
-                <tbody>{c.rows.map((r: any) => <tr><th scope="row">{r.label}</th><td>{r.count}</td><td>{pct(r.count, fraud.total)}%</td></tr>)}</tbody>
+                <tbody>{c.rows.map((r: any) => <tr><th scope="row">{r.domains !== undefined ? `分身 ${r.label}` : r.label}</th><td>{fmt(val(r))}</td><td>{pct(val(r), fraud.total)}%</td></tr>)}</tbody>
               </table></div>
             </details>
           </section>
@@ -103,7 +105,7 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
     dates: shownDates.map(md),
     series: series.map(s => ({ name: s.keyword, y: s.counts.slice(start) })),
     nodes: net.nodes, edges: net.edges,
-    fraud: fraud ? Object.fromEntries(fraud.charts.map((c: any) => [c.id, c.rows])) : {},
+    fraud: fraud ? Object.fromEntries(fraud.charts.map((c: any) => [c.id, c.rows.map((r: any) => ({ label: r.domains !== undefined ? `分身 ${r.label}` : r.label, count: val(r) }))])) : {},
   }).replace(/</g, '\\u003c')} />
 </Base>
 
@@ -205,12 +207,12 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
       Plotly.newPlot(el, [{
         type: 'bar', orientation: 'h', x: rows.map((r: any) => r.count), y: rows.map((r: any) => r.label),
         marker: { color: rows.map((_: any, i: number) => i === rows.length - 1 ? '#4655d8' : '#b9c2f0') },
-        text: rows.map((r: any) => r.count), textposition: 'outside', cliponaxis: false,
-        hovertemplate: '%{y}：%{x} 個網站<extra></extra>',
+        text: rows.map((r: any) => r.count.toLocaleString('en-US')), textposition: 'outside', cliponaxis: false,
+        hovertemplate: '%{y}：%{x:,} 個網站<extra></extra>',
       }], base(el, {
         xaxis: axis({ rangemode: 'tozero', showticklabels: false, showgrid: false }),
         yaxis: axis({ automargin: true, showgrid: false }),
-        margin: { l: 10, r: 36, t: 6, b: 10 }, bargap: 0.35,
+        margin: { l: 10, r: 64, t: 6, b: 10 }, bargap: 0.35,
       }), config);
     });
   }
