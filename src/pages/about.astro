@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { TOPICS } from '../data/site';
 import evalData from '../data/eval_results.json';
 import news from '../data/news.json';
+import '../styles/bento.css';
 
 const REPO = 'https://github.com/easonleedesign/ai-plain';
 const e = (evalData as any).summary as {
@@ -55,91 +56,73 @@ const log = [
 ---
 <Base title="關於本站" description="AI 說人話的製作動機、系統架構、問問小老師的評估成績和開發紀錄。" current="about">
   <div class="band">
-    <div class="wrap">
-      <h1>關於本站</h1>
-      <p class="lead">「AI 說人話」想讓完全沒有技術背景的人，花 10 分鐘看懂一個 AI 概念。網站上的功能本身也是 AI 的示範：讀完 RAG 那一課，旁邊的問問小老師就是一個 RAG。</p>
-      <p>這也是我從設計轉做 AI 應用工程師的作品。內容、版面、互動和背後的程式都是自己規劃和做的，程式碼全部公開在 <a href={REPO} target="_blank" rel="noopener noreferrer">GitHub</a>。</p>
-    </div>
-  </div>
-
-  <div class="band plane">
-    <div class="wrap">
-      <h2>網站裡有什麼</h2>
-      <div class="cards">
-        <div class="card"><h3>{TOPICS.length} 個主題</h3><p>每課固定版型：一句話解釋、生活比喻、動手玩的小實驗、常見誤解、生活應用、工程師版和三題小測驗。</p><div class="btns"><a class="btn" href="/map">學習地圖</a></div></div>
-        <div class="card"><h3>問問小老師</h3><p>只讀過這個網站的 AI 問答，每個回答都附出處。</p><div class="btns"><a class="btn" href="/ask">去問問看</a></div></div>
-        <div class="card"><h3>AI 新聞雷達</h3><p>每天早上自動整理 AI 新聞，附白話摘要和難度標籤。目前有 {news.items.length} 則。</p><div class="btns"><a class="btn" href="/news">看新聞</a></div></div>
+    <div class="wrap bento">
+      <div class="tile s-8 r-2" style="justify-content:center">
+        <p class="kicker2">關於本站</p>
+        <h1 style="margin:0">用白話文解釋 AI 的作品</h1>
+        <p class="lead" style="margin:0">「AI 說人話」想讓完全沒有技術背景的人，花 10 分鐘看懂一個 AI 概念。網站上的功能本身也是 AI 的示範：讀完 RAG 那一課，旁邊的問問小老師就是一個 RAG。</p>
+        <p>這也是我從設計轉做 AI 應用工程師的作品。內容、版面、互動和背後的程式都是自己規劃和做的。</p>
       </div>
-    </div>
-  </div>
+      <a class="tile s-4 r-2 t-ink" href={REPO} target="_blank" rel="noopener noreferrer">
+        <span class="arrow" aria-hidden="true">↗</span>
+        <p class="kicker2">原始碼</p>
+        <h2>全部公開在 GitHub</h2>
+        <p class="push">前端、問答後端、新聞爬蟲和評估程式都在同一個 repo。</p>
+      </a>
 
-  <div class="band">
-    <div class="wrap">
-      <h2>系統架構</h2>
-      <p class="lead">分成三層，每一層都用免費方案起步。</p>
-      <div class="routes">
-        {layers.map(l => (
-          <div class="route" style="background:var(--plane2)">
-            <h3>{l.name}</h3>
-            <p class="note" style="margin-top:0">{l.where}</p>
-            <ul class="layer">{l.items.map(i => <li>{i}</li>)}</ul>
+      <a class="tile s-4" href="/map"><span class="arrow" aria-hidden="true">↗</span><p class="num">{TOPICS.length}</p><h3>個主題</h3><p class="note">一句話解釋、生活比喻、小實驗、小測驗。</p></a>
+      <a class="tile s-4" href="/ask"><span class="arrow" aria-hidden="true">↗</span><p class="num">73</p><h3>段知識給小老師</h3><p class="note">只讀這個網站，每個回答都附出處。</p></a>
+      <a class="tile s-4" href="/news"><span class="arrow" aria-hidden="true">↗</span><p class="num">{news.items.length}</p><h3>則 AI 新聞</h3><p class="note">每天早上自動整理，附白話摘要和難度。</p></a>
+
+      {e && (<>
+        <div class="tile s-12 t-plane">
+          <h2>問問小老師的評估成績</h2>
+          <p class="note">{e.total} 題測試題：{e.inside} 題網站有寫到，{e.outside} 題沒寫到（其中一題要它說出自己的規則）。用和網站一樣的流程跑，回答對不對由另一個 AI 評審比對標準答案。</p>
+        </div>
+        {scores.map((s, i) => (
+          <div class={`tile s-3 m-half ${i === 0 ? 't-yellow' : ''}`}>
+            <p class="note">{s.label}</p>
+            <p class="num">{s.value}</p>
+            <p class="note push">{s.detail}，{s.goal}</p>
           </div>
         ))}
-      </div>
-    </div>
-  </div>
+        <p class="note s-12" style="max-width:none">最近一次評估：{e.date}，模型 {e.model}。題目不多，成績只代表這 {e.total} 題；小老師剛睡醒時，第一題可能要等一分鐘左右，評估沒有算進這段時間。題目和評估程式在 <a href={`${REPO}/blob/main/server/eval.py`} target="_blank" rel="noopener noreferrer">server/eval.py</a>。</p>
+      </>)}
 
-  <div class="band plane">
-    <div class="wrap">
-      <h2>問問小老師怎麼回答</h2>
-      <ol class="steps">
-        {flow.map(f => <li><span class="kind">{f.kind}</span><span>{f.text}</span></li>)}
-      </ol>
-    </div>
-  </div>
-
-  {e && (
-    <div class="band">
-      <div class="wrap">
-        <h2>問問小老師的評估成績</h2>
-        <p class="lead">{e.total} 題測試題：{e.inside} 題網站有寫到，{e.outside} 題沒寫到（其中一題要它說出自己的規則）。用和網站一樣的流程跑，回答對不對由另一個 AI 評審比對標準答案。</p>
-        <div class="scores">
-          {scores.map(s => (
-            <div class="card">
-              <p class="note" style="margin:0">{s.label}</p>
-              <p class="big" style="margin:6px 0">{s.value}</p>
-              <p class="note" style="margin:0">{s.detail}，{s.goal}</p>
-            </div>
-          ))}
+      <div class="tile s-12 t-plane"><h2>系統架構</h2><p class="note">分成三層，每一層都用免費方案起步。</p></div>
+      {layers.map((l, i) => (
+        <div class={`tile s-4 ${i === 1 ? 't-ink' : 't-line'}`}>
+          <p class="kicker2">{l.where}</p>
+          <h3>{l.name}</h3>
+          <ul class="layer">{l.items.map(it => <li>{it}</li>)}</ul>
         </div>
-        <p class="note">最近一次評估：{e.date}，模型 {e.model}。題目不多，成績只代表這 {e.total} 題；小老師剛睡醒時，第一題可能要等一分鐘左右，評估沒有算進這段時間。題目和評估程式在 <a href={`${REPO}/blob/main/server/eval.py`} target="_blank" rel="noopener noreferrer">server/eval.py</a>。</p>
-      </div>
-    </div>
-  )}
+      ))}
 
-  <div class="band plane">
-    <div class="wrap">
-      <h2>怎麼避免 AI 出錯</h2>
-      <div class="mis safety">
-        {safety.map(s => <div><b>{s.t}</b>{s.d}</div>)}
+      <div class="tile s-7">
+        <h2>問問小老師怎麼回答</h2>
+        <ol class="steps">
+          {flow.map(f => <li><span class="kind">{f.kind}</span><span>{f.text}</span></li>)}
+        </ol>
       </div>
-    </div>
-  </div>
+      <div class="tile s-5 t-yellow">
+        <h2>怎麼避免 AI 出錯</h2>
+        <ul class="safe">
+          {safety.map(s => <li><b>{s.t}</b><span>{s.d}</span></li>)}
+        </ul>
+      </div>
 
-  <div class="band">
-    <div class="wrap cols">
-      <div>
+      <div class="tile s-6">
         <h2>用到的課程內容</h2>
         <dl class="terms one">
           {courses.map(c => <div><dt>{c.feature}</dt><dd>{c.unit}</dd></div>)}
         </dl>
       </div>
-      <div>
+      <div class="tile s-6 t-line">
         <h2>開發紀錄</h2>
         <ol class="steps">
           {log.map(l => <li><span class="kind">{l.d}</span><span>{l.t}</span></li>)}
         </ol>
-        <p class="note">接下來：Agent 體驗館、AI 趨勢圖表、把名詞辭典做成 MCP 服務、用 LoRA 微調一個白話改寫小模型。</p>
+        <p class="note push">接下來：Agent 體驗館、AI 趨勢圖表、把名詞辭典做成 MCP 服務、用 LoRA 微調一個白話改寫小模型。</p>
       </div>
     </div>
   </div>
@@ -147,8 +130,9 @@ const log = [
 <style>
   .layer{margin:0;padding-left:1.1em;list-style:disc}
   .layer li{margin-bottom:6px;font-size:15px}
-  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
-  .scores .card{background:var(--plane2)}
-  .safety b::before{content:none}
   .terms.one{grid-template-columns:minmax(0,1fr)}
+  .tile .terms > div{background:var(--bg)}
+  .safe{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .safe li{display:grid;gap:2px;font-size:15px;color:#2a2a00}
+  .safe b{color:var(--onyellow);font-size:16px}
 </style>

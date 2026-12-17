@@ -14,8 +14,8 @@ import { GLOSSARY, bySlug } from '../data/site';
       <label for="q" class="note" style="display:block;margin:0 0 6px">搜尋名詞</label>
       <input id="q" class="search" type="search" placeholder="例如：token、幻覺、RAG" autocomplete="off" />
       <dl class="terms" id="terms">
-        {GLOSSARY.map(g => (
-          <div data-key={(g.term + ' ' + g.plain).toLowerCase()}>
+        {GLOSSARY.map((g, i) => (
+          <div id={`g${i + 1}`} data-key={(g.term + ' ' + g.plain).toLowerCase()}>
             <dt>{g.term}</dt>
             <dd>{g.plain}</dd>
             {g.topic && <dd><a href={`/topics/${g.topic}`}>看「{bySlug[g.topic].title}」這課</a></dd>}

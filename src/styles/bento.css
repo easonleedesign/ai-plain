@@ -1,0 +1,48 @@
+/* 便當盒格子：12 欄格線，卡片大小不一。平板 6 欄，手機 2 欄。 */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+.tile{grid-column:span 4;display:flex;flex-direction:column;gap:8px;padding:clamp(18px,2.2vw,26px);border-radius:24px;background:var(--plane2);color:var(--ink);text-decoration:none;position:relative;overflow:hidden}
+.tile h2{font-size:clamp(22px,2.4vw,28px);margin:0}
+.tile h3{margin:0}
+.tile p{margin:0}
+.tile .note{margin:0}
+.tile .push{margin-top:auto}
+.s-2{grid-column:span 2}.s-3{grid-column:span 3}.s-4{grid-column:span 4}.s-5{grid-column:span 5}
+.s-6{grid-column:span 6}.s-7{grid-column:span 7}.s-8{grid-column:span 8}.s-12{grid-column:span 12}
+.r-2{grid-row:span 2}
+.t-yellow{background:var(--yellow);color:var(--onyellow)}
+.t-yellow .note,.t-yellow p{color:#3a3a00}
+.t-ink{background:var(--ink);color:var(--bg)}
+.t-ink .note,.t-ink p{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.t-ink .btn{border-color:var(--bg);color:var(--bg)}
+.t-line{background:var(--bg);border:2px solid var(--line)}
+.t-plane{background:var(--plane)}
+a.tile{transition:transform .15s ease,box-shadow .15s ease}
+a.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgb(0 0 0/.45)}
+a.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
+.arrow{position:absolute;right:20px;top:18px;font-size:22px;line-height:1}
+.num{font-size:clamp(40px,5vw,64px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.kicker2{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.newslist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.newslist a{display:block;text-decoration:none;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.newslist a:hover{background:var(--plane)}
+.newslist b{display:block;line-height:1.4;font-size:16px}
+.fakeinput{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--bg);color:var(--soft);font-size:15px}
+.fakeinput span:last-child{background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 10px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--bg);text-decoration:none}
+.chips a:hover{background:var(--plane)}
+.preview-flag{background:var(--yellow);color:var(--onyellow);text-align:center;font-size:14px;padding:6px 12px}
+@media (max-width:980px){
+  .bento{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .s-2,.s-3{grid-column:span 3}
+  .s-4,.s-5,.s-6,.s-7,.s-8,.s-12{grid-column:span 6}
+  .r-2{grid-row:auto}
+}
+@media (max-width:600px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .tile,.s-3,.s-4,.s-5,.s-6,.s-7,.s-8,.s-12{grid-column:span 2}
+  .s-2,.m-half{grid-column:span 1}
+  .tile{border-radius:20px}
+}
+.t-line .steps li{background:var(--plane2)}

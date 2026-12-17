@@ -1,103 +1,117 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroPhone from '../components/HeroPhone.astro';
-import { TOPICS, ROUTES, COMING, bySlug } from '../data/site';
+import { TOPICS, ROUTES, COMING, GLOSSARY, bySlug } from '../data/site';
 import news from '../data/news.json';
+import evalData from '../data/eval_results.json';
+import '../styles/bento.css';
 
+type Item = { title: string; title_zh: string; summary: string; level: string | null; source: string; url: string; ai_summary: boolean };
 // 首頁放最新 3 則有白話摘要的新聞
-const latest = (news.items as { title: string; title_zh: string; summary: string; level: string | null; source: string; url: string; ai_summary: boolean }[])
-  .filter(i => i.ai_summary && /^https?:\/\//.test(i.url))
-  .slice(0, 3);
+const latest = (news.items as Item[]).filter(i => i.ai_summary && /^https?:\/\//.test(i.url)).slice(0, 3);
+const ev = (evalData as any).summary as { correct: number; inside: number } | undefined;
+const correct = ev && ev.inside ? Math.round((ev.correct / ev.inside) * 100) : null;
+// 主題卡大小：第一個是入口，放大；其餘交錯
+const sizes = ['s-6 r-2 t-yellow', 's-3', 's-3', 's-3', 's-3 t-line', 's-4', 's-4 t-line', 's-4'];
+const terms = GLOSSARY.slice(0, 6);
 ---
 <Base title="AI 說人話" description="用一般人聽得懂的方式解釋 AI 技術與應用：一句話解釋、生活比喻、動手玩的小實驗。" current="home">
   <div class="band">
-    <div class="wrap hero">
-      <div>
-        <h1>10 分鐘看懂一個 AI 概念</h1>
-        <p class="lead">每個主題都有一句話解釋、一個生活比喻，還有一個可以動手玩的小實驗。不用會寫程式。</p>
+    <div class="wrap bento">
+      <div class="tile s-8 r-2" style="justify-content:center">
+        <p class="kicker2">AI 說人話</p>
+        <h1 style="margin:0">10 分鐘看懂一個 AI 概念</h1>
+        <p class="lead" style="margin:0">每個主題都有一句話解釋、一個生活比喻，還有一個可以動手玩的小實驗。不用會寫程式。</p>
         <div class="btns">
           <a class="btn main" href="/topics/what-is-ai">從「AI 是什麼」開始</a>
           <a class="btn" href="/map">看學習地圖</a>
         </div>
       </div>
-      <figure aria-label="手機輸入法正在猜下一個字的示意圖">
-        <HeroPhone />
-        <figcaption class="note">LLM 做的事和輸入法選字很像，只是讀過的文字多太多。</figcaption>
+      <figure class="tile s-4 r-2 t-plane" aria-label="手機輸入法正在猜下一個字的示意圖" style="align-items:center;justify-content:center">
+        <div style="max-width:300px;width:100%"><HeroPhone /></div>
+        <figcaption class="note" style="text-align:center">LLM 做的事和輸入法選字很像，只是讀過的文字多太多。</figcaption>
       </figure>
-    </div>
-  </div>
 
-  {latest.length > 0 && (
-    <div class="band plane2">
-      <div class="wrap">
-        <h2>今日 AI 新聞</h2>
-        <p class="lead">每天早上 7 點更新，用白話講重點。</p>
-        <div class="topics">
-          {latest.map(n => (
-            <a class="topic" href={n.url} target="_blank" rel="noopener noreferrer nofollow" style="background:var(--bg)">
-              <h3 style="display:block;line-height:1.4">{n.title_zh || n.title}</h3>
-              <p>{n.summary}</p>
-              <span class="note" style="margin-top:auto">{n.level ? `${n.level}・` : ''}{n.source}・看原文</span>
-            </a>
-          ))}
+      {latest.length > 0 && (
+        <div class="tile s-5 r-2">
+          <h2>今日 AI 新聞</h2>
+          <p class="note">每天早上 7 點更新，用白話講重點。</p>
+          <ul class="newslist">
+            {latest.map(n => (
+              <li><a href={n.url} target="_blank" rel="noopener noreferrer nofollow">
+                <b>{n.title_zh || n.title}</b>
+                <span class="note">{n.level ? `${n.level}・` : ''}{n.source}・看原文</span>
+              </a></li>
+            ))}
+          </ul>
+          <a class="btn push" href="/news" style="align-self:flex-start;margin-top:12px">看更多新聞</a>
         </div>
-        <div class="btns"><a class="btn" href="/news">看更多新聞</a></div>
-      </div>
-    </div>
-  )}
+      )}
 
-  <div class="band plane">
-    <div class="wrap">
-      <h2>選一條路線，照順序讀</h2>
-      <div class="routes">
-        {ROUTES.map(r => (
-          <div class="route">
-            <h3>{r.title}</h3>
-            <p class="note" style="margin-top:0">{r.who}</p>
-            <ol>
-              {r.items.map((s, i) => <li><span>{i + 1}</span><span><a href={`/topics/${s}`}>{bySlug[s].title}</a></span></li>)}
-            </ol>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
+      <a class="tile s-4 t-ink" href="/ask">
+        <span class="arrow" aria-hidden="true">↗</span>
+        <h2>問問小老師</h2>
+        <p>只讀過這個網站的 AI 問答，每個回答都附出處。</p>
+        <div class="fakeinput" aria-hidden="true"><span>RAG 是什麼？</span><span>問</span></div>
+      </a>
 
-  <div class="band">
-    <div class="wrap">
-      <h2>8 個主題</h2>
-      <p class="lead">每篇 6 到 8 分鐘。讀完做完小測驗，卡片會標成「已讀」，紀錄只存在你自己的瀏覽器。</p>
-      <div class="topics">
-        {TOPICS.map(t => (
-          <a class="topic" href={`/topics/${t.slug}`} data-slug={t.slug}>
-            <h3>{t.title}<small class="note" style="margin:0">{t.minutes} 分鐘</small></h3>
-            <p>{t.desc}</p>
-            <span class="tag">{t.level}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </div>
+      <a class="tile s-3 t-yellow" href="/about">
+        <span class="arrow" aria-hidden="true">↗</span>
+        <p class="kicker2">評估答對率</p>
+        <p class="num">{correct !== null ? `${correct}%` : '—'}</p>
+        <p class="note push">20 題測試，看關於本站</p>
+      </a>
 
-  <div class="band plane">
-    <div class="wrap">
-      <h2>接下來會加入</h2>
-      <div class="topics">
-        {COMING.map(c => (
-          <div class="topic" style="background:var(--bg)">
-            <h3>{c.title}</h3>
-            <p>{c.desc}</p>
-            <span class="tag">開發中</span>
-          </div>
-        ))}
+      <div class="tile s-7">
+        <h2>名詞辭典</h2>
+        <p class="note">{GLOSSARY.length} 個常見名詞，每個都用一句話解釋。</p>
+        <div class="chips push">
+          {terms.map((t, i) => <a href={`/glossary#g${i + 1}`}>{t.term.replace(/（.*）/, '')}</a>)}
+          <a href="/glossary">全部 →</a>
+        </div>
       </div>
+
+      <div class="tile s-12 t-plane">
+        <h2>選一條路線，照順序讀</h2>
+      </div>
+      {ROUTES.map(r => (
+        <div class="tile s-4 route" style="background:var(--plane2)">
+          <h3>{r.title}</h3>
+          <p class="note">{r.who}</p>
+          <ol>
+            {r.items.map((s, i) => <li><span>{i + 1}</span><span><a href={`/topics/${s}`}>{bySlug[s].title}</a></span></li>)}
+          </ol>
+        </div>
+      ))}
+
+      <div class="tile s-12 t-plane">
+        <h2>{TOPICS.length} 個主題</h2>
+        <p class="note">每篇 6 到 8 分鐘。讀完做完小測驗，卡片會標成「已讀」，紀錄只存在你自己的瀏覽器。</p>
+      </div>
+      {TOPICS.map((t, i) => (
+        <a class={`tile ${sizes[i] ?? 's-3'}`} href={`/topics/${t.slug}`} data-slug={t.slug}>
+          <span class="arrow" aria-hidden="true">↗</span>
+          <p class="kicker2">{t.minutes} 分鐘</p>
+          <h3 style={i === 0 ? 'font-size:clamp(28px,3.4vw,40px)' : ''}>{t.title}</h3>
+          <p class={i === 0 ? 'lead' : 'note'} style={i === 0 ? 'margin:0;color:#3a3a00' : ''}>{t.desc}</p>
+          <span class="tag push" style="align-self:flex-start">{t.level}</span>
+        </a>
+      ))}
+
+      {COMING.map(c => (
+        <div class="tile s-6 t-line">
+          <span class="tag" style="align-self:flex-start">開發中</span>
+          <h3>{c.title}</h3>
+          <p class="note">{c.desc}</p>
+        </div>
+      ))}
     </div>
   </div>
 </Base>
 <script>
   import { readList } from '../scripts/progress';
   const done = readList();
-  document.querySelectorAll<HTMLElement>('a.topic[data-slug]').forEach(a => {
+  document.querySelectorAll<HTMLElement>('a.tile[data-slug]').forEach(a => {
     if (!done.includes(a.dataset.slug!)) return;
     const tag = a.querySelector('.tag');
     if (tag) { tag.textContent = '已讀'; tag.classList.add('live'); }
