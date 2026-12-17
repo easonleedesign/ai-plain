@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      news:
+        description: '順便更新新聞雷達（會用掉當天的摘要額度）'
+        type: boolean
+        default: false
   schedule:
     - cron: '0 23 * * *'
 
@@ -31,13 +36,13 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # ---- AI 新聞雷達：只在每天排程或手動執行時跑，一般推送不跑，避免多花錢 ----
+      # ---- AI 新聞雷達：只在每天排程，或手動執行並勾選 news 時跑，避免多花錢 ----
       - uses: actions/setup-python@v5
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || inputs.news
         with:
           python-version: '3.12'
       - name: 抓新聞、寫白話摘要
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || inputs.news
         continue-on-error: true   # 新聞抓失敗也照樣部署網站
         env:
           # 在 repo 的 Settings > Secrets and variables > Actions 新增 OPENAI_API_KEY；沒設定就只放原文標題和簡介
@@ -47,7 +52,7 @@ jobs:
           pip install --quiet "openai>=1.60"
           python news/radar.py
       - name: 把新聞存回 repo
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || inputs.news
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
