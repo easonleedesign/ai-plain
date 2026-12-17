@@ -1,14 +1,42 @@
 {
- "updated": "2026-12-17T11:02+08:00",
+ "updated": "2026-12-17T11:09+08:00",
  "status": {
   "ithome": "ok: 30 則，新的 AI 新聞 8 則",
   "technews": "ok: 40 則，新的 AI 新聞 8 則",
   "openai": "ok: 1472 則，新的 AI 新聞 8 則",
-  "deepmind": "error: ParseError",
-  "mittr": "ok: 10 則，新的 AI 新聞 2 則",
-  "verge": "ok: 10 則，新的 AI 新聞 2 則"
+  "deepmind": "ok: 100 則，新的 AI 新聞 8 則",
+  "mittr": "ok: 10 則，新的 AI 新聞 8 則",
+  "verge": "ok: 10 則，新的 AI 新聞 8 則"
  },
  "items": [
+  {
+   "id": "ithome-d5490f7c6a",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "Meta傳自2027年1月依員工職能實施AI token使用額度控管",
+   "title_zh": "Meta傳2027年起按職務管控AI用量",
+   "summary": "The Information報導，Meta內部公告將自2027年1月起，依員工職務設定AI模型的 token（文字處理計量單位）使用額度，以控制成本。管理層表示，希望掌握支出流向，同時不拖慢工作進度。",
+   "level": "入門",
+   "topic": "token",
+   "url": "https://www.ithome.com.tw/news/181410",
+   "published": "2026-12-17T11:09+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "ithome-2a49006d64",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "Google涉嫌未經家長同意為兒童啟用Gemini，將支付10億美元與FTC和解",
+   "title_zh": "Google涉未經同意替兒童啟用Gemini，將付10億美元和解",
+   "summary": "FTC稱，Google同意支付創紀錄的10億美元，和解涉嫌未經家長同意，預設替13歲以下兒童啟用Gemini（Google聊天機器人）及相關搜尋AI功能的指控。Google也將讓家長和學校關閉搜尋中的AI功能。",
+   "level": "生活",
+   "topic": "llm",
+   "url": "https://www.ithome.com.tw/news/181409",
+   "published": "2026-12-17T11:09+08:00",
+   "ai_summary": true
+  },
   {
    "id": "ithome-afd5c5806f",
    "source": "iThome",
@@ -52,6 +80,34 @@
    "ai_summary": true
   },
   {
+   "id": "technews-e4f81c46ce",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "Google 與美國 FTC 達成 10 億美元天價和解，未來將允許學校與家長關閉搜尋引擎 AI 功能",
+   "title_zh": "Google與FTC和解：校園可關閉搜尋AI",
+   "summary": "Google同意與美國聯邦貿易委員會（FTC，美國消費者保護機關）達成和解，支付最高10億美元。未來學校與家長可關閉搜尋引擎中的AI功能。",
+   "level": "生活",
+   "topic": "what-is-ai",
+   "url": "https://technews.tw/2026/12/17/google-pays-1-billion-ftc-settlement/",
+   "published": "2026-12-17T10:40+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-d93533ee62",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "2030 年全球記憶體供應仍不夠，三星示警 AI 推論時代結構性危機",
+   "title_zh": "三星示警：2030 年記憶體供應仍短缺",
+   "summary": "三星電子表示，AI 從模型訓練轉向推論（讓訓練好的模型產生回答），正改變記憶體產業。公司示警，全球記憶體供應到 2030 年仍可能不足。",
+   "level": "入門",
+   "topic": "what-is-ai",
+   "url": "https://finance.technews.tw/2026/12/17/global-memory-supply-will-still-be-insufficient-in-2030/",
+   "published": "2026-12-17T10:30+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "technews-d8b48c847f",
    "source": "科技新報",
    "source_id": "technews",
@@ -63,6 +119,76 @@
    "topic": null,
    "url": "https://technews.tw/2026/12/17/spacex-developing-in-house-ai-chip-with-broadcom/",
    "published": "2026-12-17T09:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "deepmind-1b0d3f6ab7",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "title_zh": "Gemini Live 1 與 Duplex 1 推進自然對話",
+   "summary": "Google DeepMind 表示，正推進 Gemini Live 1 與 Gemini Live Duplex 1（Gemini 的對話功能）的自然對話能力。標題未提供更多功能或成果細節。",
+   "level": "入門",
+   "topic": "llm",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+   "published": "2026-12-17T04:03+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "verge-ea7daf6e72",
+   "source": "The Verge",
+   "source_id": "verge",
+   "lang": "en",
+   "title": "You can talk to Muse on Meta’s AI smart glasses now",
+   "title_zh": "Meta 智慧眼鏡現在可用語音呼叫 Muse",
+   "summary": "Meta 開始在美國測試 Muse（Meta 的 AI 助理），使用者可直接喊它的名字喚醒相容的智慧眼鏡。Meta 表示，還能用它為購物時看到的商品設定降價提醒。",
+   "level": "生活",
+   "topic": "agent",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+   "published": "2026-12-17T02:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "deepmind-486cd75f8f",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "Advancing frontier cyber defense with Gemini Titanium",
+   "title_zh": "Google DeepMind 用 Gemini Titanium 推進網路防禦",
+   "summary": "Google DeepMind 表示，正運用 Gemini Titanium 推進前沿網路防禦。標題未提供更多細節。",
+   "level": "進階",
+   "topic": null,
+   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+   "published": "2026-12-17T00:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-bab42aca15",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "How Deutsche Telekom turns conversation into connection",
+   "title_zh": "德國電信把即時翻譯帶進電話通話",
+   "summary": "德國電信表示，正運用 OpenAI 模型（人工智慧模型）與 Codex（AI 程式工具），把即時翻譯加入電話通話，協助跨語言溝通。公司也稱，這有助加快創新。",
+   "level": "生活",
+   "topic": "llm",
+   "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+   "published": "2026-12-16T08:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-4c652b4198",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "How Brex is testing Daybreak to speed up security reviews",
+   "title_zh": "Brex 測試 Daybreak，加快資安審查",
+   "summary": "Brex 正在應用程式安全領域測試 Daybreak。其信任主管分享工程師在早期審查中，如何學習判斷哪些警示應優先處理。",
+   "level": "進階",
+   "topic": "agent",
+   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+   "published": "2026-12-16T08:00+08:00",
    "ai_summary": true
   },
   {
@@ -137,6 +263,7 @@
   }
  ],
  "skipped": [
-  "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/"
+  "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/",
+  "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
  ]
 }
