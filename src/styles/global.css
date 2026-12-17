@@ -183,3 +183,6 @@ pre.promptbox{white-space:pre-wrap;background:var(--bg);border-radius:12px;paddi
 .terms dd{margin:4px 0 0;color:var(--soft);font-size:15px}
 .terms a{font-size:14px}
 .search{width:100%;max-width:420px;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);margin-bottom:16px}
+/* 內文連結要看得出是連結（Tailwind 預設會拿掉底線） */
+:where(main p, main li, main dd, main td, footer p) a:not(.btn):not(.topic):not(.chip){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+:where(main p, main li, main dd, main td, footer p) a:not(.btn):not(.topic):not(.chip):hover{text-decoration-thickness:2px}
