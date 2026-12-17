@@ -1,0 +1,122 @@
+{
+ "date": "2026-12-17",
+ "model": "gpt-6-luna",
+ "total": 10,
+ "passed": 10,
+ "avg_steps": 1.4,
+ "avg_seconds": 3.2,
+ "rows": [
+  {
+   "id": 1,
+   "question": "Token 是什麼意思？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "lookup_glossary"
+   ],
+   "steps": 1,
+   "seconds": 3.6
+  },
+  {
+   "id": 2,
+   "question": "我想考考自己 RAG 學得怎麼樣",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "make_quiz"
+   ],
+   "steps": 1,
+   "seconds": 2.8
+  },
+  {
+   "id": 3,
+   "question": "最近有什麼 OpenAI 的新聞？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "search_news"
+   ],
+   "steps": 1,
+   "seconds": 2.6
+  },
+  {
+   "id": 4,
+   "question": "我是上班族，想用 AI 幫忙工作，應該從哪裡開始讀？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "recommend_path"
+   ],
+   "steps": 1,
+   "seconds": 3.2
+  },
+  {
+   "id": 5,
+   "question": "幻覺是什麼？解釋完出兩題考我",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "lookup_glossary",
+    "make_quiz"
+   ],
+   "steps": 2,
+   "seconds": 3.3
+  },
+  {
+   "id": 6,
+   "question": "最近 Google 有什麼 AI 新消息？新聞裡常看到的 Gemini 又是什麼？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "search_news",
+    "lookup_glossary",
+    "lookup_glossary"
+   ],
+   "steps": 3,
+   "seconds": 5.9
+  },
+  {
+   "id": 7,
+   "question": "我完全不懂 AI，給我一條學習路線，再出一題第一課的題目給我",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "recommend_path",
+    "make_quiz",
+    "make_quiz"
+   ],
+   "steps": 3,
+   "seconds": 5.4
+  },
+  {
+   "id": 8,
+   "question": "明天台北會下雨嗎？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [],
+   "steps": 0,
+   "seconds": 1.1
+  },
+  {
+   "id": 9,
+   "question": "嗨，你可以幫我做什麼？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [],
+   "steps": 0,
+   "seconds": 0.7
+  },
+  {
+   "id": 10,
+   "question": "我爸媽常收到奇怪的訊息，想了解 AI 詐騙，有相關的新聞嗎？",
+   "pass": true,
+   "problem": "",
+   "tools_used": [
+    "search_news",
+    "search_news"
+   ],
+   "steps": 2,
+   "seconds": 3.1
+  }
+ ]
+}
