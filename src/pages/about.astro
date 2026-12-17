@@ -20,7 +20,7 @@ const scores = e ? [
 ] : [];
 
 const layers = [
-  { name: '呈現層', where: 'GitHub Pages', items: ['Astro + MDX 寫文章，互動小實驗是元件', 'Tailwind 和自訂樣式，手機優先、支援深色模式', '建置時把新聞和評估結果直接放進頁面，不用另外的 API'] },
+  { name: '呈現層', where: 'GitHub Pages', items: ['Astro + MDX 寫文章，互動小實驗是元件', 'Organic AI 風格：淺色漸層、幾何插圖和會動的神經網路，手機優先', '建置時把新聞和評估結果直接放進頁面，不用另外的 API'] },
   { name: '應用層', where: 'Render（FastAPI）', items: ['問問小老師的 /ask API', '混合檢索：關鍵字（BM25）+ 向量（OpenAI embedding）', '用 OpenAI 產生回答，只能用找到的段落，並標出處', '每人每分鐘、每天和全站每天的提問上限，保護帳單'] },
   { name: '資料層', where: 'GitHub Actions', items: ['每天早上 7 點抓 6 個新聞來源的 RSS', 'AI 寫白話摘要、標難度、連到相關課程，每天最多 10 則', '結果存成 JSON 放回 repo，觸發網站重新部署', '手動執行的評估流程，成績存回 repo 顯示在這頁'] },
 ];
@@ -51,7 +51,7 @@ const safety = [
 const log = [
   { d: '12/15', t: '規劃網站，做出第一版：8 個主題、學習地圖、名詞辭典' },
   { d: '12/16', t: '定名「AI 說人話」，搬到 Astro，時程縮短到 12/31' },
-  { d: '12/17', t: '部署到 GitHub Pages；問問小老師、AI 新聞雷達上線；完成 20 題評估' },
+  { d: '12/17', t: '部署到 GitHub Pages；問問小老師、AI 新聞雷達上線；完成 20 題評估；改版成 Organic AI 風格' },
 ];
 ---
 <Base title="關於本站" description="AI 說人話的製作動機、系統架構、問問小老師的評估成績和開發紀錄。" current="about">
