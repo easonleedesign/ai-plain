@@ -219,6 +219,12 @@ def health():
 def ask(body: Ask, request: Request):
     question = body.question.strip()
     check_limits(client_ip(request))
+    return answer_question(question)
+
+
+def answer_question(question: str) -> dict:
+    """問答的主流程：檢索 → 沒找到就說沒寫到 → 交給 LLM 回答 → 只留下有被引用的出處。
+    /ask 和評估程式 eval.py 都用這個函式，所以評估測到的就是網站上的行為。"""
     try:
         hits = retrieve(question)
     except Exception as e:
@@ -228,7 +234,7 @@ def ask(body: Ask, request: Request):
     if not hits:
         return {"answer": NOT_FOUND, "sources": [], "found": False, "mode": "none"}
 
-    sources = [{"n": n, "title": c["title"], "section": c["section"], "url": c["url"]}
+    sources = [{"n": n, "title": c["title"], "section": c["section"], "url": c["url"], "slug": c["slug"]}
                for n, (c, _) in enumerate(hits, 1)]
 
     if not get_client():

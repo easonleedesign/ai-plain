@@ -1,0 +1,39 @@
+# 問問小老師的評估題組：手動執行（Actions 頁面 > Evaluate 問問小老師 > Run workflow）。
+# 用 repo secret OPENAI_API_KEY 跑完整流程，一次約 40 次 API 呼叫（不到 0.01 美元）。
+# 結果存回 src/data/eval_results.json，推回 main 之後網站會自動重新部署，關於本站頁就會顯示新成績。
+name: Evaluate 問問小老師
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # 存回結果後啟動部署
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r server/requirements.txt
+      - name: 跑 20 題評估
+        working-directory: server
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-6-luna' }}
+        run: python eval.py --full
+      - name: 把結果存回 repo（推到 main 會觸發部署）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/eval_results.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "eval: 更新問問小老師評估結果"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
