@@ -52,10 +52,11 @@ cd server && python eval.py
 `render.yaml` 已經寫好。免費方案閒置 15 分鐘會睡著，下一個問題要等大約一分鐘叫醒，問答頁會提示使用者。
 
 1. 在 OpenAI 後台建立一個專案和 API 金鑰，並設好每月預算上限。
-2. 用 GitHub 帳號登入 Render，選 New > Blueprint，挑 `easonleedesign/ai-plain` 這個 repo。
-3. Render 讀到 `render.yaml` 後，會請你填 `OPENAI_API_KEY`。金鑰只填在 Render，不要放進 repo 或傳給別人。
-4. 部署完成後，Render 會給一個網址，例如 `https://ai-plain-ask.onrender.com`。打開 `/health` 應該看到 `"ai": true`。
-5. 到 GitHub repo 的 Settings > Secrets and variables > Actions > Variables，新增變數 `ASK_API_URL`，值填上一步的網址。
-6. 到 Actions 重新跑一次「Deploy to GitHub Pages」。網站選單就會出現「問問小老師」。
+2. 用 GitHub 帳號登入 Render，選 New > Web Service，挑 `easonleedesign/ai-plain`。Build Command、Start Command 和環境變數照 `render.yaml` 填（Region 選 Singapore，Instance Type 選 Free）。
+3. `OPENAI_API_KEY` 只填在 Render，不要放進 repo 或傳給別人。
+4. 部署完成後，Render 會給一個網址。目前是 `https://ai-plain.onrender.com`，打開 `/health` 應該看到 `"ai": true`。
+5. 這個網址寫在 `src/data/site.ts` 的 `ASK_API`。換網址時改那裡，推上 main 就會重新部署網站。
 
 之後改了文章，推到 main 時 Render 會自動重建索引並重新部署。
+
+目前 Render 服務是手動用 Web Service 建的（不是 Blueprint），設定和 `render.yaml` 相同，但 `render.yaml` 的 buildFilter 不會生效，所以每次推到 main 都會重建。

@@ -29,7 +29,7 @@ jobs:
       - run: npm ci
       - run: npm run build:artifact
         env:
-          # 問問小老師的後端網址。在 repo 的 Settings > Secrets and variables > Actions > Variables 新增 ASK_API_URL。
+          # 想換問問小老師的後端網址時，可以在 repo 的 Actions Variables 新增 ASK_API_URL；沒設定就用 src/data/site.ts 裡的網址。
           PUBLIC_ASK_API: ${{ vars.ASK_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:

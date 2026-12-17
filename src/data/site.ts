@@ -19,9 +19,9 @@ export const ROUTES = [
   { title: '想當 AI 工程師', who: '學生、轉職者', items: ['what-is-ai', 'llm', 'token', 'rag', 'agent'] }
 ];
 
-// 問問小老師的後端網址，部署時用環境變數 PUBLIC_ASK_API 設定（見 server/README.md）。
-// 沒設定時，網站不顯示小老師的選單，問答頁只顯示「準備中」。
-export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API ?? '').trim();
+// 問問小老師的後端網址（Render）。本機測試可以用環境變數 PUBLIC_ASK_API 換成別的網址。
+// 設成空字串時，網站不顯示小老師的選單，問答頁只顯示「準備中」。
+export const ASK_API: string = (import.meta.env.PUBLIC_ASK_API || 'https://ai-plain.onrender.com').trim();
 
 export const COMING = [
   { title: 'AI 新聞雷達', desc: '每天整理 AI 新聞，附白話摘要和難度標籤。' },
