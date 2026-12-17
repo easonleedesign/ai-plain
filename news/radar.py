@@ -69,7 +69,20 @@ def fetch(url: str) -> bytes:
         "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8",
     })
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+        data = r.read()
+    if data[:2] == b"\x1f\x8b":  # 有些網站不管有沒有要求都回傳壓縮過的內容
+        import gzip
+        data = gzip.decompress(data)
+    return data.lstrip(b"\xef\xbb\xbf \t\r\n")
+
+
+def fetch_entries(url: str) -> list[dict]:
+    """抓一次失敗就等幾秒再抓一次，避免偶發的錯誤讓整個來源缺一天。"""
+    try:
+        return parse_feed(fetch(url))
+    except Exception:
+        time.sleep(5)
+        return parse_feed(fetch(url))
 
 
 def text(el) -> str:
@@ -205,7 +218,7 @@ def main() -> int:
     queues = []
     for src in SOURCES:
         try:
-            entries = parse_feed(fetch(src["url"]))
+            entries = fetch_entries(src["url"])
         except Exception as e:  # 一個來源壞掉不影響其他來源
             status[src["id"]] = f"error: {type(e).__name__}"
             print(f"[{src['id']}] 抓取失敗：{type(e).__name__} {e}", file=sys.stderr)
