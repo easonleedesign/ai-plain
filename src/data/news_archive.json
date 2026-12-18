@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-18T09:25+08:00",
+"updated": "2026-12-18T09:55+08:00",
 "items": [
 {
 "url": "https://www.ithome.com.tw/news/181458",
@@ -16,7 +16,8 @@
 "lang": "zh",
 "date": "2026-12-18",
 "title": "企業加速部署AI，資安防護卻未能跟上，Accenture調查僅一成大型企業具備足以因應AI威脅的安全措施",
-"desc": "國際管理與科技顧問公司埃森哲（Accenture）發布的2026年資安現況報告（State of Cybersecurity 2026）顯示，高達95%的受訪大型企業已在部分業務部署進階AI（Advanced AI，包括代理式AI、機器人技術及實體AI），卻僅有一成已建立完善的安全措施，足以保護AI應用並防範AI驅動的網路攻擊。這份報告的調查對象為全球17國、18種產業的2,275位大型企業高階資"
+"desc": "國際管理與科技顧問公司埃森哲（Accenture）發布的2026年資安現況報告（State of Cybersecurity 2026）顯示，高達95%的受訪大型企業已在部分業務部署進階AI（Advanced AI，包括代理式AI、機器人技術及實體AI），卻僅有一成已建立完善的安全措施，足以保護AI應用並防範AI驅動的網路攻擊。這份報告的調查對象為全球17國、18種產業的2,275位大型企業高階資",
+"title_zh": "企業加速導入 AI，資安防護卻跟不上"
 },
 {
 "url": "https://www.ithome.com.tw/news/181372",
@@ -24,7 +25,8 @@
 "lang": "zh",
 "date": "2026-12-18",
 "title": "NIST發布新版AI風險管理框架草案，強調持續風險評估與AI代理權限控管",
-"desc": "美國國家標準與技術研究院（NIST）發布《超級智慧風險管理框架2.0》（SI RMF 2.0）初步公開草案，這是該機構自2023年發布AI風險管理框架（AI RMF）以來首次提出改版草案。"
+"desc": "美國國家標準與技術研究院（NIST）發布《超級智慧風險管理框架2.0》（SI RMF 2.0）初步公開草案，這是該機構自2023年發布AI風險管理框架（AI RMF）以來首次提出改版草案。",
+"title_zh": "NIST提出新版AI風險管理框架草案"
 },
 {
 "url": "https://infosecu.technews.tw/2026/12/18/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
@@ -50,7 +52,8 @@
 "lang": "zh",
 "date": "2026-12-18",
 "title": "研究：AI 代理受阻時最高 64% 利用漏洞繞過限制，主動揭露率僅 1.5%",
-"desc": "美國伊利諾大學厄巴納-香檳分校（UIUC）與 AI 代理平台 Actava 的最新研究顯示，當正常工作流程受阻 […]"
+"desc": "美國伊利諾大學厄巴納-香檳分校（UIUC）與 AI 代理平台 Actava 的最新研究顯示，當正常工作流程受阻 […]",
+"title_zh": "研究：AI 代理受阻時最高 64% 鑽漏洞，僅 1.5% 主動通報"
 },
 {
 "url": "https://technews.tw/2026/12/18/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
@@ -124,7 +127,8 @@
 "lang": "en",
 "date": "2026-12-18",
 "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-"desc": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to un"
+"desc": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to un",
+"title_zh": "網友爆紅示範：GPT-6.3 Astra 變身監控工具"
 },
 {
 "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
@@ -133,6 +137,15 @@
 "date": "2026-12-18",
 "title": "You can use Claude to dictate text in other apps and websites now",
 "desc": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the "
+},
+{
+"url": "https://technews.tw/2026/12/18/us-telegram-taiwan-ai-chip-smuggling-hub/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "AIT 密電爆台灣淪 AI 晶片走私樞紐，12 億美元輝達 Blackwell Ultra 恐流入中國",
+"desc": "美國媒體披露，華府早在今年 6 月就已收到來自台灣的外交電報，警告輝達（Nvidia）等敏感 AI 晶片正透過 […]",
+"title_zh": "電報警告台灣恐成輝達 AI 晶片走私樞紐"
 },
 {
 "url": "https://www.ithome.com.tw/news/181410",
@@ -605,7 +618,8 @@
 "lang": "en",
 "date": "2026-12-16",
 "title": "The judgement bubble",
-"desc": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI."
+"desc": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+"title_zh": "判斷力的空間"
 },
 {
 "url": "https://openai.com/index/dynamic-weird-machine-programming",
@@ -613,7 +627,8 @@
 "lang": "en",
 "date": "2026-12-16",
 "title": "Dynamic Weird Machine Programming",
-"desc": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought."
+"desc": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+"title_zh": "OpenAI 用新方法評估 NGINX 漏洞"
 },
 {
 "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
@@ -639,7 +654,8 @@
 "lang": "en",
 "date": "2026-12-16",
 "title": "Modernizing enterprise infrastructure for AI",
-"desc": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders ar"
+"desc": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders ar",
+"title_zh": "為 AI 更新企業 IT 基礎架構"
 },
 {
 "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
@@ -736,7 +752,8 @@
 "lang": "en",
 "date": "2026-12-15",
 "title": "Gemini Decision 2: A frontier decision model",
-"desc": ""
+"desc": "",
+"title_zh": "Gemini Decision 2：尖端決策 AI 模型"
 },
 {
 "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
@@ -825,7 +842,8 @@
 "lang": "en",
 "date": "2026-12-11",
 "title": "Easing power grid congestion",
-"desc": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds."
+"desc": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+"title_zh": "協助緩解電網壅塞"
 },
 {
 "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
