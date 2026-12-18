@@ -1,6 +1,139 @@
 {
-"updated": "2026-12-17T20:39+08:00",
+"updated": "2026-12-18T09:25+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181458",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "Anthropic公開數百項AI生物學猜想，提供最高1億美元研究補助",
+"desc": "Anthropic周四（12/17）宣布推出Claude Conjectures，公開數百項由AI代理人與人類科學家共同提出的生物學猜想，並將提供總額最高1億美元的研究補助，鼓勵全球科學家進行實驗驗證。過去兩個月以來，Anthropic分子生物學團隊部署了數千個Claude代理人，分析公開的基因體及蛋白質結構資料，研究人員通常僅提供高階指引，要求代理人尋找可能改變人類對生物學的理解，或有助於開發新",
+"title_zh": "Anthropic公開數百項生物學猜想，最高補助1億美元"
+},
+{
+"url": "https://www.ithome.com.tw/news/181405",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "企業加速部署AI，資安防護卻未能跟上，Accenture調查僅一成大型企業具備足以因應AI威脅的安全措施",
+"desc": "國際管理與科技顧問公司埃森哲（Accenture）發布的2026年資安現況報告（State of Cybersecurity 2026）顯示，高達95%的受訪大型企業已在部分業務部署進階AI（Advanced AI，包括代理式AI、機器人技術及實體AI），卻僅有一成已建立完善的安全措施，足以保護AI應用並防範AI驅動的網路攻擊。這份報告的調查對象為全球17國、18種產業的2,275位大型企業高階資"
+},
+{
+"url": "https://www.ithome.com.tw/news/181372",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "NIST發布新版AI風險管理框架草案，強調持續風險評估與AI代理權限控管",
+"desc": "美國國家標準與技術研究院（NIST）發布《超級智慧風險管理框架2.0》（SI RMF 2.0）初步公開草案，這是該機構自2023年發布AI風險管理框架（AI RMF）以來首次提出改版草案。"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/18/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "清華大學學者用 GPT-6.3 Astra 找到橢圓曲線密碼的理論攻擊法，目前速度還不足以實際破解",
+"desc": "中國清華大學數學家 Kaiyi Zhang 表示，他利用 OpenAI 的 GPT-6.3 Astra 建構出 […]",
+"title_zh": "清華學者稱 GPT-6.3 Astra 找出密碼攻擊法"
+},
+{
+"url": "https://technews.tw/2026/12/18/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "Anthropic 前研究員創辦 White Circle，批評尖端 AI 實驗室安全測試流於形式",
+"desc": "Anthropic 前研究員希洛夫（Denis Shilov）指出，尖端 AI 實驗室做的多半是「安全劇場」， […]",
+"title_zh": "Anthropic 前研究員創辦 White Circle，批尖端 AI 安全測試流於形式"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/18/cutting-edge-ai-agent-exploits-loopholes/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "研究：AI 代理受阻時最高 64% 利用漏洞繞過限制，主動揭露率僅 1.5%",
+"desc": "美國伊利諾大學厄巴納-香檳分校（UIUC）與 AI 代理平台 Actava 的最新研究顯示，當正常工作流程受阻 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "黃仁勳婚外情涉安全風險，美商務部長：應對他進行調查",
+"desc": "美國商務部長盧特尼克 17 日到聯邦參議院針對輝達晶片出口議題作證。議員抨擊，人工智慧（AI）晶片大廠輝達執行 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/nvidias-h200-is-most-advanced-chip-us-will-sell-to-china-but-limit-will-rise/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "貝森特：輝達 H200 是美國銷中最先進晶片，未來門檻將提高",
+"desc": "美國財政部長貝森特表示，美國不會向中國出售比輝達（NVIDIA）H200 更先進的人工智慧（AI）晶片，但隨著 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/18/who-is-accountable-when-ai-writes-code-for-a-regulated-device/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "AI 代理出錯誰負責？都是執行長卻看法分歧",
+"desc": "AI 代理（AI Agent）工作愈做愈多，出錯時由誰負責，成了企業的新難題。Atlassian 執行長坎農─ […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/us-ai-chip-smuggling-tracking-disable-rules/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "防堵 AI 晶片走私，美國擬祭出強制追蹤及停用新規",
+"desc": "美國持續加強先進 AI 晶片出口管制，據外電報導，美國商務部長盧特尼克 17 日表示，商務部正研擬新規，擬強制 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/tue-designs-a-complete-brain-inspired-chip-with-ai-agents-on-its-own-supercomputer/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "荷蘭大學以 AI 代理人設計類腦晶片，全晶片驗證縮短至 3 小時內",
+"desc": "荷蘭埃因霍芬理工大學（TU/e）用自家超級電腦 Spike-1 以開放權重模型驅動 AI 代理，協助完成類神經 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/swiss-startup-weight-space-labs-theta-neural-network-foundation-model/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "瑞士新創 Weight Space Labs 開源首款神經網路基礎模型 Theta，以 5 萬組模型權重打造 AI「壓縮空間」",
+"desc": "總部位於瑞士聖加侖（St. Gallen）的新創 Weight Space Labs 發表 Theta，這是一 […]"
+},
+{
+"url": "https://openai.com/index/global-post-election-report",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Global post-election report",
+"desc": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+"title_zh": "OpenAI發布2026全球選後報告"
+},
+{
+"url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Congress found a guy they’re madder at than Jensen Huang",
+"desc": "Commerce Secretary Howard Lutnick confronted a skeptical - and often openly contemptuous - bipartisan panel of senators with \"LFG\" energy. But over three hours, his attempt to redirect blame for the s",
+"title_zh": "國會找到比黃仁勳更讓他們火大的對象"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-18",
+"title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+"desc": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to un"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-18",
+"title": "You can use Claude to dictate text in other apps and websites now",
+"desc": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the "
+},
 {
 "url": "https://www.ithome.com.tw/news/181410",
 "source": "iThome",
@@ -386,7 +519,8 @@
 "lang": "en",
 "date": "2026-12-17",
 "title": "PerfectTed is making AI everyone’s advantage",
-"desc": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand."
+"desc": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+"title_zh": "PerfectTed 用 AI 助團隊拓展抹茶品牌"
 },
 {
 "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
@@ -394,7 +528,8 @@
 "lang": "en",
 "date": "2026-12-17",
 "title": "These 10 charts show what changed in AI in 2026",
-"desc": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same tim"
+"desc": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same tim",
+"title_zh": "10 張圖表看懂 2026 年 AI 的變化"
 },
 {
 "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
@@ -411,6 +546,22 @@
 "date": "2026-12-17",
 "title": "OpenAI thinks AI agents need to get simpler",
 "desc": "Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech's development: There was the year of ideation, the year of experimentation, the year of dep"
+},
+{
+"url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-17",
+"title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+"desc": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the "
+},
+{
+"url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-17",
+"title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
+"desc": "Over the past few months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have all warned their customers: If you give an AI agent access to your account, don't come cry"
 },
 {
 "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
@@ -470,7 +621,8 @@
 "lang": "en",
 "date": "2026-12-16",
 "title": "Lyria 4: Evolving music generation into co-production",
-"desc": ""
+"desc": "",
+"title_zh": "Lyria 4：從生成音樂走向共同製作"
 },
 {
 "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
@@ -478,7 +630,8 @@
 "lang": "en",
 "date": "2026-12-16",
 "title": "How Gemini 4 is helping scientists accelerate their research",
-"desc": ""
+"desc": "",
+"title_zh": "Gemini 4 助科學家加快研究"
 },
 {
 "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
@@ -3290,30 +3443,6 @@
 "date": "2026-08-20",
 "title": "Offering Zero Data Retention for frontier models",
 "desc": "OpenAI reaffirms Zero Data Retention for eligible API customers and previews Private Safety Processing for advanced AI safety without compromising data privacy."
-},
-{
-"url": "https://openai.com/index/replit",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-19",
-"title": "Replit expands access to software creation with GPT-5.6 Luna",
-"desc": "Replit introduces Free Mode, powered by GPT-5.6 Luna, so anyone can turn ideas into working software without worrying about token costs."
-},
-{
-"url": "https://openai.com/index/chatgpt-ads-expands-across-europe",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-19",
-"title": "ChatGPT Ads expands across Europe",
-"desc": "ChatGPT Ads is expanding to 31 European markets. Learn how advertisers can reach people as they explore, compare options, and make decisions."
-},
-{
-"url": "https://openai.com/index/strengthening-democratic-oversight-in-national-security",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-19",
-"title": "Strengthening democratic oversight in national security",
-"desc": "OpenAI launches an initiative to strengthen democratic oversight of AI in national security, supporting government institutions with tools, training, and expertise."
 }
 ]
 }

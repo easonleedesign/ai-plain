@@ -1,14 +1,98 @@
 {
- "updated": "2026-12-17T11:09+08:00",
+ "updated": "2026-12-18T09:25+08:00",
  "status": {
   "ithome": "ok: 30 則，新的 AI 新聞 8 則",
   "technews": "ok: 40 則，新的 AI 新聞 8 則",
-  "openai": "ok: 1472 則，新的 AI 新聞 8 則",
-  "deepmind": "ok: 100 則，新的 AI 新聞 8 則",
+  "openai": "ok: 1474 則，新的 AI 新聞 8 則",
+  "deepmind": "ok: 100 則，新的 AI 新聞 7 則",
   "mittr": "ok: 10 則，新的 AI 新聞 8 則",
   "verge": "ok: 10 則，新的 AI 新聞 8 則"
  },
  "items": [
+  {
+   "id": "ithome-746c75d011",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "Anthropic公開數百項AI生物學猜想，提供最高1億美元研究補助",
+   "title_zh": "Anthropic公開數百項生物學猜想，最高補助1億美元",
+   "summary": "Anthropic表示，計畫公開數百項AI代理人（可自行分工執行任務的AI）與科學家共同提出的生物學猜想，並提供最高1億美元補助供實驗驗證。團隊稱，數千個代理人分析基因體與蛋白質資料，提出數萬項潛在發現。",
+   "level": "入門",
+   "topic": "agent",
+   "url": "https://www.ithome.com.tw/news/181458",
+   "published": "2026-12-18T09:25+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-8a8bcc9163",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "清華大學學者用 GPT-6.3 Astra 找到橢圓曲線密碼的理論攻擊法，目前速度還不足以實際破解",
+   "title_zh": "清華學者稱 GPT-6.3 Astra 找出密碼攻擊法",
+   "summary": "清華大學數學家 Kaiyi Zhang 表示，他利用 OpenAI 的 GPT-6.3 Astra（AI 模型）找到橢圓曲線密碼（一種加密技術）的理論攻擊方法。目前速度仍不足以實際破解。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://infosecu.technews.tw/2026/12/18/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
+   "published": "2026-12-18T09:20+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-8d7474f2d5",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "Anthropic 前研究員創辦 White Circle，批評尖端 AI 實驗室安全測試流於形式",
+   "title_zh": "Anthropic 前研究員創辦 White Circle，批尖端 AI 安全測試流於形式",
+   "summary": "Anthropic 前研究員希洛夫創辦 White Circle。他批評尖端 AI 實驗室的安全測試多是「安全劇場」，也就是流於形式。",
+   "level": "進階",
+   "topic": null,
+   "url": "https://technews.tw/2026/12/18/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/",
+   "published": "2026-12-18T09:15+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "verge-cdc41b42f5",
+   "source": "The Verge",
+   "source_id": "verge",
+   "lang": "en",
+   "title": "Congress found a guy they’re madder at than Jensen Huang",
+   "title_zh": "國會找到比黃仁勳更讓他們火大的對象",
+   "summary": "美國商務部長霍華德・盧特尼克在聽證會上，試圖撇清輝達（晶片大廠）先進晶片疑似走私到中國的責任，但未能說服參議員。兩黨參議員也質疑他是否適任。",
+   "level": "生活",
+   "topic": null,
+   "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
+   "published": "2026-12-18T05:56+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-7379159793",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "Global post-election report",
+   "title_zh": "OpenAI發布2026全球選後報告",
+   "summary": "OpenAI表示，報告檢視 ChatGPT（聊天機器人）如何協助選民尋找可靠資訊。內容也涵蓋防止 AI 被不當利用，以及保護選舉系統的措施。",
+   "level": "生活",
+   "topic": "ai-scam",
+   "url": "https://openai.com/index/global-post-election-report",
+   "published": "2026-12-18T01:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "mittr-ae85e8ca46",
+   "source": "MIT Technology Review",
+   "source_id": "mittr",
+   "lang": "en",
+   "title": "These 10 charts show what changed in AI in 2026",
+   "title_zh": "10 張圖表看懂 2026 年 AI 的變化",
+   "summary": "MIT Technology Review 用十張圖表呈現 AI 在 2026 年的變化，包括被用於大規模網路攻擊、解數學難題，甚至改進自身。報導也指出，AI 熱潮讓權力集中在少數國家與公司，中國正快速追趕。",
+   "level": "入門",
+   "topic": "what-is-ai",
+   "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+   "published": "2026-12-17T17:40+08:00",
+   "ai_summary": true
+  },
   {
    "id": "ithome-d5490f7c6a",
    "source": "iThome",
@@ -122,6 +206,20 @@
    "ai_summary": true
   },
   {
+   "id": "openai-3bf7f4bcff",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "PerfectTed is making AI everyone’s advantage",
+   "title_zh": "PerfectTed 用 AI 助團隊拓展抹茶品牌",
+   "summary": "OpenAI 表示，抹茶品牌 PerfectTed 運用聊天 AI ChatGPT、程式工具 Codex 和 API（讓軟體串接 AI 的介面），激發創意並自動化工作流程。這些工具也協助團隊拓展全球業務。",
+   "level": "入門",
+   "topic": "llm",
+   "url": "https://openai.com/business/customer-stories/perfectted",
+   "published": "2026-12-17T08:00+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "deepmind-1b0d3f6ab7",
    "source": "Google DeepMind",
    "source_id": "deepmind",
@@ -220,6 +318,34 @@
    "ai_summary": true
   },
   {
+   "id": "deepmind-c89a305ded",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "Lyria 4: Evolving music generation into co-production",
+   "title_zh": "Lyria 4：從生成音樂走向共同製作",
+   "summary": "Lyria 4 是音樂生成工具。標題指出，它正從生成音樂，進一步走向與人共同製作音樂。",
+   "level": "入門",
+   "topic": null,
+   "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+   "published": "2026-12-16T02:01+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "deepmind-c082269cff",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "How Gemini 4 is helping scientists accelerate their research",
+   "title_zh": "Gemini 4 助科學家加快研究",
+   "summary": "Google DeepMind介紹 Gemini 4 如何協助科學家加快研究。標題未說明它如何協助或帶來哪些成果。",
+   "level": "入門",
+   "topic": "llm",
+   "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+   "published": "2026-12-16T01:53+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "openai-6b47347d51",
    "source": "OpenAI",
    "source_id": "openai",
@@ -263,6 +389,7 @@
   }
  ],
  "skipped": [
+  "https://www.ithome.com.tw/news/181425",
   "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/",
   "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
  ]
