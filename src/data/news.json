@@ -1,14 +1,98 @@
 {
- "updated": "2026-12-18T09:55+08:00",
+ "updated": "2026-12-19T09:51+08:00",
  "status": {
   "ithome": "ok: 30 則，新的 AI 新聞 8 則",
   "technews": "ok: 40 則，新的 AI 新聞 8 則",
-  "openai": "ok: 1474 則，新的 AI 新聞 8 則",
-  "deepmind": "ok: 100 則，新的 AI 新聞 5 則",
-  "mittr": "ok: 10 則，新的 AI 新聞 7 則",
-  "verge": "ok: 10 則，新的 AI 新聞 8 則"
+  "openai": "ok: 1481 則，新的 AI 新聞 8 則",
+  "deepmind": "ok: 100 則，新的 AI 新聞 4 則",
+  "mittr": "ok: 10 則，新的 AI 新聞 6 則",
+  "verge": "ok: 10 則，新的 AI 新聞 7 則"
  },
  "items": [
+  {
+   "id": "ithome-50736fc5bd",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "AI耗水不能只看資料中心冷卻用水，新衡量方法揭露發電耗水占比高達7成",
+   "title_zh": "AI耗水不只來自冷卻，發電占比達七成",
+   "summary": "一家 AI 永續研究機構提出新算法，將發電與晶片製造耗水納入計算。該機構估算，典型 AI 聊天任務的耗水有 73% 來自發電、23% 來自資料中心冷卻、4% 來自晶片製造。",
+   "level": "入門",
+   "topic": null,
+   "url": "https://www.ithome.com.tw/news/181483",
+   "published": "2026-12-19T09:51+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-e3fc60b28d",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "便宜 270 倍、速度快 100 倍，Memories.ai 推視覺模型套件正面挑戰 OpenAI Astra",
+   "title_zh": "Memories.ai 推視覺模型套件，宣稱便宜快百倍",
+   "summary": "Memories.ai 於 12 月 8 日推出視覺模型套件，並宣稱成本比 OpenAI Astra 低 270 倍、速度快 100 倍。該公司希望藉此挑戰 OpenAI 的 Astra。",
+   "level": "進階",
+   "topic": null,
+   "url": "https://technews.tw/2026/12/19/robot-vision-model-breakthrough/",
+   "published": "2026-12-19T09:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-e767edd6c7",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "AI 載板成為新瓶頸，日本百年企業揖斐電讓輝達、英特爾搶著要產能",
+   "title_zh": "AI載板成新瓶頸，揖斐電產能受輝達、英特爾爭搶",
+   "summary": "AI 晶片需求持續增加，瓶頸也擴大到承載晶片、連接電路的「載板」。報導指出，日本揖斐電憑相關技術，成為輝達與英特爾爭取產能的對象。",
+   "level": "進階",
+   "topic": null,
+   "url": "https://technews.tw/2026/12/19/ibiden-abf/",
+   "published": "2026-12-19T09:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "verge-2fe628f83e",
+   "source": "The Verge",
+   "source_id": "verge",
+   "lang": "en",
+   "title": "ChatGPT’s Skydive voice control is now on Windows",
+   "title_zh": "ChatGPT 的 Skydive 語音控制登上 Windows",
+   "summary": "OpenAI 宣布，Skydive（電腦語音控制功能）已在 Windows 版 ChatGPT 桌面應用程式推出。這項功能也暫時開放給較平價的 ChatGPT 方案使用，原先僅提供給 Pro 方案。",
+   "level": "入門",
+   "topic": "agent",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+   "published": "2026-12-19T07:04+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-7937d54a3b",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "title_zh": "保持掌握：衡量人類對 AI 代理研究的監督",
+   "summary": "OpenAI 表示，研究團隊衡量人類監督 AI 研究的情況，追蹤 Codex（AI 代理）設計實驗時做了哪些決定，以及研究者多常能辨認這些決定。",
+   "level": "進階",
+   "topic": "agent",
+   "url": "https://openai.com/index/human-oversight-of-ai-research",
+   "published": "2026-12-18T19:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-d7e1ba763c",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "How we built Intelligent UI in ChatGPT",
+   "title_zh": "OpenAI 如何打造 ChatGPT 智慧介面",
+   "summary": "OpenAI分享在ChatGPT打造智慧介面的做法。系統結合新回應格式、伺服器端編譯器（轉換內容的工具）、用戶端執行環境及平台原生畫面呈現工具。",
+   "level": "進階",
+   "topic": null,
+   "url": "https://openai.com/index/how-we-built-intelligent-ui",
+   "published": "2026-12-18T16:00+08:00",
+   "ai_summary": true
+  },
   {
    "id": "ithome-fe9f5a29f9",
    "source": "iThome",
@@ -346,6 +430,20 @@
    "ai_summary": true
   },
   {
+   "id": "mittr-466db88afb",
+   "source": "MIT Technology Review",
+   "source_id": "mittr",
+   "lang": "en",
+   "title": "Making data security an advantage in the AI era",
+   "title_zh": "讓資料安全成為 AI 時代的優勢",
+   "summary": "文章指出，AI 有望幫助企業分析資料、訓練更強大的模型，從中創造價值。企業也得面對後量子密碼要求，並思考如何讓更多資料可供使用，又不增加敏感資訊外洩風險。",
+   "level": "進階",
+   "topic": "what-is-ai",
+   "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
+   "published": "2026-12-16T21:00+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "openai-bab42aca15",
    "source": "OpenAI",
    "source_id": "openai",
@@ -514,6 +612,34 @@
    "ai_summary": true
   },
   {
+   "id": "deepmind-1bfd07aab8",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "Accurate, robust transcription for real-world audio",
+   "title_zh": "讓真實環境音訊轉錄更準確穩定",
+   "summary": "Google DeepMind 聚焦讓真實情境中的音訊轉錄更準確、穩定。轉錄是把語音轉成文字；標題未提供更多細節。",
+   "level": "生活",
+   "topic": "what-is-ai",
+   "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+   "published": "2026-12-11T01:06+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "deepmind-59e896b56e",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+   "title_zh": "AlphaFold Kinome描繪細胞訊號網絡",
+   "summary": "Google DeepMind 的 AlphaFold Kinome 利用蛋白質三維結構（立體形狀），描繪細胞如何傳遞訊號。研究涵蓋六種物種。",
+   "level": "進階",
+   "topic": "what-is-ai",
+   "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+   "published": "2026-12-10T21:59+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "mittr-aba798d2b8",
    "source": "MIT Technology Review",
    "source_id": "mittr",
@@ -530,6 +656,7 @@
  ],
  "skipped": [
   "https://www.ithome.com.tw/news/181425",
+  "https://www.ithome.com.tw/news/181485",
   "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/",
   "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
  ]

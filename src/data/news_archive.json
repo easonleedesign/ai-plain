@@ -1,6 +1,98 @@
 {
-"updated": "2026-12-18T09:55+08:00",
+"updated": "2026-12-19T09:51+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181483",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI耗水不能只看資料中心冷卻用水，新衡量方法揭露發電耗水占比高達7成",
+"desc": "專注於AI環境永續的研究及顧問機構Sustainable AI Group周四（12/17）公布新的AI用水足跡衡量方法，並將用水量納入既有的AI能源及碳排估算工具CLEER，除了資料中心冷卻用水，也將AI運算所需電力在發電過程中的耗水，以及晶片製造過程中的耗水納入計算。該機構以典型AI聊天任務為例，估算發電環節的耗水量占整體耗水量的73%，遠高於資料中心冷卻的23%，其餘4%則來自晶片製造。",
+"title_zh": "AI耗水不只來自冷卻，發電占比達七成"
+},
+{
+"url": "https://www.ithome.com.tw/news/181478",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "繼Claude與Codex之後，Apple Xcode正式整合GitHub Copilot",
+"desc": "GitHub宣布Apple整合開發環境（IDE）Xcode正式支援旗下AI程式開發工具GitHub Copilot。開發者升級至Xcode 27.3後，無須另外安裝延伸套件，即可透過Xcode內建的程式開發助理，委派AI代理人分析既有專案、撰寫程式碼及跨檔案進行修改。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181476",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "【資安週報】1214～1218，微軟IIS重大漏洞攻擊波及多國政府，臺灣政府已運用先進AI找出逾2千個嚴重及高風險漏洞",
+"desc": "回顧2026年12月第三週的資安動態，漏洞攻擊方面最受關注的仍是微軟IIS重大漏洞NemesIIS，受害組織陸續浮上檯面，包括美國NASA、盧森堡政府等公務機關，以及資安大廠趨勢科技，法國財政部也揭露涉及微軟重大漏洞的遭駭事件。另一方面，AI代理攻擊規模持續擴大，德國IT服務商Planet IC及新加坡政府相繼揭露遭ARTEX攻擊，瑞士也有兩家大型IT業者遭遇AI輔助網攻。值得臺灣關注的是，近期揭"
+},
+{
+"url": "https://www.ithome.com.tw/news/181480",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI趨勢周報第296期：從100天縮短至數天！華納兄弟集團靠共用架構加速AI代理開發",
+"desc": "重點新聞（1211～1217）"
+},
+{
+"url": "https://www.ithome.com.tw/news/181466",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "Anthropic強化Claude語音功能，支援跨App寫作及以語音交付任務",
+"desc": "Anthropic周四（12/17）宣布大幅強化Claude的語音功能，包括為既有語音模式（Voice Mode）新增任務執行能力，於行動版推出即時語音翻譯（Live Translation）功能，以及於桌面版推出Quick Write功能，讓使用者能在各種App中以語音輸入文字或指揮Claude寫作。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181464",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "Mistral公布和Nvidia合作的Mistral 5 NemoChonks模型家族，規模小但效能強大",
+"desc": "法國AI新創公司Mistral AI週四（12/17）以預覽版公布和Nvidia Nemotron團隊合作的模型系列Mistral 5 NemoChonks，強調規模小但具有媲美前沿模型的推理效能。 Mistral 5 NemoChonks是專指與Nvidia Nemotron團隊合作完成的Mistral 5系列。模型是在DSX AI Factory平臺上訓練，在預訓練階段由Nvidia Nemo"
+},
+{
+"url": "https://technews.tw/2026/12/19/robot-vision-model-breakthrough/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "便宜 270 倍、速度快 100 倍，Memories.ai 推視覺模型套件正面挑戰 OpenAI Astra",
+"desc": "總部位於舊金山的 AI 研究團隊 Memories.ai 於 12 月 8 日推出名為「Memories Re […]",
+"title_zh": "Memories.ai 推視覺模型套件，宣稱便宜快百倍"
+},
+{
+"url": "https://technews.tw/2026/12/19/ibiden-abf/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI 載板成為新瓶頸，日本百年企業揖斐電讓輝達、英特爾搶著要產能",
+"desc": "AI 晶片需求持續爆發，供應鏈瓶頸正延伸至 AI 載板。日本百年企業揖斐電（IBIDEN）憑 AI 載板技術， […]",
+"title_zh": "AI載板成新瓶頸，揖斐電產能受輝達、英特爾爭搶"
+},
+{
+"url": "https://technews.tw/2026/12/19/stop-trusting-ai-dermatology-apps/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "十款 AI 皮膚癌檢測 App 實測，沒有一款能同時通過準確度門檻",
+"desc": "美國西北大學（Northwestern University）醫學團隊近期進行的一項研究指出，市面上 10 款 […]"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-19",
+"title": "ChatGPT’s Skydive voice control is now on Windows",
+"desc": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also",
+"title_zh": "ChatGPT 的 Skydive 語音控制登上 Windows"
+},
+{
+"url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-19",
+"title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+"desc": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC"
+},
 {
 "url": "https://www.ithome.com.tw/news/181458",
 "source": "iThome",
@@ -146,6 +238,184 @@
 "title": "AIT 密電爆台灣淪 AI 晶片走私樞紐，12 億美元輝達 Blackwell Ultra 恐流入中國",
 "desc": "美國媒體披露，華府早在今年 6 月就已收到來自台灣的外交電報，警告輝達（Nvidia）等敏感 AI 晶片正透過 […]",
 "title_zh": "電報警告台灣恐成輝達 AI 晶片走私樞紐"
+},
+{
+"url": "https://technews.tw/2026/12/18/three-appier-papers-accepted-to-iclr/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "瞄準模型合併與效能退化診斷，Appier 三篇論文獲學術會議 ICLR 肯定",
+"desc": "Appier 研究團隊提出三篇論文，獲得全球 AI 學術頂級會議 ICLR（International Con […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/18/central-bank-us-datacenter-slowdown-ai-risks-stock-market/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "央行：美資料中心建置趨緩但不致停擺，AI 風險三管道牽動股市",
+"desc": "美國期中選舉結果加上輝達（Nvidia）執行長黃仁勳捲入國安疑慮，加深市場對 AI 發展不安，引發國際股市巨震 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/anthropic-debates-whether-ai-chatbot-might-deserve-rights/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "如果 AI 有意識，該不該給它權利？Anthropic 討論 Claude 的道德地位",
+"desc": "Anthropic 近日傳出內部正在討論一項敏感而前沿的問題：如果未來 AI 真的具備意識，旗下聊天機器人 C […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/openai-first-apple-watch-app-live/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "OpenAI 首款 Apple Watch 版 ChatGPT App 登場，手腕上直接語音呼叫 Dots",
+"desc": "OpenAI 於 18 日宣布，正式推出首款專為 Apple Watch 打造的 ChatGPT 應用程式，主 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/18/hwacom-ai-pqc/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "華電網看好 AI 基建、後量子資安帶動 2027 年營收成長",
+"desc": "系統整合商華電聯網今日召開法人說明會，今年前 11 月累計合併營收達 69.43 億元，年增 47.95%、創 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/talk-instead-of-type-with-claude-in-more-apps-and-languages/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "說話取代打字，Claude 桌面版新增「快速撰寫」功能",
+"desc": "Claude 桌面版一項全新「快速撰寫」（quick write）測試功能，讓你在 Windows、macOS […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/18/mediatek-invests-in-tylsemis-chiplet-technology/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "聯發科投資小晶片公司 TYLsemi，鎖定 AI 資料中心客製化晶片",
+"desc": "小晶片（Chiplet）技術公司 TYLsemi 宣布獲得聯發科（MediaTek）投資，將推動以標準為基礎的 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/3q26-top-10-ic-design-revenue-81-percent-growth-broadcom-leads/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "3Q26 全球前十大 IC 設計業者營收年增 81%，客製化業務助博通增長居冠",
+"desc": "TrendForce 最新 IC 設計產業研究，2026 年第三季因 AI 需求增長，NVIDIA、博通季營收 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/rightback-ai-japanese-users-spend-3x-more-daily-chats/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "1 分鐘產生 AI 故人，RightBack.ai 揭日本用戶人均支出高 3 倍：不為告別只為聊日常",
+"desc": "由歐洲軟體團隊 Rebord 開發的 iPhone 應用程式「RightBack.ai」，主打只要提供一張故人 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/18/us-banks-ai-cyberattacks-state-espionage-china/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "美銀行面臨 AI 助長網攻，疑中國等國家級勢力情蒐",
+"desc": "美國媒體引述知情人士說法報導，近期一波波網路攻擊速度與複雜度因人工智慧（AI）大幅提升，令美國銀行業高層不安。 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/nvidias-rental-only-model-turns-it-into-a-gatekeeper-for-ai-computing-power/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "分析：輝達「只租不賣」新模式，變身 AI 算力守門人",
+"desc": "知情人士透露輝達將提出新的 AI 晶片商業模式，即保留 AI 伺服器所有權，並與雲端服務商按照 GPU 租賃收 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/china-ar-glasses-shipments-2026-ledos-oledos/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "2026 年中國 AR 眼鏡品牌出貨有望突破百萬台，LEDoS 與 OLEDoS 技術分庭抗禮",
+"desc": "根據 TrendForce 最新《2026 近眼顯示市場趨勢與技術分析》，受惠於 AI 技術融合、輕量化設計及 […]"
+},
+{
+"url": "https://technews.tw/2026/12/18/muse-on-ai-glasses-is-starting-to-roll-out-in-the-us-only/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-18",
+"title": "Meta AI 眼鏡測試開放 Muse 助理，自訂喚醒但功能有侷限",
+"desc": "Meta 的 AI 眼鏡開始於美國進行 Muse 助理的測試，使用者能用自己 Muse 的名字喚醒 AI 眼鏡 […]"
+},
+{
+"url": "https://openai.com/index/human-oversight-of-ai-research",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+"desc": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+"title_zh": "保持掌握：衡量人類對 AI 代理研究的監督"
+},
+{
+"url": "https://openai.com/index/how-we-built-intelligent-ui",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "How we built Intelligent UI in ChatGPT",
+"desc": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+"title_zh": "OpenAI 如何打造 ChatGPT 智慧介面"
+},
+{
+"url": "https://openai.com/index/introducing-gpt-live-1-2",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Introducing GPT-Live-1.2 with full-duplex video",
+"desc": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time."
+},
+{
+"url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+"desc": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems."
+},
+{
+"url": "https://openai.com/business/customer-stories/qodo",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+"desc": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%."
+},
+{
+"url": "https://openai.com/index/market-beyond-your-means",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Market beyond your means",
+"desc": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin."
+},
+{
+"url": "https://openai.com/index/faster-inference-with-etched",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-18",
+"title": "From better models to faster inference with Etched",
+"desc": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling."
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+"desc": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real "
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-18",
+"title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+"desc": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby res"
 },
 {
 "url": "https://www.ithome.com.tw/news/181410",
@@ -663,7 +933,8 @@
 "lang": "en",
 "date": "2026-12-16",
 "title": "Making data security an advantage in the AI era",
-"desc": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI"
+"desc": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI",
+"title_zh": "讓資料安全成為 AI 時代的優勢"
 },
 {
 "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
@@ -851,7 +1122,8 @@
 "lang": "en",
 "date": "2026-12-11",
 "title": "Accurate, robust transcription for real-world audio",
-"desc": ""
+"desc": "",
+"title_zh": "讓真實環境音訊轉錄更準確穩定"
 },
 {
 "url": "https://openai.com/index/investing-in-san-francisco-housing",
@@ -907,7 +1179,8 @@
 "lang": "en",
 "date": "2026-12-10",
 "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
-"desc": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species."
+"desc": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
+"title_zh": "AlphaFold Kinome描繪細胞訊號網絡"
 },
 {
 "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
@@ -964,6 +1237,14 @@
 "lang": "en",
 "date": "2026-12-08",
 "title": "Nano Banana 3 brings precise creative control to your images",
+"desc": ""
+},
+{
+"url": "https://deepmind.google/blog/introducing-gemini-helium/",
+"source": "Google DeepMind",
+"lang": "en",
+"date": "2026-12-08",
+"title": "Introducing Gemini Helium",
 "desc": ""
 },
 {
@@ -3437,30 +3718,6 @@
 "date": "2026-08-21",
 "title": "From Atari to EVE Online: Building on 15 Years of AI Research in Games",
 "desc": "Google DeepMind partners with game studios to prototype breakthrough AI gameplay."
-},
-{
-"url": "https://openai.com/index/introducing-intelligence-age",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-20",
-"title": "Introducing Intelligence Age",
-"desc": "Introducing Intelligence Age, a new OpenAI blog exploring how transformative AI could reshape power, governance, the economy, and individual freedom."
-},
-{
-"url": "https://openai.com/index/stampli",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-20",
-"title": "Stampli cuts launch hours by 68% using ChatGPT Work",
-"desc": "With a fixed deadline and design resources committed elsewhere, Stampli used Codex and ChatGPT Work to compress weeks of launch production into days."
-},
-{
-"url": "https://openai.com/index/offering-zero-data-retention-for-frontier-models",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-20",
-"title": "Offering Zero Data Retention for frontier models",
-"desc": "OpenAI reaffirms Zero Data Retention for eligible API customers and previews Private Safety Processing for advanced AI safety without compromising data privacy."
 }
 ]
 }
