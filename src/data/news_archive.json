@@ -1,6 +1,24 @@
 {
-"updated": "2026-12-19T09:51+08:00",
+"updated": "2026-12-20T09:39+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181489",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "安碁資訊分析AI如何改變資安檢測能力",
+"desc": "安碁資訊近期推出進階紅隊演練暨AI紅隊安全評估服務，為了說明公司為何要擴展相關業務，他們回顧當前AI應用面臨的風險與AI驅動攻擊的發展趨勢，以及AI紅隊演練能夠解決的問題。",
+"title_zh": "安碁資訊分析 AI 如何改變資安檢測"
+},
+{
+"url": "https://technews.tw/2026/12/20/joytel-founder-launches-snx-ai-satellite-constellations/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "Joytel 創辦人推新創 SNX，宣稱以 AI 打造去中心化軌道網路並自建兩座美國地面站",
+"desc": "網路與光纖業者 Joytel 創辦人 Mark Marques 近日公布新事業 SNX（Space Netwo […]",
+"title_zh": "SNX 宣稱以 AI 打造去中心化軌道網路"
+},
 {
 "url": "https://www.ithome.com.tw/news/181483",
 "source": "iThome",
@@ -16,7 +34,8 @@
 "lang": "zh",
 "date": "2026-12-19",
 "title": "繼Claude與Codex之後，Apple Xcode正式整合GitHub Copilot",
-"desc": "GitHub宣布Apple整合開發環境（IDE）Xcode正式支援旗下AI程式開發工具GitHub Copilot。開發者升級至Xcode 27.3後，無須另外安裝延伸套件，即可透過Xcode內建的程式開發助理，委派AI代理人分析既有專案、撰寫程式碼及跨檔案進行修改。"
+"desc": "GitHub宣布Apple整合開發環境（IDE）Xcode正式支援旗下AI程式開發工具GitHub Copilot。開發者升級至Xcode 27.3後，無須另外安裝延伸套件，即可透過Xcode內建的程式開發助理，委派AI代理人分析既有專案、撰寫程式碼及跨檔案進行修改。",
+"title_zh": "Apple Xcode 正式整合 GitHub Copilot"
 },
 {
 "url": "https://www.ithome.com.tw/news/181476",
@@ -92,6 +111,143 @@
 "date": "2026-12-19",
 "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
 "desc": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC"
+},
+{
+"url": "https://technews.tw/2026/12/19/ai-shopping-threatens-retail-loyalty-as-customers-hunt-deals/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI 比價成購物新常態，零售商面臨顧客跳槽危機",
+"desc": "最新研究指出，人工智慧正從購物助手變成零售商維繫顧客關係的新變數。隨著越來越多消費者在購物時使用 AI 比價、 […]"
+},
+{
+"url": "https://technews.tw/2026/12/19/ask-ai-the-same-question-in-another-language-and-its-energy-use-can-soar/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "同問題換個語言問 AI，耗電量可能差上百倍",
+"desc": "最近美國密西根大學（University of Michigan）電腦科學家發現，同道題目換種語言問 AI，耗 […]"
+},
+{
+"url": "https://technews.tw/2026/12/19/ai-development-practical-insights/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "叫 AI 一次做完常後悔？OpenAI 工程師分享五步驟心法：先做原型再分段實作",
+"desc": "OpenAI 工程師 Thariq Shihipar 近日分享了他使用 AI 代理開發複雜專案的工作流程，強調 […]"
+},
+{
+"url": "https://technews.tw/2026/12/19/ai-epoch-writing-value/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI 4 秒可追平 500 萬字著作，知名作家喬普拉：未來價值將從內容轉向可信度",
+"desc": "暢銷作家迪帕克·喬普拉（Deepak Chopra）近日發表評論指出，生成式 AI 的產文速度驚人，僅需約 4 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/19/wistron-splashes-nt22-3-billion-to-expand-global-ai-footprint/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "緯創豪砸 223 億元擴大全球 AI 布局，訂單能見度直達 2028 年",
+"desc": "代工大廠緯創資通於18日召開董事會，通過多項海內外策略投資及資本支出案，累計投入金額達新台幣223.45億元， […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/19/ai-crypto-vulnerabilities-nsa-post-quantum-migration-ee-times-hardware-root-trust-bottleneck/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI 揭露密碼學弱點、NSA 催促後量子遷移，EE Times：晶片硬體信任根恐成瓶頸",
+"desc": "美國國家安全局（NSA）12 月 2 日要求國安系統「立即加速」轉換至後量子密碼學（PQC）。EE Times […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/19/anthropics-market-cap-surpasses-2-trillion/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "Anthropic 市值突破 2 兆美元！納入那斯達克 100 指數再添成長動能",
+"desc": "人工智慧公司Anthropic週五股價大漲12%，市值首度突破2兆美元。截至美東時間2026年12月18日收盤 […]"
+},
+{
+"url": "https://technews.tw/2026/12/19/openai-skydive-windows-plus-users-free-trial/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "OpenAI 語音操控電腦功能 Skydive 推 Windows 版，Plus 用戶每週免費試用一小時",
+"desc": "OpenAI 宣布 ChatGPT 的語音操控電腦模式 Skydive 登陸 Windows 桌面應用程式，並 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/19/inside-story-revealed-why-nvidia-re-hired-jensen-huang/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "Nvidia 回聘黃仁勳內幕曝光，董事會曾諮詢美國國家安全官員意見",
+"desc": "根據路透社取得的一封董事會信函，人工智慧晶片大廠輝達（NVIDIA）董事會向美國聯邦參議員科里・布克（Cory […]"
+},
+{
+"url": "https://technews.tw/2026/12/19/openai-gpt-live-1-2-chatgpt-voice-real-time-video-screen-sharing/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "OpenAI 推 GPT-Live-1.2，ChatGPT 語音可邊說話邊看即時影像與分享螢幕",
+"desc": "OpenAI 更新 ChatGPT 語音，GPT-Live-1.2 可在聆聽與說話的同時處理鏡頭或螢幕畫面，i […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/19/when-ai-takes-the-routine-work-redesign-what-remains/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "AI 接手例行工作後，專家籲企業重新設計留給人的任務",
+"desc": "AI 代理（AI agent）能在數秒內處理完例行工作，卻可能把耗時數小時的棘手案件留給專業人員。薩盧賈（Ra […]"
+},
+{
+"url": "https://technews.tw/2026/12/19/google-gemini-helium-model-cuts-dev-costs/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "Google 推出 Gemini Helium 模型，稱可將部分程式開發成本降低 20%~30%",
+"desc": "Google 於近日發表 Gemini Helium，鎖定除錯、多步驟辦公任務等大量工作，聲稱程式開發回合速度 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/19/gigabyte-computing-power-rental-yeh-pei-cheng-controversy/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "技嘉土城 AI 算力中心開幕：葉培城直球回應轉運風波，GB300 新機台與商用算力搶手滿載",
+"desc": "技嘉旗下專攻 AI 伺服器的技鋼科技，10 日啟用位於土城的 AI 算力中心，並由新成立的子公司「技算力」負責 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/19/huawei-faces-hbm-bottleneck-in-ai-chip-production-expansion/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-19",
+"title": "華為 AI 晶片擴產遭遇 HBM 瓶頸，客戶被要求自備記憶體",
+"desc": "隨著美國持續收緊對中國高頻寬記憶體（HBM）的出口管制，加上輝達（NVIDIA）部分合規AI晶片對中國市場的出 […]"
+},
+{
+"url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-19",
+"title": "The year AI got better, and the backlash got worse",
+"desc": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went ",
+"title_zh": "AI 變得更強的一年，反彈聲浪也更大"
+},
+{
+"url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-19",
+"title": "Of course AI can’t make GTA VI",
+"desc": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the"
+},
+{
+"url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-19",
+"title": "Our favorite Installer things of 2026",
+"desc": "Hi, friends! Welcome to Installer No. 156, your guide to the best and Verge-iest stuff in the world. (If you're new here, welcome, stay warm, and also you can read all the old editions at the Installe"
 },
 {
 "url": "https://www.ithome.com.tw/news/181458",
@@ -367,7 +523,8 @@
 "lang": "en",
 "date": "2026-12-18",
 "title": "Introducing GPT-Live-1.2 with full-duplex video",
-"desc": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time."
+"desc": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+"title_zh": "OpenAI 推出可即時看影像、對話的 GPT-Live-1.2"
 },
 {
 "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
@@ -375,7 +532,8 @@
 "lang": "en",
 "date": "2026-12-18",
 "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-"desc": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems."
+"desc": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
+"title_zh": "小型財富管理公司如何運用 ChatGPT、Codex 等工具"
 },
 {
 "url": "https://openai.com/business/customer-stories/qodo",
@@ -1032,7 +1190,8 @@
 "lang": "en",
 "date": "2026-12-15",
 "title": "AI taught robots to think. Now they need to learn to move.",
-"desc": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that,"
+"desc": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that,",
+"title_zh": "AI教會機器人思考，現在得學會怎麼動"
 },
 {
 "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
@@ -1237,7 +1396,8 @@
 "lang": "en",
 "date": "2026-12-08",
 "title": "Nano Banana 3 brings precise creative control to your images",
-"desc": ""
+"desc": "",
+"title_zh": "Nano Banana 3讓圖片創作更好掌控"
 },
 {
 "url": "https://deepmind.google/blog/introducing-gemini-helium/",
@@ -1245,7 +1405,8 @@
 "lang": "en",
 "date": "2026-12-08",
 "title": "Introducing Gemini Helium",
-"desc": ""
+"desc": "",
+"title_zh": "推出 Gemini Helium"
 },
 {
 "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
@@ -3710,14 +3871,6 @@
 "date": "2026-08-24",
 "title": "Advancing price-performance for developers with GPT‑5.6 in Kiro",
 "desc": "GPT‑5.6 is now available in Kiro, helping developers plan, build, review, and test software with better price-performance."
-},
-{
-"url": "https://deepmind.google/blog/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games/",
-"source": "Google DeepMind",
-"lang": "en",
-"date": "2026-08-21",
-"title": "From Atari to EVE Online: Building on 15 Years of AI Research in Games",
-"desc": "Google DeepMind partners with game studios to prototype breakthrough AI gameplay."
 }
 ]
 }
