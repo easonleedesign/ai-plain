@@ -1,6 +1,129 @@
 {
-"updated": "2026-12-20T09:39+08:00",
+"updated": "2026-12-21T09:47+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181486",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "Meta開放Muse即時語音模型，語音評測與Gemini 4 Live同分且成本低66%",
+"desc": "Meta開放開發者透過Meta Model API使用即時語音模型Muse Realtime Voice，讓既有AI代理人具備語音對話能力。該模型支援非同步任務委派，可將資料查詢、複雜推理等工作交由後端AI模型或代理人在背景執行，同時持續與使用者交談。 Muse Realtime Voice可直接接收語音輸入並以語音回應，開發者可指定哪些問題由語音模型直接回答，哪些任務交由Muse文字模型或自行建",
+"title_zh": "Meta開放Muse即時語音模型，稱成本低66%"
+},
+{
+"url": "https://www.ithome.com.tw/news/181482",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "開源AI程式開發工具OpenCode捨棄Electron，改採Rust原生介面框架",
+"desc": "開源AI程式開發工具OpenCode發布2.6.0版，桌面應用程式捨棄Electron架構，改採以Rust開發的原生使用者介面框架Rune，啟動時無須載入Chromium瀏覽器引擎，安裝檔最多縮小40%。 OpenCode桌面版原本採用Electron及前端框架SolidJS，透過Chromium算繪使用者介面。Rune則具備自己的算繪引擎、文字處理及版面配置機制，新版桌面應用程式支援GPU及CP"
+},
+{
+"url": "https://www.ithome.com.tw/news/181300",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "資安治理平臺業者Vanta併購Pillar Security，強化AI代理安全測試與執行階段防護能力",
+"desc": "資安治理與法規遵循平臺業者Vanta於11月宣布，已簽署正式協議，將併購以色列AI資安新創公司Pillar Security，並計畫將該公司的AI安全測試與執行階段防護技術納入自家平臺。"
+},
+{
+"url": "https://technews.tw/2026/12/21/in-the-age-of-ai-are-teachers-reduced-to-mere-disciplinarians-a-cambridge-scholar-reveals-the-irreplaceable-value-of-educators/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "AI 時代老師只剩管秩序？劍橋學者揭教師不可取代的價值",
+"desc": "生成式 AI 快速進入教育領域，從知識傳授、作業批改到個人化學習，過去由教師負責的部分工作，如今都能透過科技完 […]",
+"title_zh": "AI時代老師只剩管秩序？劍橋學者談教師價值"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/21/the-asymmetry-of-fire-and-new-physics-of-cyber/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "AI 防駭成永久稅負？納德拉示警微軟加速 PQC 轉型",
+"desc": "微軟（Microsoft Corp.）執行長納德拉（Satya Nadella）警告，AI 模型發掘資安漏洞的 […]",
+"title_zh": "納德拉示警 AI 資安壓力，微軟加速後量子轉型"
+},
+{
+"url": "https://technews.tw/2026/12/21/kioxia-to-buy-toshibas-philippine-ssd-assembly-plant-amid-ai-boom/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "搶攻 AI 用 SSD 需求鎧俠收購東芝菲律賓工廠",
+"desc": "搶攻 AI 用固態硬碟（SSD）需求，日本 NAND 型快閃記憶體（Flash Memory）大廠鎧俠（Kio […]"
+},
+{
+"url": "https://technews.tw/2026/12/21/ai-startup-pitches-that-are-dead-on-arrival/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "AI 新創募資失利的五種提案，問題多半出在商業邏輯而不是技術",
+"desc": "在 AI 熱潮持續延燒之際，一篇分析直指，許多 AI 新創的問題不在技術，而在商業設計本身。文章指出，如今小團 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/21/openai-faces-harsher-demands-from-lenders-as-doubts-about-its-future-grow/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "憂 OpenAI 信用傳晶片融資收緊、恐波及 CoreWeave",
+"desc": "OpenAI 的信用狀況日益引發疑慮，債權人開始祭出更嚴苛的融資條件，要求將晶片擔保融資期限從通常的五年縮短至 […]"
+},
+{
+"url": "https://technews.tw/2026/12/21/schumer-says-putting-guardrails-on-ai-will-top-democrats-agenda-in-new-congress/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "民主黨將掌控美國會定調「嚴管 AI」列優先法案",
+"desc": "美國民主黨正醞釀推出一系列人工智慧（AI）監管法案，美國 AI 政策可能出現大轉彎。即將出任參議院多數黨領袖的 […]"
+},
+{
+"url": "https://technews.tw/2026/12/21/qualcomm-layoffs-are-the-least-of-the-stocks-worries/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "高通將裁員手機晶片需求軟、AI 熱潮反成逆風",
+"desc": "全球手機晶片大廠高通（Qualcomm）證實正在全球展開裁員，記憶體價格飆漲衝擊消費性電子產品買氣，加上來自蘋 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/21/stars-passing-through-black-hole-accretion-disks-may-trigger-periodic-x-ray-flares/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "AI 攻擊快到來不及修補，「拔插頭」從禁忌變成資安防線",
+"desc": "AI 可能破解現行加密演算法的疑慮還沒消除，現在又爆出新的「核彈級」漏洞。微軟在美國時間 12 月 8 日公布 […]"
+},
+{
+"url": "https://technews.tw/2026/12/21/forget-expensive-3d-scanners-a-smartphone-camera-and-ai-could-do-the-job/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "伊利諾大學開發 AI 3D 掃描，一般照片 10 秒內量測、誤差 0.1 公釐",
+"desc": "美國伊利諾大學香檳分校研究人員開發以 AI 驅動的 3D 掃描技術，用一般照片即可重建實體物件，不到 10 秒 […]"
+},
+{
+"url": "https://technews.tw/2026/12/21/enterprise-ai-behavioral-data-core-asset/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "人人都買得到 AI 模型，行為數據才是企業難以被複製的競爭優勢",
+"desc": "隨著企業加速導入人工智慧，市場的競爭優勢來源正悄悄改變。最新觀點指出，真正難以被對手複製的，已不只是相同的 A […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/21/meta-sets-monthly-ai-token-budgets-for-employees/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "Meta 從 2027 年 1 月起為員工設每月 AI Token 預算，依五類職能分配額度",
+"desc": "Meta 據報將於 2027 年 1 月起為全職員工推出每月 AI Token 預算，以控制內部 AI 成本。 […]"
+},
+{
+"url": "https://technews.tw/2026/12/21/ground-to-space-communication-architecture-supply-chain-transformation-transmission-bottlenecks/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-21",
+"title": "通訊架構由地面延伸至太空，供應鏈全面轉型以克服傳輸瓶頸",
+"desc": "隨著 3GPP 6G 標準化將邁向標準制定與技術驗證的關鍵階段，通訊產業發展聚焦 AI 原生（AI-Nativ […]"
+},
 {
 "url": "https://www.ithome.com.tw/news/181489",
 "source": "iThome",
@@ -18,6 +141,111 @@
 "title": "Joytel 創辦人推新創 SNX，宣稱以 AI 打造去中心化軌道網路並自建兩座美國地面站",
 "desc": "網路與光纖業者 Joytel 創辦人 Mark Marques 近日公布新事業 SNX（Space Netwo […]",
 "title_zh": "SNX 宣稱以 AI 打造去中心化軌道網路"
+},
+{
+"url": "https://finance.technews.tw/2026/12/20/asus-jonney-shih-jensen/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "施崇棠為黃仁勳抱屈：水能載舟，也能覆舟",
+"desc": "近期 Nvidia 深陷 AI 晶片出口管制及商業模式轉型等爭議，華碩董事長施崇棠受訪時，罕見公開談及對 Nv […]"
+},
+{
+"url": "https://ccc.technews.tw/2026/12/20/gpt-6-3-astra-takes-on-two-bathroom-challenges/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "告別如廁尷尬？GPT‑6.3 Astra 出奇招挑戰廁所難題",
+"desc": "OpenAI 旗艦模型 GPT‑6.3 Astra 在程式碼編寫、視覺設計及專業工作等領域開創新的境界，不少使 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/20/asus-jonney-shih-ai/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "AI 趨勢不可逆，施崇棠揭華碩兩大因應策略",
+"desc": "儘管近期 AI 產業面臨投資回報、融資循環、地緣政治及零組件價格波動等多重挑戰，華碩董事長施崇棠受訪時仍強調， […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/20/asus-jonney-shih/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "AI 伺服器走私疑雲延燒，施崇棠：主動暫停東南亞部分出貨",
+"desc": "近期 AI 伺服器流入中國的疑雲持續延燒，台灣供應鏈的出口管控措施也受到外界關注。華碩董事長施崇棠於該公司尾牙 […]"
+},
+{
+"url": "https://technews.tw/2026/12/20/ai-patch-warns-outdoor-workers-kidney-injury-heat/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "美團隊開發不到 15 克 AI 生物貼片，即時預警戶外工作者高溫腎損傷",
+"desc": "美國艾默里大學（Emory University）與喬治亞理工學院（Georgia Institute of […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/20/anthropic-expands-its-safeguards-for-ai-research/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "Anthropic 下一代 Claude Opus 封鎖預訓練研究，防範 AI 研發失控",
+"desc": "Anthropic 宣布將收緊旗下 Claude 模型在 AI 研究上的使用限制，從下一代 Claude Op […]"
+},
+{
+"url": "https://technews.tw/2026/12/20/blacklight-finds-500-papers-presenting-random-numbers-as-measured-data/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "AI 在百萬篇論文發現 500 篇數據造假，將亂數生成資料充當真實數據",
+"desc": "專注於學術研究誠信的新創公司 Blacklight Science，利用 AI 技術掃描了逾 100 萬篇論文 […]"
+},
+{
+"url": "https://technews.tw/2026/12/20/study-six-media-guest-articles-ai-traces/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "歐美六大主流媒體評論版陷 AI 爭議，GPTZero 揭：12.5% 客座投書疑由 AI 執筆",
+"desc": "AI 偵測公司 GPTZero 最新研究指出，歐美主流媒體的評論版面正面臨 AI 寫作滲透的爭議。該公司向《財 […]"
+},
+{
+"url": "https://technews.tw/2026/12/20/meta-introduces-the-muse-interests-connector/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "Muse「興趣」分享對話摘要，串聯 Instagram、Facebook 個人化廣告",
+"desc": "Meta 為個人 AI Agent 新推出「興趣」，是一項自行選擇是否啟用的全新連接器，可讓 Muse 與 M […]"
+},
+{
+"url": "https://technews.tw/2026/12/20/exa-valuation-7-billion-google-for-ai/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "替 AI 打造一個 Google，新創 Exa 靠「不賣廣告、預測下一個連結」搶占搜尋新戰場",
+"desc": "AI 搜尋新創 Exa Labs（以下簡稱 Exa）在 12 月 9 日宣布完成 5 億美元（約新台幣 165 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/20/bay-area-ai-professionals-buy-high-privacy-shelter-mansions/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "擔心 AI 失控也要先有退路？灣區 AI 從業者搶購高隱私「避難所」豪宅",
+"desc": "舊金山灣區正出現一波由 AI 財富推動的豪宅與家族宅邸熱潮。當地房地產業者表示，Anthropic 與 Ope […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/20/meta-ai-muse-coupang-amazon-ai-shopping-agents/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-20",
+"title": "Meta AI 代理 Muse 登台、同業搶入局獨缺酷澎是為何？學亞馬遜封鎖 AI 代購",
+"desc": "社群龍頭 Meta 的 AI 代理服務 Muse 10 日登陸台灣，一上線就獲得多個重要合作夥伴支持。從服務上 […]"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-20",
+"title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+"desc": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades. If verified, it would add to a gr",
+"title_zh": "OpenAI稱解開另一道千禧年數學難題"
 },
 {
 "url": "https://www.ithome.com.tw/news/181483",
@@ -239,7 +467,8 @@
 "lang": "en",
 "date": "2026-12-19",
 "title": "Of course AI can’t make GTA VI",
-"desc": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the"
+"desc": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the",
+"title_zh": "AI 當然做不出《GTA 6》"
 },
 {
 "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
@@ -541,7 +770,8 @@
 "lang": "en",
 "date": "2026-12-18",
 "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-"desc": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%."
+"desc": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
+"title_zh": "OpenAI稱Qodo程式碼審查快1.5倍"
 },
 {
 "url": "https://openai.com/index/market-beyond-your-means",
@@ -549,7 +779,8 @@
 "lang": "en",
 "date": "2026-12-18",
 "title": "Market beyond your means",
-"desc": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin."
+"desc": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+"title_zh": "用 ChatGPT 把市場研究變成行銷素材"
 },
 {
 "url": "https://openai.com/index/faster-inference-with-etched",
@@ -1199,7 +1430,8 @@
 "lang": "en",
 "date": "2026-12-15",
 "title": "We might be easier to clone than we think",
-"desc": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Bria"
+"desc": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Bria",
+"title_zh": "我們可能比想像中更容易被複製"
 },
 {
 "url": "https://openai.com/index/preserving-human-understanding",
@@ -1240,7 +1472,8 @@
 "lang": "en",
 "date": "2026-12-14",
 "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
-"desc": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper a"
+"desc": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper a",
+"title_zh": "醫師每小時收 500 美元，打造自己的 AI 分身"
 },
 {
 "url": "https://openai.com/index/introducing-gpt-6-3-astra",

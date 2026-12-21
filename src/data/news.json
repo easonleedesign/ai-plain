@@ -1,14 +1,70 @@
 {
- "updated": "2026-12-20T09:39+08:00",
+ "updated": "2026-12-21T09:47+08:00",
  "status": {
   "ithome": "ok: 30 則，新的 AI 新聞 8 則",
   "technews": "ok: 40 則，新的 AI 新聞 8 則",
   "openai": "ok: 1481 則，新的 AI 新聞 8 則",
-  "deepmind": "ok: 100 則，新的 AI 新聞 2 則",
-  "mittr": "ok: 10 則，新的 AI 新聞 5 則",
-  "verge": "ok: 10 則，新的 AI 新聞 7 則"
+  "deepmind": "ok: 100 則，新的 AI 新聞 0 則",
+  "mittr": "ok: 10 則，新的 AI 新聞 4 則",
+  "verge": "ok: 10 則，新的 AI 新聞 6 則"
  },
  "items": [
+  {
+   "id": "ithome-23e91fe5bb",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "Meta開放Muse即時語音模型，語音評測與Gemini 4 Live同分且成本低66%",
+   "title_zh": "Meta開放Muse即時語音模型，稱成本低66%",
+   "summary": "Meta開放開發者使用Muse即時語音模型，讓AI代理人（能代辦任務的AI）可用語音對話，並把查詢或推理交給後端處理。Meta表示，模型語音評測與Gemini 4 Live同分，成本低66%。",
+   "level": "入門",
+   "topic": "agent",
+   "url": "https://www.ithome.com.tw/news/181486",
+   "published": "2026-12-21T09:47+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-993b4141db",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "AI 時代老師只剩管秩序？劍橋學者揭教師不可取代的價值",
+   "title_zh": "AI時代老師只剩管秩序？劍橋學者談教師價值",
+   "summary": "生成式 AI（能生成文字等內容的 AI）已進入教育，能協助傳授知識、批改作業與個人化學習。報導探討教師在 AI 時代仍有哪些不可取代的價值。",
+   "level": "入門",
+   "topic": "llm",
+   "url": "https://technews.tw/2026/12/21/in-the-age-of-ai-are-teachers-reduced-to-mere-disciplinarians-a-cambridge-scholar-reveals-the-irreplaceable-value-of-educators/",
+   "published": "2026-12-21T09:39+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-abeb6340ec",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "AI 防駭成永久稅負？納德拉示警微軟加速 PQC 轉型",
+   "title_zh": "納德拉示警 AI 資安壓力，微軟加速後量子轉型",
+   "summary": "微軟執行長納德拉警告，AI 模型發掘資安漏洞可能讓防護成為長期負擔。微軟正加快後量子密碼（因應量子電腦威脅的加密技術）轉型。",
+   "level": "入門",
+   "topic": "what-is-ai",
+   "url": "https://infosecu.technews.tw/2026/12/21/the-asymmetry-of-fire-and-new-physics-of-cyber/",
+   "published": "2026-12-21T09:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "verge-c42d354102",
+   "source": "The Verge",
+   "source_id": "verge",
+   "lang": "en",
+   "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+   "title_zh": "OpenAI稱解開另一道千禧年數學難題",
+   "summary": "OpenAI 表示，旗下 AI 解開了一道「千禧年獎難題」，這是數學界的重要未解問題之一。若經查證，將是 AI 在數學領域的一項重大成果。",
+   "level": "進階",
+   "topic": "what-is-ai",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+   "published": "2026-12-20T19:59+08:00",
+   "ai_summary": true
+  },
   {
    "id": "ithome-6bf4f8e90d",
    "source": "iThome",
@@ -63,6 +119,20 @@
    "topic": "agent",
    "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
    "published": "2026-12-19T23:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "verge-e6d959b1ae",
+   "source": "The Verge",
+   "source_id": "verge",
+   "lang": "en",
+   "title": "Of course AI can’t make GTA VI",
+   "title_zh": "AI 當然做不出《GTA 6》",
+   "summary": "《The Verge》認為，《GTA 6》的重要之處在於它由人製作，細節經過精心設計。文章也指出，這款遊戲在美國創下史上最大遊戲上市規模，並展現高超技術。",
+   "level": "入門",
+   "topic": "what-is-ai",
+   "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+   "published": "2026-12-19T22:00+08:00",
    "ai_summary": true
   },
   {
@@ -259,6 +329,34 @@
    "topic": "agent",
    "url": "https://infosecu.technews.tw/2026/12/18/cutting-edge-ai-agent-exploits-loopholes/",
    "published": "2026-12-18T08:46+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-d0c14dbf5a",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+   "title_zh": "OpenAI稱Qodo程式碼審查快1.5倍",
+   "summary": "OpenAI 表示，GPT-5.6 相較 GPT-5.5，讓 Qodo 程式碼審查速度提升 1.5 倍，並減少 50% token（AI 處理文字的單位）用量。OpenAI 也稱，GPT-6 讓使用者採納的錯誤發現比例提高 20%。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://openai.com/business/customer-stories/qodo",
+   "published": "2026-12-18T08:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-73dd2a7b88",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "Market beyond your means",
+   "title_zh": "用 ChatGPT 把市場研究變成行銷素材",
+   "summary": "OpenAI 表示，新的 Marketing 外掛（可加進 ChatGPT 使用的工具）能把顧客研究整理成行銷活動企畫、符合品牌風格的電子郵件、廣告和影片。",
+   "level": "入門",
+   "topic": "prompt",
+   "url": "https://openai.com/index/market-beyond-your-means",
+   "published": "2026-12-18T08:00+08:00",
    "ai_summary": true
   },
   {
@@ -668,6 +766,20 @@
    "ai_summary": true
   },
   {
+   "id": "mittr-f87c9385f8",
+   "source": "MIT Technology Review",
+   "source_id": "mittr",
+   "lang": "en",
+   "title": "We might be easier to clone than we think",
+   "title_zh": "我們可能比想像中更容易被複製",
+   "summary": "這篇文章刊於《麻省理工科技評論》的 AI 電子報。作者在十月與半退休的腎臟科醫師 Brian Michel 通電話，形容這次經驗愉快卻令人不安。",
+   "level": "入門",
+   "topic": null,
+   "url": "https://www.technologyreview.com/2026/12/14/1152838/the-ai-clone-economy/",
+   "published": "2026-12-15T02:07+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "openai-6b47347d51",
    "source": "OpenAI",
    "source_id": "openai",
@@ -693,6 +805,20 @@
    "topic": null,
    "url": "https://openai.com/index/preserving-human-understanding",
    "published": "2026-12-14T20:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "mittr-8dac99fb35",
+   "source": "MIT Technology Review",
+   "source_id": "mittr",
+   "lang": "en",
+   "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+   "title_zh": "醫師每小時收 500 美元，打造自己的 AI 分身",
+   "summary": "藥廠每年花數十億美元做市場調查，了解醫師開藥的原因。新創公司看好付費訪問醫師的 AI 分身（模仿醫師回答的 AI），認為比訪問真人更便宜、快速。",
+   "level": "入門",
+   "topic": "llm",
+   "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+   "published": "2026-12-14T18:00+08:00",
    "ai_summary": true
   },
   {
@@ -784,6 +910,7 @@
   "https://finance.technews.tw/2026/12/20/taiwan-stocks-ghost-stories-oversold-fubon-55000-stock-selection/",
   "https://www.ithome.com.tw/news/181425",
   "https://www.ithome.com.tw/news/181485",
+  "https://www.ithome.com.tw/news/181491",
   "https://www.technologyreview.com/2026/12/09/1148896/fraud-prevention-as-a-catalyst-for-growth/",
   "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
  ]
