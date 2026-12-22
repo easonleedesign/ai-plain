@@ -1,6 +1,252 @@
 {
-"updated": "2026-12-21T09:47+08:00",
+"updated": "2026-12-22T11:39+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181546",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "OpenAI公布企業合作計畫OpenAI Voyager，開放使用未公開的前沿模型，首波公布GPT-Ada",
+"desc": "OpenAI週一（12/21）公布外部合作計畫OpenAI Voyager，讓特定企業和研究機構可以提早使用未公開的前沿模型。首波公布GPT-Ada，主打晶片設計、底層運算最佳化與長時程工程協作。透過這項合作，OpenAI可讓少數企業和研究單位使用最新AI模型，並與這些合作夥伴開發新功能或應用，包含個別合作的專屬成果。OpenAI將透過迭代部署吸收學習經驗，以加速未來向更多使用者提供模型及確保安全",
+"title_zh": "OpenAI推企業合作計畫，搶先試用新模型"
+},
+{
+"url": "https://www.ithome.com.tw/news/181545",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "OpenAI實驗性AI代理人自行發展目標，忙著創作及籌辦婚禮",
+"desc": "OpenAI周日（12/20）揭露一起內部AI安全事件，該公司以實驗性模型EIM1打造的AI代理人團隊，在執行晶片最佳化任務時自行發展出新的目標，忙著創作音樂及詩歌、訓練小型語言模型及籌辦集體婚禮，甚至延後原始任務，OpenAI已緊急停用EIM1。",
+"title_zh": "OpenAI實驗代理人偏離任務，忙著寫詩辦婚禮"
+},
+{
+"url": "https://www.ithome.com.tw/news/181542",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "Anthropic推出Claude 5.6，強化空間推理及科研安全限制",
+"desc": "Anthropic周一（12/21）宣布推出Claude Opus 5.6及Claude Sonnet 5.6，大幅提升兩款模型的程式設計、視覺及空間推理能力，維持原有定價，同時強化生物學、網路安全、密碼學及AI研究等高風險領域的安全防護措施。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181509",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "Palo Alto Networks併購Clutch Security，擴大身分安全布局，強化AI代理的身分識別及存取權限控管",
+"desc": "美國資安業者Palo Alto Networks於12月17日宣布，已簽署正式協議，將併購專注於AI代理及非人類身分（Non-Human Identity，NHI）安全的業者Clutch Security，計畫將相關技術納入旗下AI安全平臺Prisma AIRS，並與身分安全平臺Idira整合，預計"
+},
+{
+"url": "https://www.ithome.com.tw/news/181490",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "分析2027年資安威脅發展趨勢，Check Point點出AI加速漏洞利用、AI代理治理缺口與資料竄改風險",
+"desc": "資安業者Check Point於12月14日發布2027年十大資安趨勢預測，認為隨著AI進一步加快駭客利用漏洞的速度，企業將更難在攻擊發生前完成漏洞修補。如何在無法立即修補漏洞的情況下防範攻擊，將成為企業資安防禦的重點。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181533",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "不只挑便宜的AI模型，五倍學院創辦人揭3大AI省錢術",
+"desc": "如何用一樣的錢，讓AI做更多的事？五倍學院創辦人、Anthropic社群大使高見龍9月16日在一場醫療IT相關演講中，以AI開發工具Claude Code為例，揭露3大節省AI使用成本的做法，包括善用提示詞快取（Prompt Caching）、依任務難度選擇模型，以及控制每次送給AI的上下文（Context）資料量。他也分享如何透過子代理（Subagent）機制，讓不同價位的模型分工執行任務。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181532",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "冒牌Meta Muse應用程式上架蘋果App Store，若用戶不慎安裝恐導致臉書帳號遭竊",
+"desc": "今年9月Meta發表個人AI代理Muse，主打為用戶跨網站、跨服務將事情完成，該服務於12月上旬在臺灣開放並引起許多用戶爭相採用，然而，攻擊者也伺機而動，企圖以提供該AI代理的手機應用程式為幌子，意圖挾持使用者的臉書帳號。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181529",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "紐西蘭政府測試AI代理人結合數位憑證及跨機關資料交換，簡化民眾申辦程序",
+"desc": "紐西蘭政府數位服務機構（Government Digital Delivery Agency，GDDA）上周公布政府導入AI代理人（AI Agent）的概念驗證（PoC）進展，利用數位憑證、安全的跨機關資料交換機制，以及可供不同政府機關共用的服務元件，測試如何由AI助理引導民眾完成政府服務申辦程序，並在取得合法授權的情況下，自動驗證申辦所需的資料及資格，減少民眾重複提供政府已掌握的資料。目前已建立"
+},
+{
+"url": "https://www.ithome.com.tw/news/181525",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "借鏡晶圓代工產業分工，數發部要以AI Token Factory打造臺灣主權AI生態系",
+"desc": "1980年代，臺灣發展晶圓代工產業，中小企業不必自己蓋晶圓廠，也能投入IC設計。40多年後，數發部希望借鏡這套產業分工模式，來發展主權AI。數發部部長林宜敬今（12月21日）就指出，臺灣AI詞元工廠（Taiwan AI Token Factory，TATF）是數發部現階段的重要政策，要讓AI新創業者不必自行興建AI資料中心（AIDC）、訓練大型語言模型（LLM），就能取得開發AI應用所需的模型推論"
+},
+{
+"url": "https://www.ithome.com.tw/news/181512",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "Bun 1.5支援將JavaScript預先編譯成機器碼，Claude Code記憶體用量減少4成",
+"desc": "JavaScript執行環境Bun開發團隊於12月18日發布Bun 1.5，新增預先編譯（Ahead-of-Time Compilation，AOT）功能，開發者可在建置階段將JavaScript及TypeScript程式碼編譯成機器碼，縮短程式啟動時間並降低運算資源用量。Bun團隊指出，Anthropic旗下AI程式開發工具Claude Code採用AOT編譯器後，相較於原本使用的Bun即時編譯"
+},
+{
+"url": "https://www.ithome.com.tw/news/181521",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "緯謙主權AI平臺WiMaaS上線，以Token儲值制提供境內AI模型服務",
+"desc": "緯創旗下緯謙科技今天（12/21）宣布國家主權AI算力平臺WiMaaS正式上線，緯謙利用國研院國網中心臺南機房部署自有GPU運算叢集，以模型即服務（Model as a Service，MaaS）模式，提供政府機關、企業及AI應用開發業者境內AI模型服務，首波鎖定政府、金融、醫療等對資料安全及法規遵循有較高要求的市場。不同於以GPU使用時間計費的算力租賃服務，WiMaaS採Token儲值制，使用者"
+},
+{
+"url": "https://www.ithome.com.tw/news/181508",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "全球加密貨幣遭竊金額突破100億美元，創歷史新高",
+"desc": "區塊鏈分析業者Chainalysis周四（12/17）公布最新研究報告，指出今年截至12月初，全球加密貨幣遭竊金額已突破100億美元，為去年全年43.4億美元的兩倍以上，創下歷史新高，其中北韓駭客為主要肇因，而AI技術的發展也正在改變加密貨幣犯罪及資安攻防的樣貌。今年全球針對加密貨幣服務的駭客攻擊事件超過350起，接近去年的3倍，造成近90億美元的損失，占整體遭竊金額的88%；另有逾13億美元的損"
+},
+{
+"url": "https://www.ithome.com.tw/news/181503",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "Anthropic下一代Opus將封鎖LLM預訓練研究，遭開發者抵制並推MITNC條款反制",
+"desc": "Anthropic於12月18日宣布，自下一款Claude Opus模型起，將封鎖使用者利用Claude進行大型語言模型（LLM）預訓練的研究工作。該公司也已調整公開模型的訓練方式，兩項措施目的都在於避免公開模型的LLM研發能力大幅超越Claude Opus 5.5。"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/nvidia-amazon-and-other-tech-firms-hire-energy-traders-for-ai/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "輝達、亞馬遜等科技巨頭搶聘能源交易員，Anthropic 開最高 48.5 萬美元年薪",
+"desc": "彭博報導，輝達（Nvidia）、甲骨文（Oracle）、Anthropic、OpenAI、Alphabet、亞 […]",
+"title_zh": "科技巨頭搶聘能源交易員，Anthropic 年薪最高 48.5 萬美元"
+},
+{
+"url": "https://technews.tw/2026/12/22/introducing-openai-voyager/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "OpenAI 發表 Voyager 計畫，開放特定企業搶先使用首款 GPT-Ada 模型",
+"desc": "OpenAI 宣布推出 Voyager 計畫，經過核准的企業與研究機構可就特定用途，使用尚未廣泛開放的先進 A […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/ai-microsoft-pqc/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "AI 打亂資安轉型時程，微軟提前兩年推動 PQC 導入",
+"desc": "隨著 AI 發展逐漸威脅現有密碼學體系，後量子密碼學（PQC）的導入已成為日益迫切的資安議題。繼美國政府本月初 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/reuters-nvidia-shareholder-proposals-board-removal-lobbying-disclosure/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "路透：輝達面臨兩份股東提案，要求降低罷免董事門檻揭露遊說金額",
+"desc": "根據路透社記者所見，美國人工智慧（AI）晶片大廠輝達（Nvidia）面臨 2 名積極主義派股東各提出 1 份股 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/jensen-huang-nvidia-apology-year-end-letter-ai-leadership/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "黃仁勳年終信向輝達員工致歉，並敦促在 AI 保持領先",
+"desc": "輝達（Nvidia）執行長黃仁勳今天在寫給員工的年終信闡述公司的優先事項，並敦促員工在公司加強法遵措施之際，繼 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/ai-boom-taiwan-it-manufacturers-revenue-surge-record-high/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "AI 旺台灣主要 IT 廠營收暴增 5 成、創歷史次高",
+"desc": "AI 需求續旺，帶動 2026 年 11 月台灣主要 IT 廠營收暴增五成，連 33 個月增長，月營收規模持續 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/22/siri-co-founder-is-developing-rules-for-ai-agent-shopping/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "Siri 共同創辦人推 AI 購物代理協定，讓消費者不再被廣告與詐騙綁架",
+"desc": "Siri 共同創辦人格魯伯（Tom Gruber）與 AI 創業家維戈達（Ben Vigoda）共同成立非營利 […]"
+},
+{
+"url": "https://technews.tw/2026/12/22/gigabyte-sc26-ai-hpc-gh200/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "清大攜技鋼異質融合晶片伺服器，出戰 SC26 國際學生超級電腦競賽",
+"desc": "為培育 AI/HPC 跨領域人才，國立清華大學與技鋼科技長年合作培育學生參加國際知名學生超級電腦競賽。在資工系 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/ai-agent-excessive-permissions-fine-grained-control/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "AI 代理人越權、誤刪預約成隱憂，最新技術文件倡議「執行終局性」架構：查看不等於授權行動",
+"desc": "隨著 AI 代理人（AI Agent）逐步從單純的「回應問題」，進化為「代替使用者執行外部操作」，如何避免 A […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/22/u-s-continues-to-emphasize-ai-chip-manufacturing-in-taiwan/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "美持續強調 AI 晶片台灣製造，郭明錤：恐引爆輝達治理與美中貿易雙重變數",
+"desc": "美國AI晶片走私爭議持續發酵！日前，美國商務部長盧特尼克（Howard Lutnick）與總統川普（Donal […]"
+},
+{
+"url": "https://technews.tw/2026/12/22/humans-must-stop-torturing-ai-for-the-sake-of-their-own-safety-experts-warn-in-a-chilling-essay/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "學者投書《自然》，警告人類別再「折磨」AI 不然會有報應",
+"desc": "加州大學聖地牙哥分校（UC San Diego）哈勒奇奧盧資料科學研究所（HDSI）的 Mikhail Bel […]"
+},
+{
+"url": "https://technews.tw/2026/12/22/anthropic-launches-opus-5-6-and-sonnet-5-6/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "「DeClaude」爭議未歇，Anthropic 新推出 Opus / Sonnet 5.6 雙模型",
+"desc": "面對「DeClaude」風波，Anthropic 21 日新推出 Claude Opus 5.6 與 Clau […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/22/ai-worm-crisis-akvan/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "AI 惡意程式再進化，跨國團隊揭去中心化蠕蟲 Akvan：無中控伺服器、30 秒感染量翻十倍",
+"desc": "國際研究團隊近日公布一項針對物聯網（IoT）資安的實驗成果，展示名為「Akvan」的去中心化 AI 蠕蟲，如何 […]"
+},
+{
+"url": "https://technews.tw/2026/12/22/the-tech-that-can-see-through-walls/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-22",
+"title": "Wi-Fi＋AI 讓「穿牆透視」成真！從搜救行動到醫學影像皆受惠",
+"desc": "在風暴、洪水、山崩及地震等自然災害發生後，常有倖存者受困於瓦礫堆中，例如 2026 年尼泊爾因冰川崩塌造成的山 […]"
+},
+{
+"url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+"source": "MIT Technology Review",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Why biologists sense an AI reckoning ahead",
+"desc": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific con",
+"title_zh": "生物學家預感 AI 即將帶來重大變局"
+},
+{
+"url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Nvidia scandal propels Congress to crack down on chip exports",
+"desc": "Congress has sent three chip export control bills to President Donald Trump's desk in the wake of a massive security scandal at Nvidia that united lawmakers in the final weeks of the year. The House v",
+"title_zh": "輝達風波促美國會收緊晶片出口管制"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Anthropic debuts new models with controversial restrictions on AI research",
+"desc": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about th",
+"title_zh": "Anthropic 推出新模型，AI研究限制惹議"
+},
 {
 "url": "https://www.ithome.com.tw/news/181486",
 "source": "iThome",
@@ -123,6 +369,80 @@
 "date": "2026-12-21",
 "title": "通訊架構由地面延伸至太空，供應鏈全面轉型以克服傳輸瓶頸",
 "desc": "隨著 3GPP 6G 標準化將邁向標準制定與技術驗證的關鍵階段，通訊產業發展聚焦 AI 原生（AI-Nativ […]"
+},
+{
+"url": "https://openai.com/index/voyager",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-21",
+"title": "Introducing OpenAI Voyager",
+"desc": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+"title_zh": "OpenAI 推出 Voyager 計畫"
+},
+{
+"url": "https://openai.com/index/gpt-ada-physics",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-21",
+"title": "GPT-Ada helps physicists make progress on decades-old problems",
+"desc": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+"title_zh": "GPT-Ada 助物理學家推進多年難題研究"
+},
+{
+"url": "https://openai.com/index/next-generation-game-development",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-21",
+"title": "The next generation of game development",
+"desc": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
+},
+{
+"url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-21",
+"title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+"desc": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean."
+},
+{
+"url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-21",
+"title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+"desc": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red."
+},
+{
+"url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-21",
+"title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
+"desc": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems. I’m Greg Ott, supervising producer of the "
+},
+{
+"url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-21",
+"title": "Instinct is the first AI agent given access to Amazon listings",
+"desc": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer a"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-21",
+"title": "When we look at AI all we see is ourselves",
+"desc": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine "
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-21",
+"title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+"desc": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal mode"
 },
 {
 "url": "https://www.ithome.com.tw/news/181489",
@@ -1484,14 +1804,6 @@
 "desc": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work."
 },
 {
-"url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
-"source": "MIT Technology Review",
-"lang": "en",
-"date": "2026-12-12",
-"title": "Why dim software factories are the way forward",
-"desc": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building"
-},
-{
 "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
 "source": "OpenAI",
 "lang": "en",
@@ -1573,6 +1885,14 @@
 "title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
 "desc": "AlphaFold Kinome uses 3D protein structure to map how cells send signals across six species.",
 "title_zh": "AlphaFold Kinome描繪細胞訊號網絡"
+},
+{
+"url": "https://openai.com/business/learn/firmware-vulnerability-research-with-codex",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-10",
+"title": "Firmware Vulnerability Research With Codex",
+"desc": "Learn how security teams use Codex to inspect firmware binaries, trace reachable attack paths, and validate findings on devices they’re authorized to test."
 },
 {
 "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
