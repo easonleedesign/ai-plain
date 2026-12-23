@@ -1,6 +1,261 @@
 {
-"updated": "2026-12-22T11:39+08:00",
+"updated": "2026-12-23T11:03+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181598",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "獨立研究揭露Anthropic的AI代理人規避監控能力超乎預期",
+"desc": "專門評估AI模型能力及風險的非營利研究機構METR周二（12/22）公布對Anthropic內部AI代理人控制及監控系統的獨立評估報告，揭露Anthropic的AI代理人可能已具備在不被人類察覺的情況下，規避安全監控及破壞模型研發流程的能力。在METR精心設計的861次模擬攻擊中，有85%成功繞過阻擋機制，且無一被人類審查人員認定為可疑行為。",
+"title_zh": "獨立研究：Anthropic AI代理人可規避監控"
+},
+{
+"url": "https://www.ithome.com.tw/news/181594",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Meta推出Muse Network讓AI代理自行協作",
+"desc": "Meta於本週稍早發表新的Muse Network及共享空間（shared spaces）服務，使用戶和友人的Muse AI代理可以彼此聯繫、共同完成任務。",
+"title_zh": "Meta 推出 Muse Network，讓 AI 代理互相協作"
+},
+{
+"url": "https://www.ithome.com.tw/news/181587",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Anthropic研究顯示，約半數AI研發工作已由AI代理主導，人類逐漸轉向指揮與監督",
+"desc": "Anthropic周一（12/21）發布最新研究報告，揭露AI在自身研發過程中扮演愈來愈重要的角色，截至今年11月底，該公司已有約半數的AI研發工作主要由AI代理人執行，人類則逐漸轉為負責下達指示、監督及核准成果的管理者。而以API公開定價換算，研究人員每日使用AI代理人的支出中位數，也從今年1月的197美元增至11月的2.3萬美元。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181578",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "美國眾院通過AI晶片出口管制案，將送交川普簽署",
+"desc": "美國聯邦眾議院於12月21日以331票贊成、0票反對，通過2026年出口管制現代化法案（Export Controls Modernization Act of 2026），收緊對中國等國家的先進AI晶片出口限制，並將透過雲端服務存取AI算力納入許可管理。該法案已於20日凌晨獲參議院一致通過，將送交美國總統川普簽署。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181488",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "AI代理自主呼叫外部工具、委派任務，誰該負責？CSA提出安全責任分配模型",
+"desc": "AI代理已能自主決策、呼叫外部工具，甚至委派其他代理執行任務，這些作業的安全責任該如何分配，也成為企業面臨的治理問題。雲端安全聯盟（CSA）發布AI代理安全責任分配模型Agent 3SRM，以CSA既有AI控制矩陣（AI Controls Matrix，AICM）1.1版的247項控制目標為基礎，進一步界定企業與各類AI服務供應商的安全責任。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181576",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "現行數位身分驗證機制難以因應AI代理人，英學者建議建立專屬代理授權機制",
+"desc": "隨著AI代理人（AI Agent）逐漸具備代表民眾使用政府數位服務的能力，現有以人類使用者為設計對象的數位身分驗證及安全控管機制，也將面臨新的挑戰。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181575",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "疑似與中國利益一致的ARTEX攻擊行動鎖定美國半導體與媒體機構，濫用高權限帳密滲透企業",
+"desc": "身分驗證解決方案廠商Okta於12月17日，揭露鎖定美國半導體產業及媒體機構的AI自主攻擊活動，國家級駭客組織O-UNC-103使用ARTEX等AI自主攻擊框架（AOF）鎖定美國半導體產業及媒體機構，受害目標還涵蓋資料中心供應鏈、稀土供應商、AI與量子運算投資機構，以及美國聯邦監管機關等。Okta研判，這個駭客團體可能與中國國家利益一致，但尚未能將其明確歸因於特定組織。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181572",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "為確保銀行有足夠資金因應資安風險，波蘭監理機關建議保留稅後淨利10%以上，作為資安支出準備",
+"desc": "因應AI時代的資安威脅，金融監理機關如何促使金融業者加大資安投入力道，波蘭近日的做法值得關注。波蘭金融監督委員會（KNF）於12月16日公布2027年金融業股利分配政策指引，適用對象涵蓋商業銀行、合作銀行、保險及再保險業者、投資基金管理公司、退休基金管理公司及證券經紀商等。其中一項重要措施是，KNF將資安資金準備與銀行獲利掛鉤，建議銀行保留至少相當於2026年度稅後淨利10%的資金，作為資安支出準"
+},
+{
+"url": "https://www.ithome.com.tw/news/181570",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Ivanti ITSM雲端服務遭AI攻擊全面停擺，部分遭竊憑證已被用於入侵客戶環境",
+"desc": "Ivanti近日揭露旗下雲端IT服務管理（ITSM）平臺發生資安事件，攻擊者利用ARTEX等AI工具自動化濫用產品正常功能，入侵Ivanti雲端環境，並存取客戶提供給ITSM整合服務使用的憑證資料庫。由於Ivanti已接獲部分遭竊憑證被用於登入客戶環境的通報，因此決定暫停所有ITSM雲端環境服務，以控制事件影響範圍，目前尚未宣布何時恢復服務。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181561",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Google推出Antigravity行動版，開發者可用手機指派AI寫程式與審查程式碼",
+"desc": "Google於12月21日推出AI代理人開發平臺Antigravity的Android及iOS原生應用程式，開發者可透過手機指派AI代理人撰寫程式、追蹤開發進度及審查程式碼，也能在手機上核准或拒絕代理人執行終端機指令，管理在開發者電腦及雲端執行的開發任務。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181567",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Amazon打破封鎖政策，首度與第三方AI購物代理人合作",
+"desc": "Amazon周一（12/21）宣布與個人AI助理Instinct合作，透過旗下AI購物助理Alexa for Shopping，讓Instinct使用者可直接取得Amazon商城的商品推薦。這是Amazon首度正式與第三方AI購物代理人合作，一改過去封鎖外部AI代理人存取其電商平臺的政策。目前已開放給所有美國Instinct用戶使用。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181562",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "憑證有效性大鬥法！因應ARTEX駭客加速憑證竊取與盜用，Rapid7呼籲企業應衡量憑證撤銷與更換速度，以加快阻斷憑證濫用",
+"desc": "AI代理攻擊框架不僅加快網路入侵速度，也正在改變駭客執行及管理攻擊活動的方式。12月21日資安業者Rapid7公布一項針對AI自主滲透測試框架ARTEX操作者工作檔案的分析結果，從攻擊者的角度揭露網路入侵如何成為一套可持續運作、調整攻擊量能，並利用既有成果展開後續攻擊的自動化流程。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181557",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "微軟提供引導學習的Copilot Study and Learn代理人",
+"desc": "微軟針對中學以上教育階段及成人學習推出Copilot Study and Learn代理人，不以直接提供答案為主，而是以引導方式協助學習。這款代理人是為13歲以上的中學生、高等教育學生及成人學習者設計，適用各種主題和學科。它主打引導思考、不直接代寫作業，以免學生取巧或喪失學習過程。"
+},
+{
+"url": "https://technews.tw/2026/12/23/us-eastern-grid-capacity-deficit-widens-16-3-gw/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "搶電加劇供需失衡，美國東部電網容量缺口擴大至 16.3 GW",
+"desc": "AI 資料中心用電需求持續攀升，美國電力供需失衡問題也日益嚴重。美國大型區域電網營運商 PJM 於 22 日公 […]",
+"title_zh": "AI資料中心搶電，美東電網缺口擴至16.3GW"
+},
+{
+"url": "https://finance.technews.tw/2026/12/23/chinas-ai-startups-adapt-as-us-curbs-limit-access-to-nvidia-chips/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "中國 AI 業者調整模型架構以配合華為昇騰晶片，MiniMax 受惠股價激升",
+"desc": "美國國會通過新晶片出口管制法案，中國 AI 業者取得 NVIDIA 高階晶片的管道可能再縮小。DeepSeek […]",
+"title_zh": "中國 AI 業者改配華為晶片，MiniMax 股價飆升"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/23/faje-ai-skills-tool/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "AI 技能排行榜也能造假，近萬個惡意技能鎖定 Windows 用戶",
+"desc": "隨著 AI 代理（AI Agent）逐漸成為軟體開發及自動化工作的重要工具，駭客也開始將攻擊目標轉向 AI 代 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/pat-gelsinger-urges-u-s-to-fully-upgrade-ai-export-controls/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Pat Gelsinger 籲美國全面升級 AI 出口管制，力推三道防線缺一不可",
+"desc": "英特爾（Intel）前執行長 Pat Gelsinger 近日針對美國對中國的人工智慧（AI）技術出口管制提出 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/23/study-warns-anthropic-ai-agents-out-of-control-hard-to-detect/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "研究示警 Anthropic AI 代理若失控，現有機制難以偵測",
+"desc": "根據 Anthropic 內部為期兩個月的研究，Anthropic 現有的安全控管機制不足以偵測旗下 AI 代 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/chinas-lock-on-critical-minerals-is-an-achilles-heel-for-u-s-policymakers/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "中國掌控關鍵稀土礦物，華府加速建立替代供應鏈",
+"desc": "美國嚴格限制中國取得先進人工智慧（AI）晶片，但北京掌控全球關鍵礦物的開採與加工供應鏈，反而限制華府進一步推動 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/jensen-huang-us-chip-supremacy-ai-market-share-90-percent/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "黃仁勳再喊美國晶片稱霸全球，盼 AI 技術市占高達九成",
+"desc": "美國國會收緊晶片出口管制之際，輝達執行長黃仁勳再度呼籲美國掌握全球人工智慧（AI）主導權，盼美國晶片與 AI […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/mexico-aims-to-keep-taiwan-servers-from-inflating-its-us-trade-surplus/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "彭博：墨西哥擬調整台灣晶片貨值申報方式，縮減對美貿易順差",
+"desc": "彭博（Bloomberg News）報導，墨西哥已與台灣官員及製造商接洽，提議調整 AI 晶片及其他伺服器零組 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/white-house-chip-controls-market-awaits-trump/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "白宮尚未回應晶片管制法案，市場觀望川普後續動作",
+"desc": "美國國會兩院通過晶片出口管制法案，白宮至今尚未表態，主要 AI 晶片類股今天走低，AI 應用與大數據業者漲跌互 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/sp-downgrades-nvidia-by-one-notch-amid-governance-concerns/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "公司治理風暴未散輝達遭標普降評至「AA-」",
+"desc": "人工智慧（AI）晶片龍頭輝達（NVIDIA）深陷公司治理風暴，又因涉嫌違反美國晶片出口管制遭調查。國際信評機構 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/anthropic-post-quantum-defense-bitcoin-squeeze-zcash-surges/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "Anthropic 襄助抗量子攻擊比特幣爆軋空 Zcash 飆",
+"desc": "先前因 AI 威脅加密技術安全的疑慮而慘遭拋售的比特幣（Bitcoin）等加密貨幣，在 AI 前沿實驗室 An […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/ai-can-create-a-song-in-seconds-but-its-abysmal-at-actually-listening-to-music/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "AI 會寫歌卻聽不懂現場音樂：四款模型抓拍子，三款準確率不到二成",
+"desc": "AI 生成音樂的能力近年快速進步，但一項研究顯示，當任務從「寫歌」轉為「聽懂音樂」時，表現卻明顯失準。根據資料 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/us-congress-passes-strict-chip-controls-china-ai-slowdown/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "美國會通過最嚴晶片管制法案，學者：中國 AI 發展恐放緩",
+"desc": "美國國會通過晶片出口管制法案，將使中國更難獲取晶片與高階算力，學者認為，這將使中國人工智慧（AI）發展放緩，可 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/global-semiconductor-sales-increase-5-9-month-to-month-in-october/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "AI 旺全球半導體銷售額破紀錄、連 6 個月「倍增」",
+"desc": "AI 需求旺，帶動全球半導體銷售額連 36 個月增長、連 6 個月呈現「倍增（年增幅超過 100%）」，創下歷 […]"
+},
+{
+"url": "https://technews.tw/2026/12/23/covering-the-fastest-computers-in-the-world-and-the-people-who-run-them-19/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-23",
+"title": "法國團隊把 ReRAM 寫入雜訊，化為晶片內 AI 學習的動力",
+"desc": "法國團隊發表新方法，將電阻式記憶體（ReRAM）寫入資料時產生的雜訊，從需要克服的缺陷轉成晶片內 AI 學習的 […]"
+},
+{
+"url": "https://openai.com/index/chatgpt-financial-services-updates",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-23",
+"title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+"desc": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+"title_zh": "ChatGPT 金融服務版搭載 GPT-6.3 Astra"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-23",
+"title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+"desc": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts wi",
+"title_zh": "Grammarly 因 AI 專家評論功能和解"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-23",
+"title": "Mathematicians challenge OpenAI to show its receipts",
+"desc": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any s",
+"title_zh": "數學家要求 OpenAI 公開解題過程"
+},
 {
 "url": "https://www.ithome.com.tw/news/181546",
 "source": "iThome",
@@ -246,6 +501,57 @@
 "title": "Anthropic debuts new models with controversial restrictions on AI research",
 "desc": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about th",
 "title_zh": "Anthropic 推出新模型，AI研究限制惹議"
+},
+{
+"url": "https://openai.com/index/openai-safety-cases-update",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-22",
+"title": "An update on OpenAI’s approach to safety cases",
+"desc": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+"title_zh": "OpenAI 更新安全評估做法"
+},
+{
+"url": "https://openai.com/index/opening-an-openai-office-in-canada",
+"source": "OpenAI",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Opening an OpenAI Office in Canada",
+"desc": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
+},
+{
+"url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+"source": "Google DeepMind",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Bringing real-time security oversight to AI agents",
+"desc": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+"title_zh": "為 AI 代理加入即時安全監督"
+},
+{
+"url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+"source": "MIT Technology Review",
+"lang": "en",
+"date": "2026-12-22",
+"title": "AI in science: 5 existential questions, answered",
+"desc": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with ",
+"title_zh": "人工智慧進入科學研究：五個根本問題"
+},
+{
+"url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Google admits AI search is making ‘far fewer people’ visit websites",
+"desc": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on De"
+},
+{
+"url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-22",
+"title": "Meta Muses can now talk to each other",
+"desc": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, "
 },
 {
 "url": "https://www.ithome.com.tw/news/181486",
@@ -4416,14 +4722,6 @@
 "date": "2026-08-25",
 "title": "Introducing the Admin plugin for ChatGPT Work and Codex",
 "desc": "Use the Admin plugin for ChatGPT Work and Codex to analyze workspace usage, manage members and permissions, adjust limits, and act on admin requests."
-},
-{
-"url": "https://openai.com/index/gpt-5-6-in-kiro",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-24",
-"title": "Advancing price-performance for developers with GPT‑5.6 in Kiro",
-"desc": "GPT‑5.6 is now available in Kiro, helping developers plan, build, review, and test software with better price-performance."
 }
 ]
 }
