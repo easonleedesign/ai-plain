@@ -1,6 +1,204 @@
 {
-"updated": "2026-12-24T10:59+08:00",
+"updated": "2026-12-25T10:53+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181604",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "Arctic Wolf將併購RAD Security，擴大AI安全布局，強化企業AI工具與代理的使用管控能力",
+"desc": "資安營運服務業者Arctic Wolf於12月21日宣布，已簽署正式協議，將併購專精於AI使用管控技術的資安新創公司RAD Security，並計畫將該公司的AgentKeeper技術整合至旗下資安平臺Aurora，藉此將防護範圍延伸至企業使用的AI工具及代理。雙方未公布交易金額。",
+"title_zh": "Arctic Wolf併購RAD Security，擴大AI管控"
+},
+{
+"url": "https://www.ithome.com.tw/news/181669",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "AI趨勢周報第297期：中信銀派8支AI代理解讀老COBOL程式",
+"desc": "重點新聞（1218～1224）",
+"title_zh": "中信銀派出 8 個 AI 代理解讀舊 COBOL 程式"
+},
+{
+"url": "https://www.ithome.com.tw/news/181667",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "要幫保險業者走完AI開發的前30步，國泰人壽揭露保險大語言模型建置策略",
+"desc": "要訓練一款臺灣保險業共用的大語言模型，各家保險公司的算力資源，是模型選型的關鍵考量。國泰人壽首席數據分析師黃喬敬透露，根據同業初步調查結果，臺灣保險大語言模型（InsurLLM）專案將以20B等級模型為發展主力。雖然80B等級模型也是選項，但有不少保險業者反映，自家算力不見得能負荷這麼大型的模型。黃喬敬希望，專案能產出一大一小兩種規模的模型，小模型約為20B至30B，大模型的參數規模則視屆時可取得",
+"title_zh": "國泰人壽揭露保險大語言模型建置策略"
+},
+{
+"url": "https://www.ithome.com.tw/news/181663",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "網站如何與使用者的AI Agent打交道？OpenAI用一次預約，拆解dot與WebMCP的協作方法",
+"desc": "想像一下，未來使用者不再自己逛網站，而是派AI Agent來預約，網站該如何因應？OpenAI在12月21日發布一篇開發者部落格文章，以一次「第一次沒約到、第二次才成功」的預約情境為例，來說明未來網站的AI Agent，如何與自家AI助理dot合作，把事情辦完。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181657",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "北市府修正AI作業指引，納管AI代理人並推動AI-Ready Data",
+"desc": "臺北市政府今天（12/24）公布新版《臺北市政府使用人工智慧作業指引》，因應AI代理人（AI Agent）逐漸具備自主規畫任務、調用工具及操作資訊系統的能力，新增代理式AI使用規範，涵蓋專屬帳號、最小權限、人工確認、操作紀錄及緊急停止等機制。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181651",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "OpenAI推出文字轉音訊模型，ChatGPT與Codex支援多層次立體聲混音",
+"desc": "OpenAI於12月23日推出文字轉音訊模型，整合至ChatGPT與Codex，使用者可透過文字指令，替遊戲、影片及動畫生成音效、環境聲、器樂配樂及語音，指定各種聲音出現的時間，並將多種聲音混合成立體聲音訊。新功能已開始向全球ChatGPT付費用戶開放，尚未提供API。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181652",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "【資安日報】12月24日，近萬項可疑AI技能湧入skills.sh平臺，攻擊者企圖搶占熱門排行榜散布竊資程式",
+"desc": "本日新聞焦點 ● 近萬項可疑AI技能湧入skills.sh，攻擊者搶占排行散布竊資程式 ● 美歐130家國防業者遭鎖定，另有JFrog Artifactory遭AI大規模掃描 ● LiteLLM爆9.9分重大漏洞，企業AI閘道器恐遭接管，危及AI代理安全"
+},
+{
+"url": "https://www.ithome.com.tw/news/181643",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "Claude新模型不再保證JSON輸出符合指定格式，規格不符仍計費",
+"desc": "Anthropic於12月21日發布Claude Opus 5.6及Sonnet 5.6，兩款模型採用新版結構化輸出機制（Structured Outputs v2），不再保證JSON輸出符合開發者指定的格式。即使模型未能產生符合規格的資料，Claude API仍會回傳代表請求成功的HTTP狀態碼200，並收取費用。企業將大型語言模型整合至既有應用程式時，可透過結構化輸出功能，以JSON Sche"
+},
+{
+"url": "https://www.ithome.com.tw/news/181648",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "OpenAI籲美國成立聯邦AI監管機構，為超級智慧設定能力上限",
+"desc": "OpenAI執行長Sam Altman周四（12/24）於X上發文，呼籲美國政府成立聯邦AI監管機構，負責監管最先進的AI系統、制定共同安全標準及設定超級智慧（Superintelligence，SI）的能力上限，以確保人類不會喪失對未來的控制權。 Altman指出，AI模型在某些重要領域已比人類更聰明，這是一項質的轉變，需要聯邦政府予以重視。OpenAI已主動大幅放緩AI能力提升的速度，將重心轉"
+},
+{
+"url": "https://www.ithome.com.tw/news/181647",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "Google公布多代理人研究系統Model Specializer協助領域專家調校LLM",
+"desc": "Google Research於12月18日揭示正在開發的實驗性自主代理人系統（Experimental Autonomous Agent System）Model Specializer，協助缺乏機器學習工程背景的醫療、法務、政策等領域專家以自有資料透過自動化工具來調校LLM。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181645",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "SAP擬收購AI企業規劃平臺新創Pigment，金額可能高達30億歐元",
+"desc": "德國ERP大廠SAP宣佈和法國AI企業規劃平臺Pigment的股東展開排他性收購談判，計畫讓AI代理人串聯企業ERP、CRM、HR等系統加速決策。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181642",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "Palo Alto Networks併購Terra Security，迎戰AI自動化網攻",
+"desc": "資安業者Palo Alto Networks周三（12/23）宣布將併購以色列AI資安新創Terra Security，計畫將AI代理人驅動的攻擊性資安（Offensive Security）技術整合至旗下資安平臺，以迎戰日益猖獗的AI自動化網路攻擊。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181641",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "OpenAI推出支援全雙工視訊的模型GPT-Live-1.2",
+"desc": "OpenAI於12月18日公布全雙工（full-duplex）模型GPT-Live-1.2，不但能在互動中聽、說，也能察看螢幕或鏡頭拍攝到的人事物，做出即時回應，特別適合視訊互動。OpenAI也針對免費ChatGPT用戶提供支援純語音互動的GPT-Live-1.2 Quip。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181640",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "ServiceNow AI平臺沙箱逃逸漏洞已遭利用，攻擊者無須登入就可能執行任意程式碼",
+"desc": "企業工作流程管理平臺ServiceNow於12月16日指出，旗下AI平臺ServiceNow AI Platform存在3個漏洞，涵蓋未經身分驗證的沙箱逃逸、不當存取控制及跨網站指令碼（XSS）等問題。其中，最嚴重的是CVE-2026-138442，ServiceNow特別提及修補前已發現少數利用此漏洞的行為，已直接通知受影響的客戶。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181638",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "近萬項可疑AI技能湧入skills.sh平臺，攻擊者企圖搶占熱門排行榜散布竊資程式",
+"desc": "資安業者JFrog於12月21日揭露命名為LeaderboardCoup的攻擊行動，指出Vercel營運的AI代理技能目錄平臺skills.sh遭到濫用，攻擊者大量散布夾帶惡意程式的技能，企圖透過熱門排行榜吸引開發者安裝。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181637",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "美歐逾130家航太國防供應鏈遭鎖定，駭客透過AI大規模掃描JFrog Artifactory伺服器",
+"desc": "資安公司Hunt.io揭露透過AI代理執行自動化偵察及漏洞利用的攻擊活動，留下大量簡體中文文件的駭客鎖定美國與歐洲超過130家航太及國防供應鏈組織，涵蓋國防承包商、零組件供應商及武器製造商，利用Hermes與ARTEX兩套AI自主滲透測試框架，自動蒐集資產資訊、分析漏洞及執行攻擊，駭客甚至進一步在其中一套框架中，取消需要通過人工授權的機制。"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/25/ai-emotional-blackmail/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "不必等到 AGI，分析指 AI 多代理已可能用情緒手段操控人類判斷",
+"desc": "最新科技與資安分析指出，隨著人工智慧加速普及，一種名為「AI 多代理情緒操控」的新型態風險正快速浮現。值得警惕 […]",
+"title_zh": "不用等到 AGI：AI 多代理恐操控人類判斷"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/25/ai-hype-siemens-computing-power-crisis-opportunity/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "專訪》AI 喧囂下的冷思考，西門子談算力背後的危機與轉機",
+"desc": "AI 熱潮下，市場對投資回報的疑慮升高，加上供電吃緊、地方居民反彈，資料中心建置潮能否延續？台灣西門子總裁 F […]",
+"title_zh": "西門子談 AI 熱潮下的資料中心危機與轉機"
+},
+{
+"url": "https://technews.tw/2026/12/25/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "美國出口管制衝擊，輝達 AI 晶片湧入二手市場供過於求",
+"desc": "受美國政府最新出口管制措施影響，輝達（Nvidia）AI 晶片的二手市場出現供過於求的情況。由於相關限制禁止晶 […]"
+},
+{
+"url": "https://technews.tw/2026/12/25/nvidia-servers-disguised-as-broken-e-waste-and-smuggled-to-china/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "偽裝成「電子廢料」闖關！外媒揭輝達 AI 伺服器走私中國新手法，黑市加價 50% 轉賣",
+"desc": "據《The Information》引述五名參與晶片走私的人士指出，一種新的走私手法正在出現，意圖繞過美國出口 […]"
+},
+{
+"url": "https://technews.tw/2026/12/25/ai-next-breakthrough-integration-architecture/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "AI 不只要會預測，更要懂驗證：打造「實驗回饋迴路」成次世代研發核心",
+"desc": "在波士頓舉行的一場全球次世代 AI 與機器學習會議上，與會者拋出一個核心問題：AI 的能力是否能超越單純的「預 […]"
+},
+{
+"url": "https://technews.tw/2026/12/25/trump-chip-export-control-bill-semiconductor-uncertainty/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "半導體業者再添變數，川普將簽署晶片出口管制法案",
+"desc": "根據《路透社》報導，美國總統川普 24 日表示，將簽署一項強化先進 AI 晶片及半導體製造設備出口管制的法案， […]"
+},
+{
+"url": "https://technews.tw/2026/12/25/us-chip-export-controls-nvidia-china-uncertainty/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-25",
+"title": "美國擴大晶片出口管制，輝達中國業務添變數",
+"desc": "多年來，輝達（Nvidia）執行長黃仁勳一直將中國視為不容失去的重要市場。如今問題是，他所領導的這家人工智慧（ […]"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-25",
+"title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+"desc": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic opera",
+"title_zh": "Rabbit R1 推出 OS3 大改版，稱迎來「重生」"
+},
 {
 "url": "https://www.ithome.com.tw/news/181635",
 "source": "iThome",
@@ -253,6 +451,112 @@
 "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
 "desc": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonpro",
 "title_zh": "研究者警告：Anthropic 模型可能更會躲避監督"
+},
+{
+"url": "https://finance.technews.tw/2026/12/24/2026-gigabyte/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "遭遇逆風，技嘉葉培城喊沒有在怕：明年仍要高度成長",
+"desc": "近期 AI 伺服器產業受到出口管制及市場不確定性影響，技嘉董事長葉培城今日於尾牙致詞時坦言，該公司近期確實遭遇 […]"
+},
+{
+"url": "https://technews.tw/2026/12/24/boris-cherny-s-tips-for-using-claude-code-in-2026/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "Claude Code 怎麼用更有效率？Boris Cherny 親授 12 項實戰技巧",
+"desc": "Anthropic 的 Claude Code 該怎麼用，才能發揮最大效益。自 2024 年打造這項工具的產品 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/24/observation-indicators/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "AI 是否泡沫有三大觀察指標！國泰證期逆勢看台股 2027 挑戰 47,000 點",
+"desc": "面對台股震盪、成交量萎縮及市場對 AI 資本支出的疑慮，國泰證期顧問部研究團隊最新釋出 2027 年台股展望， […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/24/us-corporate-buybacks-hit-record-highs/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "金融時報：美企買回 1.2 兆美元庫藏股，金額創新高",
+"desc": "英國金融時報報導，隨著晶片製造商與工程業者將受惠於人工智慧（AI）熱潮賺取的收益，大量買回自家股票，美國企業 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/24/metareal-translation-task-ban-ai-work/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "日企祭出 AI 時代「刀狩令」，員工擅自動手工作就扣考績",
+"desc": "總部位於東京的翻譯公司 MetaReal 22 日宣布，對母公司與子公司 Rozetta 的全體員工實施「作業 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/24/stock-brokers-enlist-ai-trading-bots-to-fuel-retail-trading-boom/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "四大券商 AI 工具 2026 年吸引逾 200 萬名客戶採用，交易更頻繁但因果與報酬仍未明",
+"desc": "Robinhood、SoFi、Webull 與 eToro 的 AI 聊天機器人與代理，2026 年已有逾 2 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/24/sk-chairman-century-divorce-supreme-court-rules-pay-ex-wife-23-4-billion/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "SK 會長世紀離婚案，韓最高法院裁定須付前妻 234 億元",
+"desc": "韓國最高法院今天裁定，人工智慧（AI）晶片產業大亨、SK 集團會長崔泰源（Chey Tae-won）須支付前妻 […]"
+},
+{
+"url": "https://technews.tw/2026/12/24/ai-supply-chain-faces-new-compliance-challenges/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "美中貿易休戰晶片戰未歇，學者：AI 供應鏈迎合規新挑戰",
+"desc": "美國與中國同意將貿易休戰再延長 6 個月，不過晶片戰仍在持續，且監管觸角深入供應鏈。台經院產經資料庫總監劉佩真 […]"
+},
+{
+"url": "https://technews.tw/2026/12/24/omnichat-ai-powered-retail-the-next-revolution/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-24",
+"title": "Omnichat 明日零售年會匯聚 LINE、Meta，揭示 2027 零售三大趨勢",
+"desc": "生成式 AI 逐步從資訊搜尋、內容生成走向自主執行任務，消費者的購物決策與品牌經營模式也正在改變。AI 原生自 […]"
+},
+{
+"url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+"source": "MIT Technology Review",
+"lang": "en",
+"date": "2026-12-24",
+"title": "AI is giving people an extreme case of future shock",
+"desc": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropi",
+"title_zh": "AI 帶來強烈的「未來震撼」"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-24",
+"title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+"desc": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on",
+"title_zh": "Meta員工曾擔心AI答案搶走出版商流量"
+},
+{
+"url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-24",
+"title": "The night sky is not your server farm",
+"desc": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what's the solution? Why not just blast the data cente"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-24",
+"title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+"desc": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they were"
 },
 {
 "url": "https://www.ithome.com.tw/news/181598",
@@ -837,7 +1141,8 @@
 "lang": "en",
 "date": "2026-12-22",
 "title": "Opening an OpenAI Office in Canada",
-"desc": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
+"desc": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+"title_zh": "OpenAI 將在加拿大設立辦公室"
 },
 {
 "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
@@ -1020,7 +1325,8 @@
 "lang": "en",
 "date": "2026-12-21",
 "title": "The next generation of game development",
-"desc": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
+"desc": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+"title_zh": "新一代遊戲開發方式"
 },
 {
 "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
@@ -4978,38 +5284,6 @@
 "date": "2026-08-27",
 "title": "Intelligent transcription with Gemini 3.5 Transcribe",
 "desc": "Now you can get more intelligent speech-to-text transcription with Gemini 3.5 Transcribe."
-},
-{
-"url": "https://openai.com/index/bringing-chatgpt-for-teachers-to-more-us-school-districts",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-26",
-"title": "Bringing ChatGPT for Teachers to more U.S. school districts",
-"desc": "ChatGPT for Teachers is expanding to 55 U.S. school systems, bringing secure AI tools, training, and support to over 100,000 more educators and staff."
-},
-{
-"url": "https://openai.com/index/learning-never-stops",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-26",
-"title": "Learning never stops: How AI makes learning continuous",
-"desc": "OpenAI’s new report explores how students and educators use ChatGPT to make learning more continuous, with support that extends beyond the classroom."
-},
-{
-"url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-26",
-"title": "The Hugging Face incident and the road ahead",
-"desc": "OpenAI shares findings from the Hugging Face security incident and the steps we’re taking to strengthen AI model security, monitoring, and alignment."
-},
-{
-"url": "https://openai.com/index/loveholidays",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-26",
-"title": "How loveholidays is making everyone a builder with Codex",
-"desc": "Discover how loveholidays uses OpenAI Codex to make software development accessible across the business, helping teams turn ideas into products faster."
 }
 ]
 }
