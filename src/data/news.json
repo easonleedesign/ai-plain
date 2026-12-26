@@ -1,14 +1,98 @@
 {
- "updated": "2026-12-25T10:53+08:00",
+ "updated": "2026-12-26T10:43+08:00",
  "status": {
   "ithome": "ok: 30 則，新的 AI 新聞 8 則",
   "technews": "ok: 40 則，新的 AI 新聞 8 則",
   "openai": "ok: 1492 則，新的 AI 新聞 8 則",
   "deepmind": "ok: 100 則，新的 AI 新聞 0 則",
-  "mittr": "ok: 10 則，新的 AI 新聞 1 則",
-  "verge": "ok: 10 則，新的 AI 新聞 8 則"
+  "mittr": "ok: 10 則，新的 AI 新聞 0 則",
+  "verge": "ok: 10 則，新的 AI 新聞 6 則"
  },
  "items": [
+  {
+   "id": "ithome-bf6c7794f0",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "GitHub Copilot支援在JetBrains IDE排程執行AI任務，並正式提供AI輔助核准功能",
+   "title_zh": "GitHub Copilot可排程AI任務並核准低風險操作",
+   "summary": "GitHub表示，Copilot在JetBrains整合開發環境（寫程式的工具）中，可依排程讓AI代理執行例行任務。新功能也會評估代理呼叫工具的風險，並自動核准低風險操作。",
+   "level": "進階",
+   "topic": "agent",
+   "url": "https://www.ithome.com.tw/news/181679",
+   "published": "2026-12-26T10:43+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "ithome-7e63d20856",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "駭客利用AI串連多個漏洞攻擊PaperCut列印管理系統，原廠籲立即封鎖外部存取",
+   "title_zh": "AI 助駭客串連漏洞攻擊 PaperCut，原廠籲封鎖外網",
+   "summary": "PaperCut（列印管理軟體）表示，駭客正利用 AI 串連多個漏洞，攻擊對外開放的伺服器。安全更新預計 12 月 29 日推出，原廠呼籲立即封鎖網際網路連線並檢查入侵跡象。",
+   "level": "入門",
+   "topic": null,
+   "url": "https://www.ithome.com.tw/news/181677",
+   "published": "2026-12-26T10:43+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "ithome-df90618de2",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "Google公布AI代理人行為的多層次監督架構，攻擊成功率降至原本的四分之一",
+   "title_zh": "Google推多層監督架構，攻擊成功率降至四分之一",
+   "summary": "Google DeepMind表示，安全監督代理人是一套在 AI 代理人行動前檢查安全性的多層架構，結合安全政策、環境檢查與 AI 推理。研究稱，這套架構讓開源攻擊框架的攻擊成功率降至原本四分之一。",
+   "level": "進階",
+   "topic": "agent",
+   "url": "https://www.ithome.com.tw/news/181678",
+   "published": "2026-12-26T10:43+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-e90cf02380",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "代理型 AI 讓攻擊更快更自動，企業資安須從「阻絕」轉向「韌性優先」",
+   "title_zh": "代理型 AI 攻擊更快，企業資安改重韌性",
+   "summary": "代理型 AI（能自主規畫與行動的 AI）普及，企業資安風險升高。多份分析指出，這類 AI 可規畫、適應環境並橫向移動，企業防護思維應由阻絕轉向韌性優先。",
+   "level": "進階",
+   "topic": "agent",
+   "url": "https://finance.technews.tw/2026/12/26/agentic-ai-cybersecurity-threats/",
+   "published": "2026-12-26T10:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-6ae1175185",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "Superheat 將發表 AI 伺服器熱水器 I2C：雙 RTX 4090 廢熱燒水，出租算力月賺最高 600 美元",
+   "title_zh": "Superheat將展示用AI伺服器廢熱燒水的熱水器",
+   "summary": "美國新創 Superheat 計畫在 CES 2027 展示原型熱水器，以搭載兩張 RTX 4090 顯示卡的 AI 伺服器廢熱加熱水。公司表示，出租伺服器算力每月最高可賺 600 美元。",
+   "level": "進階",
+   "topic": null,
+   "url": "https://technews.tw/2026/12/26/superheat-ai-inference-water-heater-i2c/",
+   "published": "2026-12-26T09:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-9f71378acc",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "研究：與 AI 對話五分鐘，29% 受試者放棄錯誤信念",
+   "title_zh": "研究：與 AI 聊 5 分鐘，近三成人放棄錯誤信念",
+   "summary": "《PNAS Nexus》刊出的線上實驗發現，與 AI 聊天機器人（能以文字對話的程式）交談五分鐘後，29% 受試者放棄原有的錯誤信念。這是該實驗的研究結果。",
+   "level": "生活",
+   "topic": "llm",
+   "url": "https://technews.tw/2026/12/25/just-5-minutes-with-ai-changed-nearly-1-in-3-peoples-minds/",
+   "published": "2026-12-25T17:00+08:00",
+   "ai_summary": true
+  },
   {
    "id": "ithome-f4e6b88ada",
    "source": "iThome",
@@ -553,6 +637,34 @@
    "topic": "what-is-ai",
    "url": "https://infosecu.technews.tw/2026/12/21/the-asymmetry-of-fire-and-new-physics-of-cyber/",
    "published": "2026-12-21T09:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-1c9692f315",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "title_zh": "Hebbia 用 GPT-6.3 少花四成步驟找答案",
+   "summary": "OpenAI 表示，Hebbia 使用 GPT-6.3 Astra 後，取得正確答案所需步驟減少 40%。這項工具協助交易團隊少花時間拼湊數字，轉而評估數字的意義；GPT 是大型語言模型。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+   "published": "2026-12-21T08:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-996a2b0ffa",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "title_zh": "OpenAI 推出資安模型 GPT-6.2 Cyber",
+   "summary": "OpenAI 推出 GPT-6.2 Cyber，一款用於漏洞研究與二進位逆向工程的資安 AI 模型。OpenAI 表示，該模型目前透過 Daybreak Red 提供早期使用。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "published": "2026-12-21T08:00+08:00",
    "ai_summary": true
   },
   {
@@ -1324,20 +1436,6 @@
    "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
    "published": "2026-12-14T18:00+08:00",
    "ai_summary": true
-  },
-  {
-   "id": "deepmind-34019ad799",
-   "source": "Google DeepMind",
-   "source_id": "deepmind",
-   "lang": "en",
-   "title": "Easing power grid congestion",
-   "title_zh": "協助緩解電網壅塞",
-   "summary": "Google DeepMind 表示，CANOS-PST 與 CANOS-Switch（電網調度工具）能協助電網營運者在毫秒內緩解電網壅塞。",
-   "level": "進階",
-   "topic": null,
-   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-   "published": "2026-12-11T22:59+08:00",
-   "ai_summary": true
   }
  ],
  "skipped": [
@@ -1350,6 +1448,8 @@
   "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
   "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
   "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
-  "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/"
+  "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+  "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+  "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky"
  ]
 }
