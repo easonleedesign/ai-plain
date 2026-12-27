@@ -1,6 +1,33 @@
 {
-"updated": "2026-12-26T10:43+08:00",
+"updated": "2026-12-27T10:12+08:00",
 "items": [
+{
+"url": "https://infosecu.technews.tw/2026/12/27/ai-security-vulnerability-ios-android/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-27",
+"title": "AI 加速挖漏洞，iOS 還比 Android 安全嗎？",
+"desc": "過去談及智慧手機的安全性，Android 與 iOS 經常因系統架構及生態系差異而被拿來比較，Android […]",
+"title_zh": "AI 加速找漏洞，iOS 還比 Android 安全嗎？"
+},
+{
+"url": "https://technews.tw/2026/12/27/ai-could-be-influencing-our-relationships-one-email-at-a-time/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-27",
+"title": "AI 寫作助手悄悄改變措辭，也牽動使用者心中的社交距離",
+"desc": "加拿大滑鐵盧大學（University of Waterloo）的一項研究顯示，AI 寫作助手影響的可能不只是 […]",
+"title_zh": "AI寫作助手改變措辭，也影響社交距離感"
+},
+{
+"url": "https://finance.technews.tw/2026/12/27/skhynix-hbm4e/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-27",
+"title": "SK 海力士提前量產 HBM4E，韓系記憶體雙雄競爭升溫",
+"desc": "隨著 AI 晶片大廠加速推進新一代運算平台，高頻寬記憶體（HBM）市場競爭也逐漸進入新階段。SK 海力士今日宣 […]",
+"title_zh": "SK 海力士提前量產 HBM4E，韓系雙雄競爭升溫"
+},
 {
 "url": "https://www.ithome.com.tw/news/181679",
 "source": "iThome",
@@ -34,7 +61,8 @@
 "lang": "zh",
 "date": "2026-12-26",
 "title": "微軟揭露AI代理人網攻手法，5天網攻推論成本僅30美元",
-"desc": "微軟周三（12/23）公布最新資安研究，指出該公司發現數百臺因配置不當而曝露於網際網路的駭客伺服器，透過分析駭客與AI代理人的對話、配置及工作檔案，揭露AI網攻的運作方式、自主性及超低廉的攻擊成本。"
+"desc": "微軟周三（12/23）公布最新資安研究，指出該公司發現數百臺因配置不當而曝露於網際網路的駭客伺服器，透過分析駭客與AI代理人的對話、配置及工作檔案，揭露AI網攻的運作方式、自主性及超低廉的攻擊成本。",
+"title_zh": "微軟揭露 AI 代理人網攻手法：5天推論成本僅30美元"
 },
 {
 "url": "https://www.ithome.com.tw/news/181668",
@@ -42,7 +70,8 @@
 "lang": "zh",
 "date": "2026-12-26",
 "title": "Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞",
-"desc": "Anthropic於12月22日公布開源軟體漏洞掃描工具OSS Scanner的初步成果，該工具在兩個月內通報12,253個經Anthropic評為高風險或重大等級的漏洞，開源專案維護者已修補其中4,378個，修補率達36%。從10月15日發送首批報告至12月15日，OSS Scanner共通報85,077個問題，除了資安漏洞，也包括一般程式錯誤及安全強化建議。維護者已處理其中21,337個問題，"
+"desc": "Anthropic於12月22日公布開源軟體漏洞掃描工具OSS Scanner的初步成果，該工具在兩個月內通報12,253個經Anthropic評為高風險或重大等級的漏洞，開源專案維護者已修補其中4,378個，修補率達36%。從10月15日發送首批報告至12月15日，OSS Scanner共通報85,077個問題，除了資安漏洞，也包括一般程式錯誤及安全強化建議。維護者已處理其中21,337個問題，",
+"title_zh": "Anthropic用AI掃描開源軟體，助修逾4,300個漏洞"
 },
 {
 "url": "https://finance.technews.tw/2026/12/26/agentic-ai-cybersecurity-threats/",
@@ -61,6 +90,46 @@
 "title": "Superheat 將發表 AI 伺服器熱水器 I2C：雙 RTX 4090 廢熱燒水，出租算力月賺最高 600 美元",
 "desc": "美國新創公司 Superheat 計畫於 CES 2027 展示結合 AI 伺服器的熱水器原型機「Superh […]",
 "title_zh": "Superheat將展示用AI伺服器廢熱燒水的熱水器"
+},
+{
+"url": "https://finance.technews.tw/2026/12/26/pimco-ccc/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-26",
+"title": "從 AI 融資破兆到 CCC 級債警訊！PIMCO 用 11 張圖解讀 2027 年信用分化",
+"desc": "AI 從企業獲利題材轉變為總體經濟驅動力量，相關融資需求達到前所未有的規模，實質殖利率攀升至數十年高點，PIM […]"
+},
+{
+"url": "https://technews.tw/2026/12/26/fast-code-halves-energy-consumption-ai-data-centers/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-26",
+"title": "幫程式碼「瘦身」能解決 AI 吃電怪獸危機，MIT 學者揭資料中心減碳新解方",
+"desc": "隨著 AI 資料中心在美國各地大舉興建，龐大的能源消耗與地方反彈正引發熱議。《富比士》（Forbes）專欄作者 […]"
+},
+{
+"url": "https://technews.tw/2026/12/26/net-zero-taiwan/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-26",
+"title": "CBAM 與碳費帶動減碳需求！淨零永續、智慧能源雙展明年 10/27 登場",
+"desc": "迎戰 AI 算力缺電與碳費夾擊，由貿協與 SEMI 旗下綠能暨永續發展聯盟（GESA）聯手主辦的「台灣國際淨零 […]"
+},
+{
+"url": "https://technews.tw/2026/12/26/pgi-denodo-tableau-manufacturing-ai-agent-data-governance/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-26",
+"title": "PGi 樺鼎攜手 Denodo 與 Tableau 破解製造業 AI Agent 落地與資料治理難題",
+"desc": "製造業導入 AI Agent 的關鍵瓶頸往往不在模型能力，而在底層資料治理。企業 AI 營運夥伴 PGi 樺鼎 […]"
+},
+{
+"url": "https://technews.tw/2026/12/26/cc/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-26",
+"title": "馬斯克揭 SpaceX 自研 C/C++ 架構！3.6 兆參數模型訓練從半年縮至 20 天",
+"desc": "SpaceX 執行長馬斯克（Elon Musk）證實旗下 AI 團隊 xAI 的大型語言模型訓練，已啟動一款規 […]"
 },
 {
 "url": "https://www.ithome.com.tw/news/181604",
@@ -95,7 +164,8 @@
 "lang": "zh",
 "date": "2026-12-25",
 "title": "網站如何與使用者的AI Agent打交道？OpenAI用一次預約，拆解dot與WebMCP的協作方法",
-"desc": "想像一下，未來使用者不再自己逛網站，而是派AI Agent來預約，網站該如何因應？OpenAI在12月21日發布一篇開發者部落格文章，以一次「第一次沒約到、第二次才成功」的預約情境為例，來說明未來網站的AI Agent，如何與自家AI助理dot合作，把事情辦完。"
+"desc": "想像一下，未來使用者不再自己逛網站，而是派AI Agent來預約，網站該如何因應？OpenAI在12月21日發布一篇開發者部落格文章，以一次「第一次沒約到、第二次才成功」的預約情境為例，來說明未來網站的AI Agent，如何與自家AI助理dot合作，把事情辦完。",
+"title_zh": "OpenAI示範網站如何和使用者的AI代理合作"
 },
 {
 "url": "https://www.ithome.com.tw/news/181657",
@@ -706,7 +776,8 @@
 "lang": "en",
 "date": "2026-12-24",
 "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
-"desc": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they were"
+"desc": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they were",
+"title_zh": "OpenAI恢復測試曾寫詩求婚的模型"
 },
 {
 "url": "https://www.ithome.com.tw/news/181598",
@@ -1004,7 +1075,8 @@
 "lang": "en",
 "date": "2026-12-23",
 "title": "Friend’s AI pendant is now $999 per month",
-"desc": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionsh"
+"desc": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC subway to market its AI companionsh",
+"title_zh": "Friend AI 陪伴吊墜月費高達 999 美元"
 },
 {
 "url": "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
@@ -2192,7 +2264,8 @@
 "lang": "en",
 "date": "2026-12-18",
 "title": "From better models to faster inference with Etched",
-"desc": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling."
+"desc": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+"title_zh": "OpenAI模型協助提升Etched晶片推論速度"
 },
 {
 "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
@@ -2784,7 +2857,8 @@
 "lang": "en",
 "date": "2026-12-15",
 "title": "AI use is accelerating. So is the gap between companies.",
-"desc": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027."
+"desc": "Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.",
+"title_zh": "企業使用 AI 加速，彼此差距也在擴大"
 },
 {
 "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
@@ -5380,30 +5454,6 @@
 "date": "2026-08-31",
 "title": "A milestone in expanding access to AI",
 "desc": "ChatGPT Ads reaches $1 billion in annualized revenue run rate and expands globally, supporting broader access to AI through free and affordable options."
-},
-{
-"url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-28",
-"title": "Our decision on Cursor following its acquisition by SpaceX",
-"desc": "Our decision to wind down our contract providing OpenAI models to Cursor following its acquisition by SpaceX."
-},
-{
-"url": "https://openai.com/index/supporting-next-generation-ai-startups-thailand",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-28",
-"title": "Supporting Thailand’s next generation of AI startups",
-"desc": "OpenAI and Thailand’s MHESI launch an eight-week accelerator helping 10 health, wellness, and education startups turn AI prototypes into trusted products."
-},
-{
-"url": "https://deepmind.google/blog/gemini-omni-1-1-flash-lets-you-build-with-more-control/",
-"source": "Google DeepMind",
-"lang": "en",
-"date": "2026-08-28",
-"title": "Gemini Omni 1.1 Flash lets you build with more control",
-"desc": ""
 }
 ]
 }
