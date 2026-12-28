@@ -1,14 +1,98 @@
 {
- "updated": "2026-12-27T10:12+08:00",
+ "updated": "2026-12-28T10:38+08:00",
  "status": {
-  "ithome": "ok: 30 則，新的 AI 新聞 8 則",
+  "ithome": "ok: 30 則，新的 AI 新聞 6 則",
   "technews": "ok: 40 則，新的 AI 新聞 8 則",
-  "openai": "ok: 1492 則，新的 AI 新聞 8 則",
-  "deepmind": "ok: 100 則，新的 AI 新聞 0 則",
+  "openai": "ok: 1492 則，新的 AI 新聞 3 則",
+  "deepmind": "ok: 100 則，新的 AI 新聞 1 則",
   "mittr": "ok: 10 則，新的 AI 新聞 0 則",
-  "verge": "ok: 10 則，新的 AI 新聞 4 則"
+  "verge": "ok: 10 則，新的 AI 新聞 2 則"
  },
  "items": [
+  {
+   "id": "ithome-044b92dbc4",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "中國Podcast服務業者聲湃限制Anthropic爬蟲存取內容",
+   "title_zh": "中國聲湃限制 Claude 爬取 Podcast 內容",
+   "summary": "聲湃表示，因 Anthropic 限制外界用 Claude 高階模型預訓練，且 Claude 長期大量擷取平台內容，將限制 Claude 存取網站音訊、API 與 MCP（供工具串接的介面）。聲湃提供中文 Podcast 探索與發布服務。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://www.ithome.com.tw/news/181688",
+   "published": "2026-12-28T10:38+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "ithome-9901d116f7",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "Google跟進Anthropic及OpenAI，禁止利用Gemini破解主流密碼學技術",
+   "title_zh": "Google 禁止用 Gemini 破解主流密碼技術",
+   "summary": "Google 表示，將禁止用旗下 AI 模型削弱常見密碼技術的安全性。最新 Gemini 模型已加入密碼分析（研究破解密碼方法）的防護機制，跟進 Anthropic 和 OpenAI。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://www.ithome.com.tw/news/181686",
+   "published": "2026-12-28T10:38+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "ithome-377dccdbac",
+   "source": "iThome",
+   "source_id": "ithome",
+   "lang": "zh",
+   "title": "逾9成組織已採用AI，僅4成建立正式AI治理架構，Gartner調查發現專業人才不足成最大障礙",
+   "title_zh": "Gartner：逾九成組織用AI，正式治理不到一半",
+   "summary": "Gartner調查指出，92%受訪組織已在至少一項業務流程使用AI，但僅41%建立正式AI治理（管理與監督AI的制度）架構。調查也指出，專業人才不足是最大障礙。",
+   "level": "入門",
+   "topic": "what-is-ai",
+   "url": "https://www.ithome.com.tw/news/181569",
+   "published": "2026-12-28T10:38+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-2db6aa794d",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "昭島市民提告阻建 AI 資料中心創日本首宗訴訟",
+   "title_zh": "昭島居民提告阻建 AI 資料中心，成日本首例",
+   "summary": "日本東京近郊昭島市八名居民於 25 日對開發商日本 GLP 提告，試圖阻止 AI 資料中心（存放與處理資料的設施）興建。當地資料中心興建熱潮引發民怨，這起訴訟被稱為日本首例。",
+   "level": "生活",
+   "topic": "what-is-ai",
+   "url": "https://technews.tw/2026/12/28/japan-residents-sue-glp-to-halt-data-centre-project-first-suit-against-developer/",
+   "published": "2026-12-28T10:30+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "technews-0840421786",
+   "source": "科技新報",
+   "source_id": "technews",
+   "lang": "zh",
+   "title": "華爾街日報揭北韓駭客早滲透幣安 5 員工電腦，結合美國 AI 工具與「盜臉者」手法行竊",
+   "title_zh": "華爾街日報：北韓駭客用 AI 滲透幣安",
+   "summary": "《華爾街日報》報導，北韓駭客滲透幣安 5 名員工的電腦，並結合美國 AI（人工智慧）工具與「盜臉者」手法行竊。",
+   "level": "生活",
+   "topic": "ai-scam",
+   "url": "https://infosecu.technews.tw/2026/12/28/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+   "published": "2026-12-28T10:20+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "deepmind-7ae5d5093d",
+   "source": "Google DeepMind",
+   "source_id": "deepmind",
+   "lang": "en",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "title_zh": "Gemini 將設置專用密碼分析防護措施",
+   "summary": "Google DeepMind 提出為 Gemini 設置專用的密碼分析防護措施。密碼分析是研究加密技術及其破解方法的領域。",
+   "level": "進階",
+   "topic": "llm",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "published": "2026-12-27T22:50+08:00",
+   "ai_summary": true
+  },
   {
    "id": "ithome-20d95044de",
    "source": "iThome",
@@ -399,6 +483,20 @@
    "topic": "agent",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
    "published": "2026-12-23T22:03+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "verge-544dbd742c",
+   "source": "The Verge",
+   "source_id": "verge",
+   "lang": "en",
+   "title": "No human in the loop",
+   "title_zh": "教育過程沒有真人參與？",
+   "summary": "《The Verge》報導聚焦 Alpha School，校方所有者聲稱其教育模式足以取代現行中小學教育。Joe Liemandt 稱 Timeback 是他四十年來打造過最好的產品；簡介未說明產品細節。",
+   "level": "入門",
+   "topic": "what-is-ai",
+   "url": "https://www.theverge.com/features/1055139/no-human-in-the-loop",
+   "published": "2026-12-23T20:00+08:00",
    "ai_summary": true
   },
   {
@@ -1508,6 +1606,20 @@
    "ai_summary": true
   },
   {
+   "id": "openai-b998739adf",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "How Meesho lets AI clear low-risk pull requests",
+   "title_zh": "Meesho 如何讓 AI 自動放行低風險程式變更",
+   "summary": "Meesho 表示，這套以 GPT‑6.1 Sol 和 Codex SDK 建置的系統，會檢查程式合併申請中的已知錯誤。較高風險的修改則交由人員審查。",
+   "level": "進階",
+   "topic": "agent",
+   "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+   "published": "2026-12-15T16:00+08:00",
+   "ai_summary": true
+  },
+  {
    "id": "openai-6276ecf027",
    "source": "OpenAI",
    "source_id": "openai",
@@ -1519,6 +1631,20 @@
    "topic": "agent",
    "url": "https://openai.com/index/enterprise-ai-in-2027",
    "published": "2026-12-15T14:00+08:00",
+   "ai_summary": true
+  },
+  {
+   "id": "openai-596894ac2d",
+   "source": "OpenAI",
+   "source_id": "openai",
+   "lang": "en",
+   "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+   "title_zh": "OpenAI 與 NORAD 推出聖誕互動活動",
+   "summary": "OpenAI 與北美航空航天防衛司令部（NORAD）在「假日工作坊」推出三項活動。民眾可以打扮精靈、設計玩具，或改編經典節日故事。",
+   "level": "生活",
+   "topic": null,
+   "url": "https://openai.com/index/norad-tracks-santa-2026",
+   "published": "2026-12-15T04:00+08:00",
    "ai_summary": true
   },
   {
@@ -1590,6 +1716,7 @@
   "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/",
   "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
   "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
-  "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky"
+  "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+  "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses"
  ]
 }
