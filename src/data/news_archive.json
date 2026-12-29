@@ -1,6 +1,172 @@
 {
-"updated": "2026-12-28T10:38+08:00",
+"updated": "2026-12-29T12:32+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181737",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "Claude Desktop被爆內藏裝置掃描模組，Anthropic緊急撤銷",
+"desc": "中國開源軟體開發者WJZ_P週日（12月27日）揭露，Anthropic於Claude Desktop內建一個可由遠端控制的加密模組，能暗中蒐集使用者電腦的上百項系統資訊，包括裝置唯一識別碼、使用者名稱、防毒軟體及磁碟加密狀態，甚至是鍵盤及滑鼠操作次數，引發隱私爭議。Anthropic周一（12/28）證實這是一項旨在防範帳號濫用的測試，目前已經撤銷。",
+"title_zh": "Claude Desktop遭爆含掃描模組，Anthropic已撤除"
+},
+{
+"url": "https://www.ithome.com.tw/news/181650",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "a16z展望2027年資安趨勢，欺敵技術、外部AI代理權限管理與密碼學敏捷性成焦點",
+"desc": "美國創投業者Andreessen Horowitz（a16z）旗下Frontier團隊公布2027年科技發展趨勢展望，針對AI、密碼學及軟體開發等領域提出25項觀察與預測。在資安方面，a16z預期資安人員將運用欺敵技術因應AI代理發動的網路攻擊，企業將更加重視外部AI代理的操作權限管理，而密碼學系統的設計將更著重於演算法的替換能力。",
+"title_zh": "a16z預測2027年資安三大焦點"
+},
+{
+"url": "https://www.ithome.com.tw/news/181725",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "GitHub推送保護新增3類Anthropic OAuth憑證攔截，防範AI服務授權權杖外洩",
+"desc": "GitHub於12月26日更新憑證掃描功能，將Anthropic OAuth存取權杖、更新權杖及用戶端機密等3類憑證納入推送保護預設攔截範圍。開發人員若誤將上述憑證寫入程式碼，在啟用推送保護的情況下，GitHub會在程式碼寫入遠端儲存庫前攔截。開發人員透過OAuth授權機制串接AI服務時，應用程式可憑存取權杖，在使用者授權範圍內存取資源。用戶端機密則供授權伺服器驗證應用程式身分。",
+"title_zh": "GitHub新增攔截3類Anthropic授權憑證"
+},
+{
+"url": "https://www.ithome.com.tw/news/181734",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "AI乳癌篩檢報告能否不經醫師判讀？美國FDA明年1月將審議自主判讀AI",
+"desc": "做完乳房攝影，如果AI判斷影像沒有乳癌可疑跡象，能不能直接完成篩檢報告，不必再由醫師判讀？美國食品藥物管理局（FDA）即將審議這類醫療AI的上市申請。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181732",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "既有生成式AI系統得加上「機器看得懂」的標記，歐盟AI內容標記寬限期12月2日屆滿",
+"desc": "AI生成的圖片、影音或文字，光靠人眼已經越來越難分辨。為此，歐盟要求生成式AI供應商，替產出內容加上機器看得懂的標記，還要提供對應的偵測工具，讓外界能辨識這份內容是不是 AI 生成或修改的。"
+},
+{
+"url": "https://technews.tw/2026/12/29/google-gemini-new-regulations-january-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "Google Gemini 新規 2027 年 1 月上路：來源標示趨嚴、違規恐波及全帳號",
+"desc": "Google 將更新 Gemini 與其他 AI 服務的規範，新版《生成式 AI 使用限制政策》（Genera […]",
+"title_zh": "Google Gemini 2027 年新規：違規恐波及全帳號"
+},
+{
+"url": "https://technews.tw/2026/12/29/korea-chip-boom-2027-memory-dominance-concern/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "韓晶片榮景料延續至 2027 年記憶體獨大成隱憂",
+"desc": "人工智慧（AI）熱潮持續推升記憶體需求，韓國半導體業 2027 年可望再迎豐收，半導體出口額占全國出口比重預估 […]",
+"title_zh": "韓國晶片景氣看旺至2027，記憶體獨大成憂"
+},
+{
+"url": "https://technews.tw/2026/12/29/nvidia-ai-chips-euv-capacity-by-q2-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "輝達 AI 晶片恐吃掉全球 9% EUV 產能！HBM 占大半需求，ASML 設備供應告急",
+"desc": "AI 算力需求持續攀升，帶動 GPU 與高頻寬記憶體（HBM）同步擴產，半導體產業對極紫外光（EUV）微影設備 […]",
+"title_zh": "輝達 AI 晶片恐占全球 9% EUV 產能"
+},
+{
+"url": "https://technews.tw/2026/12/29/us-chip-export-controls-take-effect-ai-trend-orders-continue/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "美晶片出口管制法案將生效，經長：AI 趨勢不變、訂單持續",
+"desc": "美國參眾兩院日前通過晶片出口管制法案，並預計將於 2027 年 1 月 2 日生效。經濟部長龔明鑫今天表示，法 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/29/keeping-hackers-out-whatever-it-costs/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "AI 網攻激增美銀行業者祭出「無上限」防駭預算",
+"desc": "人工智慧（AI）成為銀行業的雙面刃，全球銀行積極導入 AI 提升營運效率，駭客也利用 AI 加速找出系統漏洞。 […]"
+},
+{
+"url": "https://technews.tw/2026/12/29/apples-depth-pro-2-could-teach-your-iphone-camera-some-new-tricks/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "蘋果 Depth Pro 2 模型可用一般相機估算實際距離，授權僅限非商業研究",
+"desc": "蘋果機器學習團隊開發的 Depth Pro 2 可從一般相機影像估算每畫素的實際距離，不需光達或第二顆鏡頭。不 […]"
+},
+{
+"url": "https://ccc.technews.tw/2026/12/29/sony-privacy-policy-update-controversy/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "Sony 更新 PlayStation 全球隱私政策：納玩家數據訓練 AI 模型，退出機制與用途成謎",
+"desc": "索尼互動娛樂（Sony Interactive Entertainment，SIE）近期更新 PlayStat […]"
+},
+{
+"url": "https://technews.tw/2026/12/29/2027-autonomous-driving-humanoid-robot/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "迎接科幻與現實最貼近的 2027，兩大實體 AI 走到哪了？",
+"desc": "人工智慧發展突破「奇點」，學習能力不斷翻倍，問題是這些「發展」對一般人來說似乎很遙遠，只是多了更多娛樂，真正能 […]"
+},
+{
+"url": "https://technews.tw/2026/12/29/read-travis-kalanicks-proposed-ai-bill-of-rights-thats-designed-to-protect-us-against-the-major-ai-labs/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "Uber 創辦人 Kalanick 提出「AI 權利法案」，批大型 AI 實驗室推動監管俘虜",
+"desc": "Uber 共同創辦人特拉維斯‧卡拉尼克（Travis Kalanick）在 X 發表自擬的 AI 權利法案，主 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/29/taiwanese-supply-chain-to-benefit-shipment-volume-set-to-surpass-gpus-for-the-first-time-by-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "2027 年出貨量將首度超越 GPU，台系三層供應鏈迎新商機",
+"desc": "根據瑞穗證券（Mizuho Securities）最新預測，隨著雲端服務與科技巨頭積極發展自研晶片，客製化AI […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/29/anthropic-updates-claude-desktop-to-remove-a-recent-fraud-prevention-test/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "遭批「間諜軟體」，Claude 桌面版移除 Umber Finch 隱藏模組",
+"desc": "Anthropic 在 28 日釋出的新版 Claude 桌面版中，移除未曾向使用者揭露的裝置檢查模組 Umb […]"
+},
+{
+"url": "https://technews.tw/2026/12/29/former-white-house-ai-czar-names-anthropic-high-risk-monopolist/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "白宮前 AI 沙皇立場大轉彎，點名 Anthropic「風險最高」罕籲華府出手制衡",
+"desc": "白宮前 AI 與加密貨幣事務負責人大衛·薩克斯（David Sacks）近日在社群平台 X 上發文，公開點名批 […]"
+},
+{
+"url": "https://technews.tw/2026/12/29/trump-refuses-chip-control-act/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "拒簽 AI 晶片出口管制法案，川普私下警告國會：恐促中犯台、引爆第三次世界大戰",
+"desc": "美國總統川普週日（12 月 27 日）在社群平台 Truth Social 發文表示，他不會簽署《2026 年 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/29/ai-demand-enters-validation-phase-in-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "2027 年 AI 需求進入驗證期，瑞銀看多半導體短線反彈",
+"desc": "外資瑞銀（UBS）最新美國半導體與設備產業報告指出，隨著庫存循環進入後段，加上 AI 投資焦點逐漸由供給擴張轉 […]"
+},
+{
+"url": "https://technews.tw/2026/12/29/minimax-4-chinese-chip-software-ai-powered-eda-tools/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-29",
+"title": "MiniMax 攜中國四家晶片設計軟體業者，強化 AI 驅動 EDA 工具",
+"desc": "中國 AI 開發商上海稀宇（MiniMax）與四間國內主要晶片設計軟體業者合作，將旗下 AI 模型技術應用於提 […]"
+},
 {
 "url": "https://www.ithome.com.tw/news/181688",
 "source": "iThome",
@@ -237,6 +403,41 @@
 "date": "2026-12-28",
 "title": "揭曉下世代通訊藍圖！IEEE GLOBECOM 2026 鎖定 AI 原生 6G 與雲端核心服務",
 "desc": "IEEE GLOBECOM 2026 會議 2026 年 12 月 7～11 日於澳門舉行，由 IEEE 通訊 […]"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-28",
+"title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+"desc": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on S",
+"title_zh": "川普不簽限制中國取得先進 AI 晶片法案，仍放行生效"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-28",
+"title": "I’m ready to hand my inbox over to AI",
+"desc": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managin",
+"title_zh": "我準備把電子郵件收件匣交給 AI"
+},
+{
+"url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-28",
+"title": "The year AI broke our faith in the written world",
+"desc": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose",
+"title_zh": "AI讓我們不再相信文字的一年"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-28",
+"title": "The AI race to where?",
+"desc": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending ex"
 },
 {
 "url": "https://infosecu.technews.tw/2026/12/27/ai-security-vulnerability-ios-android/",
