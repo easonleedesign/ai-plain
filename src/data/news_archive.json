@@ -1,6 +1,187 @@
 {
-"updated": "2026-12-29T12:32+08:00",
+"updated": "2026-12-30T11:13+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181735",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "駭客利用AI代理加速入侵、重大漏洞迅速遭利用，SentinelOne揭示2026年資安威脅變化",
+"desc": "回顧2026年資安威脅發展，資安業者SentinelOne指出，駭客已利用AI代理（AI Agent）加快網路入侵速度，留給企業偵測威脅及採取應變措施的時間也因此縮短，駭客甚至企圖干擾AI資安分析工具的運作。2026年也接連發生重大漏洞在揭露後短時間內遭到利用、開源軟體供應鏈遭駭，以及AI模型突破測試環境隔離限制等資安事件。",
+"title_zh": "駭客借 AI 代理加快入侵，資安威脅升高"
+},
+{
+"url": "https://www.ithome.com.tw/news/181671",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "Cohere與Aleph Alpha完成合併，擴大AI業務並推動歐洲主權AI基礎設施發展",
+"desc": "加拿大AI模型業者Cohere與德國AI業者Aleph Alpha宣布正式完成合併，未來將統一以Cohere品牌在全球營運。Cohere將結合自身的企業AI平臺與安全部署能力，以及Aleph Alpha的AI研發能力和服務歐洲公部門及高度監管產業的經驗，擴大主權AI（Sovereign AI）業務。",
+"title_zh": "Cohere與Aleph Alpha完成合併，拓展歐洲主權AI"
+},
+{
+"url": "https://www.ithome.com.tw/news/181782",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "Mistral Vibe沙箱遭未授權存取，使用者原始碼與存取憑證恐外洩",
+"desc": "法國AI業者Mistral AI於12月24日通知受影響的使用者，旗下AI程式開發工具Vibe Code與工作助理Vibe Work使用的部分雲端沙箱遭到未授權存取，使用者的原始碼、上傳檔案及工作紀錄可能外洩。該公司建議受影響的使用者撤銷並更換可能曾存放於沙箱中的存取憑證，並檢查帳號有無異常活動。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181773",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "日本政府啟動主權AI模型採購，要求可自主部署於政府雲、不依賴外部網路",
+"desc": "日本數位廳周一（12/28）宣布，正式啟動政府共用AI平臺「源內」（GENAI）的基礎模型使用權採購，以落實日本政府的主權AI（AI Sovereignty）政策。不同於向AI業者購買雲端模型服務，日本數位廳要求業者提供可由政府自行部署及運行的AI模型，不得依賴外部網路連線，也不得將模型的輸入、輸出及日誌資料傳送給業者或其他第三方。數位廳還自行設計300道測試題，以評估AI模型對日本行政實務的適用"
+},
+{
+"url": "https://www.ithome.com.tw/news/181771",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "AI閘道LiteLLM遭到鎖定，攻擊者利用React2Shell等漏洞企圖竊取AI模型的API金鑰",
+"desc": "資安公司Lupovis於12月21日揭露，近期觀察到兩組攻擊團體鎖定開源AI閘道LiteLLM，企圖竊取企業儲存的AI模型供應商API金鑰。兩組攻擊者採取不同入侵途徑，一組從企業內部的Next.js應用程式切入，橫向移動至AI閘道及機密管理系統；另一組則從網際網路掃描暴露的LiteLLM服務，利用SQL注入漏洞擷取資料庫中的憑證。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181766",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "ITU盤點全球150項數位科技氣候行動案例，僅一成將數位科技自身環境足跡納入減碳效益評估",
+"desc": "隨著AI、物聯網、數位分身等數位科技逐漸應用於工業製造、能源管理、交通及農業等領域，協助各產業節能減碳，但這些數位科技本身也會消耗能源及資源。國際電信聯盟（ITU）公布全球數位科技氣候行動盤點報告，分析104個國家的150項實際應用案例，發現僅15項案例在評估數位科技帶來的減碳效益時，將數位科技本身造成的環境足跡納入考量。值得注意的是，在36項涉及AI或機器學習的案例中，更只有1項單獨揭露AI本身"
+},
+{
+"url": "https://www.ithome.com.tw/news/181763",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "蘋果裝置憑證漏洞可讓攻擊者冒充用戶，透過AirDrop發動零點擊攻擊",
+"desc": "一週前蘋果發布作業系統更新27.3.1，其中為行動裝置、電腦、穿戴裝置修補了CVE-2026-114015，此為TLS憑證解析造成的弱點，CVSS嚴重程度達到8.1分。近日AI資安公司Calif利用該漏洞發展出零點擊攻擊鏈，攻擊者利用該漏洞冒充受害者的蘋果帳號身分，藉此透過AirDrop向受害者的iPhone傳送惡意PDF檔案，並進一步串連其他漏洞執行零點擊攻擊。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181760",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "ChatGPT現在可在iPhone上開發、預覽App，不需要Xcode",
+"desc": "OpenAI本週（12/29）公布Codex Cloud新功能，讓付費版用戶可以用ChatGPT在iPhone上直接開發iOS App並預覽成果，不需Xcode。不過若想建置、簽署及安裝原生App，暫時還是必須透過Mac電腦的Xcode。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181759",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "川普政府超級智慧工作小組要求聯邦機關運用現行法規因應AI風險",
+"desc": "美國總統川普成立的超級智慧工作小組（Super Intelligence Force，SI Force），近日向聯邦機關首長發布備忘錄，要求各機關運用現行法律及監管權限，處理人工智慧（AI）技術可能引發的風險。白宮於12月22日對外公開這份18頁的文件，主張政府不應以過度繁複的規範阻礙AI發展，但在AI模型及相關應用持續演進之際，各機關仍應積極執行既有消費者保護及其他聯邦法律。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181741",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "美國防部將長鑫儲存移出中國軍事企業名單，聯邦採購限制不受影響",
+"desc": "美國國防部12月28日公開除名公告，決定將中國動態隨機存取記憶體（DRAM）大廠長鑫儲存（CXMT）移出中國軍事企業名單，並保留日後重新列入的權利。美國另有法律限制聯邦政府採購含有長鑫儲存晶片的產品，禁令不受此次除名影響，將於2027年12月23日生效。長鑫儲存是中國營收最高的DRAM製造商，也是中國發展自主AI晶片供應鏈的主要業者之一，逐漸在全球記憶體市場與三星電子、SK海力士及美光競爭。"
+},
+{
+"url": "https://technews.tw/2026/12/30/have-we-reached-the-singularity/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "RSI 加速 AI 進化，奇點是否近在眼前？",
+"desc": "12 月 14 日，特斯拉執行長 Elon Musk 對 X 獎項基金會主席暨執行長 Peter Diaman […]",
+"title_zh": "RSI 加速 AI 進化，奇點是否將近？"
+},
+{
+"url": "https://technews.tw/2026/12/30/math-conjecture-theorem-ai/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "數學猜想證明從「一生一事」變「批量生產」，2027 數學領域如何轉變？",
+"desc": "在 AI 風潮下，數學領域短短 3 年內迎來形式化證明爆發期，從 2023 年 DeepMind 的 FunS […]",
+"title_zh": "AI讓數學證明走向批量產出？"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/30/will-a-global-level-cyber-security-crisis-happen-in-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "人工智慧讓網路攻防更不對稱，2027 會發生資安海嘯嗎？",
+"desc": "微軟近日公布駭客利用人工智慧發動網路攻擊的調查結果，其中一批駭客在 5 天內鎖定全球多家金融機構的 25 個主 […]"
+},
+{
+"url": "https://technews.tw/2026/12/30/frank-wang-slaps-mark-zuckerberg/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "狂言 AI 終將超越人類、狠批自家團隊「一團糟」，Meta 首席 AI 長私下錄音曝光急致歉",
+"desc": "Meta 首席 AI 長汪滔（Alexandr Wang）在今年夏天一場針對矽谷新創創辦人的私人會議中，發表了 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/30/pipc-ai-service-providers-remain-liable-for-data-leaks-even-with-user-approval/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "韓國個資監管機關：使用者同意 AI 代理執行，業者仍須負個資外洩責任",
+"desc": "韓國個人資訊保護委員會（PIPC）28 日公布代理式 AI 個資處理指引，明定 AI 助理執行使用者核准的任務 […]"
+},
+{
+"url": "https://technews.tw/2026/12/30/3d-stacked-dram-accelerates-commercialization/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "3D 堆疊 DRAM 加速商用化，三星、SK 海力士搶攻 AI 記憶體新戰場",
+"desc": "記憶體半導體產業的競爭正從高頻寬記憶體（HBM），進一步延伸至 3D 堆疊 DRAM。繼三星電子與美光（Mic […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/30/michael-burry-warns-a-2027-ai-spending-peak-could-bring-years-of-pain/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "貝瑞：AI 泡沫破了但美股仍可能創高伺機空輝達",
+"desc": "電影〈大賣空〉（The Big Short）主角原型麥可貝瑞（Michael Burry）認為，AI 泡沫雖已 […]"
+},
+{
+"url": "https://technews.tw/2026/12/30/jensen-huang-controversy-nvidia-ai-market-grip-loosening/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "黃仁勳風波未平，路透：輝達對 AI 市場掌控力鬆動",
+"desc": "輝達執行長黃仁勳請辭又回任一個月後，在華府面臨的政治麻煩日增，公司也遭逢部分大客戶與日俱增的競爭。業界人士透露 […]"
+},
+{
+"url": "https://technews.tw/2026/12/30/democrats-strict-ai-regulation-musk-tech-ceos-congress-testimony/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "民主黨擬嚴管 AI 馬斯克等五巨頭將赴國會作證",
+"desc": "美國民主黨明年 1 月掌控國會兩院後，將率先針對人工智慧（AI）產業開刀。馬斯克（Elon Musk）、奧特曼 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/30/google-s-standalone-cloud-test-environment-hosting-gemini-models-hit-by-cyber-intrusion/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "Google 測試環境被入侵，Gemini 4 Hydrogen、Carbon 程式碼副本遭竊",
+"desc": "Google 29 日證實，聖誕節期間其 Gemini 模型的獨立雲端測試環境遭遇網路入侵的事件，母公司 Al […]"
+},
+{
+"url": "https://technews.tw/2026/12/30/ai-voice-model-single-qr-code/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-30",
+"title": "把 8979 參數語音 AI 塞進 1 張 QR Code，尼泊爾團隊實現免下載掃碼發聲",
+"desc": "尼泊爾小型 AI 團隊 Ampixa Labs 宣布，已將一套完整的文字轉語音（TTS）模型放入單一 QR C […]"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-30",
+"title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+"desc": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities a",
+"title_zh": "Meta AI主管稱人類愚蠢，預言人類將不必工作"
+},
 {
 "url": "https://www.ithome.com.tw/news/181737",
 "source": "iThome",
@@ -166,6 +347,40 @@
 "date": "2026-12-29",
 "title": "MiniMax 攜中國四家晶片設計軟體業者，強化 AI 驅動 EDA 工具",
 "desc": "中國 AI 開發商上海稀宇（MiniMax）與四間國內主要晶片設計軟體業者合作，將旗下 AI 模型技術應用於提 […]"
+},
+{
+"url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-29",
+"title": "PlayStation has been training AI on your personal data for months",
+"desc": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. Accordi",
+"title_zh": "PlayStation 數月來用玩家個資訓練 AI"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-29",
+"title": "Claude’s office suite is a logical step toward workplace slopification",
+"desc": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongs",
+"title_zh": "Claude 推辦公套件，職場恐更「灌水」"
+},
+{
+"url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-29",
+"title": "A guide to Congress’ big plans for Big Tech",
+"desc": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messagi"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-29",
+"title": "Anthropic removes Claude feature that silently scanned your devices",
+"desc": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature a"
 },
 {
 "url": "https://www.ithome.com.tw/news/181688",
@@ -5872,30 +6087,6 @@
 "date": "2026-09-01",
 "title": "How law firm Gilbert + Tobin governs and scales AI with OpenAI",
 "desc": "See how Gilbert + Tobin combines CEO-led commitment, rigorous governance, and human accountability to scale ChatGPT Enterprise and Codex across the firm."
-},
-{
-"url": "https://openai.com/index/supporting-california-bill-advance-ai-youth-safety",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-31",
-"title": "OpenAI supports California’s bill to advance youth AI safety",
-"desc": "OpenAI supports California SB 1119, advancing strong, age-appropriate AI safeguards for teens while preserving opportunities to learn, create, and explore."
-},
-{
-"url": "https://openai.com/index/polimill",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-31",
-"title": "Polimill builds Japan's next-generation public AI infrastructure",
-"desc": "Polimill uses OpenAI GPT models and Codex to help municipalities search and use administrative knowledge while accelerating development."
-},
-{
-"url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-08-31",
-"title": "A milestone in expanding access to AI",
-"desc": "ChatGPT Ads reaches $1 billion in annualized revenue run rate and expands globally, supporting broader access to AI through free and affordable options."
 }
 ]
 }

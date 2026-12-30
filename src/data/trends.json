@@ -1,10 +1,9 @@
 {
- "updated": "2026-12-29T12:33+08:00",
- "news_total": 720,
- "news_tagged": 618,
+ "updated": "2026-12-30T11:14+08:00",
+ "news_total": 743,
+ "news_tagged": 638,
  "trend": {
   "dates": [
-   "2026-11-30",
    "2026-12-01",
    "2026-12-02",
    "2026-12-03",
@@ -33,15 +32,15 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
-  "data_since": "2026-08-31",
+  "data_since": "2026-09-01",
   "series": [
    {
     "keyword": "AI 代理",
     "category": "技術",
     "counts": [
-     1,
      0,
      1,
      0,
@@ -70,15 +69,15 @@
      4,
      0,
      3,
-     1
+     1,
+     2
     ],
-    "total": 78
+    "total": 79
    },
    {
     "keyword": "資安",
     "category": "議題",
     "counts": [
-     1,
      0,
      2,
      1,
@@ -107,9 +106,10 @@
      5,
      1,
      7,
-     2
+     2,
+     4
     ],
-    "total": 71
+    "total": 74
    },
    {
     "keyword": "晶片",
@@ -131,7 +131,6 @@
      0,
      0,
      0,
-     0,
      6,
      8,
      5,
@@ -144,15 +143,15 @@
      0,
      1,
      3,
-     7
+     7,
+     2
     ],
-    "total": 68
+    "total": 70
    },
    {
     "keyword": "OpenAI",
     "category": "公司",
     "counts": [
-     2,
      0,
      4,
      2,
@@ -181,15 +180,15 @@
      0,
      0,
      1,
-     0
+     0,
+     1
     ],
-    "total": 64
+    "total": 63
    },
    {
     "keyword": "程式開發",
     "category": "技術",
     "counts": [
-     0,
      0,
      1,
      0,
@@ -218,15 +217,15 @@
      3,
      0,
      1,
-     2
+     2,
+     5
     ],
-    "total": 57
+    "total": 62
    },
    {
     "keyword": "Anthropic",
     "category": "公司",
     "counts": [
-     0,
      0,
      1,
      0,
@@ -255,41 +254,47 @@
      1,
      0,
      2,
-     4
+     5,
+     0
     ],
-    "total": 40
+    "total": 41
    }
   ],
   "ranking": [
    {
     "keyword": "AI 代理",
     "category": "技術",
-    "total": 78
+    "total": 79
    },
    {
     "keyword": "資安",
     "category": "議題",
-    "total": 71
+    "total": 74
    },
    {
     "keyword": "晶片",
     "category": "技術",
-    "total": 68
+    "total": 70
    },
    {
     "keyword": "OpenAI",
     "category": "公司",
-    "total": 64
+    "total": 63
    },
    {
     "keyword": "程式開發",
     "category": "技術",
-    "total": 57
+    "total": 62
    },
    {
     "keyword": "Anthropic",
     "category": "公司",
-    "total": 40
+    "total": 41
+   },
+   {
+    "keyword": "輝達",
+    "category": "公司",
+    "total": 36
    },
    {
     "keyword": "資料中心",
@@ -297,44 +302,39 @@
     "total": 36
    },
    {
-    "keyword": "輝達",
-    "category": "公司",
-    "total": 34
-   },
-   {
     "keyword": "工作",
     "category": "議題",
-    "total": 33
-   },
-   {
-    "keyword": "投資財報",
-    "category": "議題",
-    "total": 27
+    "total": 36
    },
    {
     "keyword": "監管",
     "category": "議題",
-    "total": 27
+    "total": 31
    },
    {
     "keyword": "Google",
     "category": "公司",
-    "total": 26
+    "total": 29
+   },
+   {
+    "keyword": "投資財報",
+    "category": "議題",
+    "total": 28
+   },
+   {
+    "keyword": "Claude",
+    "category": "產品",
+    "total": 27
+   },
+   {
+    "keyword": "ChatGPT",
+    "category": "產品",
+    "total": 25
    },
    {
     "keyword": "搜尋",
     "category": "技術",
     "total": 25
-   },
-   {
-    "keyword": "Claude",
-    "category": "產品",
-    "total": 25
-   },
-   {
-    "keyword": "ChatGPT",
-    "category": "產品",
-    "total": 24
    }
   ]
  },
@@ -343,65 +343,65 @@
    {
     "id": "OpenAI",
     "category": "公司",
-    "count": 192,
+    "count": 191,
     "community": 0,
-    "degree": 240,
-    "x": -0.101,
-    "y": 0.113
+    "degree": 236,
+    "x": -0.239,
+    "y": 0.117
    },
    {
     "id": "AI 代理",
     "category": "技術",
-    "count": 120,
+    "count": 122,
     "community": 1,
-    "degree": 185,
-    "x": -0.044,
-    "y": -0.193
+    "degree": 188,
+    "x": -0.065,
+    "y": -0.132
    },
    {
     "id": "程式開發",
     "category": "技術",
-    "count": 117,
+    "count": 121,
     "community": 0,
-    "degree": 203,
-    "x": 0.147,
-    "y": -0.316
+    "degree": 211,
+    "x": 0.235,
+    "y": -0.229
    },
    {
     "id": "資安",
     "category": "議題",
-    "count": 107,
+    "count": 111,
     "community": 1,
-    "degree": 138,
-    "x": 0.244,
-    "y": 0.068
+    "degree": 145,
+    "x": 0.22,
+    "y": 0.044
    },
    {
     "id": "ChatGPT",
     "category": "產品",
     "count": 87,
     "community": 0,
-    "degree": 121,
-    "x": -0.523,
-    "y": 0.108
+    "degree": 120,
+    "x": -0.583,
+    "y": 0.187
    },
    {
     "id": "晶片",
     "category": "技術",
-    "count": 69,
+    "count": 71,
     "community": 2,
-    "degree": 70,
-    "x": -0.034,
-    "y": 0.898
+    "degree": 71,
+    "x": -0.088,
+    "y": 0.922
    },
    {
     "id": "搜尋",
     "category": "技術",
-    "count": 66,
+    "count": 65,
     "community": 0,
-    "degree": 113,
-    "x": -0.354,
-    "y": -0.178
+    "degree": 108,
+    "x": -0.408,
+    "y": -0.19
    },
    {
     "id": "投資財報",
@@ -409,8 +409,8 @@
     "count": 52,
     "community": 0,
     "degree": 78,
-    "x": -0.279,
-    "y": 0.478
+    "x": -0.194,
+    "y": 0.567
    },
    {
     "id": "資料中心",
@@ -418,80 +418,89 @@
     "count": 50,
     "community": 2,
     "degree": 65,
-    "x": -0.034,
-    "y": 0.453
+    "x": 0.115,
+    "y": 0.585
    },
    {
     "id": "工作",
     "category": "議題",
-    "count": 43,
+    "count": 46,
     "community": 1,
-    "degree": 67,
-    "x": 0.195,
-    "y": 0.309
+    "degree": 72,
+    "x": 0.078,
+    "y": 0.306
    },
    {
     "id": "Anthropic",
     "category": "公司",
-    "count": 40,
+    "count": 41,
     "community": 3,
-    "degree": 66,
-    "x": 0.003,
-    "y": -0.581
+    "degree": 69,
+    "x": 0.061,
+    "y": -0.517
    },
    {
     "id": "輝達",
     "category": "公司",
-    "count": 34,
+    "count": 36,
     "community": 2,
     "degree": 38,
-    "x": 0.402,
+    "x": 0.409,
     "y": 1.0
-   },
-   {
-    "id": "Gemini",
-    "category": "產品",
-    "count": 33,
-    "community": 3,
-    "degree": 31,
-    "x": 0.358,
-    "y": -0.55
    },
    {
     "id": "Google",
     "category": "公司",
-    "count": 32,
-    "community": 3,
-    "degree": 51,
-    "x": 0.459,
-    "y": 0.053
+    "count": 35,
+    "community": 4,
+    "degree": 53,
+    "x": -0.121,
+    "y": 0.317
    },
    {
     "id": "監管",
     "category": "議題",
-    "count": 30,
+    "count": 34,
     "community": 2,
-    "degree": 42,
-    "x": 0.28,
-    "y": 0.629
+    "degree": 44,
+    "x": -0.57,
+    "y": 0.499
+   },
+   {
+    "id": "Gemini",
+    "category": "產品",
+    "count": 34,
+    "community": 4,
+    "degree": 33,
+    "x": 0.626,
+    "y": 0.018
    },
    {
     "id": "Claude",
     "category": "產品",
-    "count": 25,
+    "count": 27,
     "community": 3,
-    "degree": 44,
-    "x": -0.526,
-    "y": -0.801
+    "degree": 45,
+    "x": -0.354,
+    "y": -0.872
    },
    {
     "id": "語音",
     "category": "技術",
-    "count": 19,
+    "count": 20,
     "community": 0,
-    "degree": 37,
-    "x": 0.557,
-    "y": 0.345
+    "degree": 38,
+    "x": 0.499,
+    "y": 0.484
+   },
+   {
+    "id": "Meta",
+    "category": "公司",
+    "count": 17,
+    "community": 1,
+    "degree": 24,
+    "x": 0.511,
+    "y": -0.145
    },
    {
     "id": "機器人",
@@ -499,35 +508,35 @@
     "count": 16,
     "community": 3,
     "degree": 15,
-    "x": -0.167,
-    "y": -1.0
-   },
-   {
-    "id": "Meta",
-    "category": "公司",
-    "count": 15,
-    "community": 1,
-    "degree": 23,
-    "x": 0.777,
-    "y": -0.127
-   },
-   {
-    "id": "微軟",
-    "category": "公司",
-    "count": 13,
-    "community": 1,
-    "degree": 14,
-    "x": 0.794,
-    "y": -0.726
+    "x": 0.128,
+    "y": -0.906
    },
    {
     "id": "能源",
     "category": "議題",
-    "count": 13,
+    "count": 14,
     "community": 2,
     "degree": 10,
     "x": 1.0,
-    "y": 0.295
+    "y": 0.527
+   },
+   {
+    "id": "微軟",
+    "category": "公司",
+    "count": 14,
+    "community": 1,
+    "degree": 15,
+    "x": -0.795,
+    "y": -0.651
+   },
+   {
+    "id": "版權授權",
+    "category": "議題",
+    "count": 13,
+    "community": 1,
+    "degree": 10,
+    "x": 0.678,
+    "y": -0.514
    },
    {
     "id": "亞馬遜",
@@ -535,26 +544,26 @@
     "count": 13,
     "community": 1,
     "degree": 25,
-    "x": 0.605,
-    "y": -0.314
+    "x": -0.607,
+    "y": -0.216
    },
    {
     "id": "教育",
     "category": "議題",
     "count": 13,
-    "community": 0,
-    "degree": 19,
-    "x": -0.459,
-    "y": 0.723
+    "community": 4,
+    "degree": 17,
+    "x": -1.0,
+    "y": 0.254
    },
    {
-    "id": "版權授權",
-    "category": "議題",
-    "count": 12,
+    "id": "開源",
+    "category": "技術",
+    "count": 11,
     "community": 1,
-    "degree": 6,
-    "x": -0.754,
-    "y": 0.463
+    "degree": 17,
+    "x": 0.89,
+    "y": -0.35
    },
    {
     "id": "醫療",
@@ -562,8 +571,8 @@
     "count": 10,
     "community": 2,
     "degree": 12,
-    "x": -0.859,
-    "y": -0.218
+    "x": -0.715,
+    "y": 0.719
    },
    {
     "id": "語言模型",
@@ -571,29 +580,120 @@
     "count": 10,
     "community": 3,
     "degree": 13,
-    "x": -0.575,
-    "y": -0.454
+    "x": -0.453,
+    "y": -0.554
    },
    {
-    "id": "開源",
-    "category": "技術",
-    "count": 9,
-    "community": 1,
-    "degree": 13,
-    "x": 0.339,
-    "y": -0.976
-   },
-   {
-    "id": "兒童",
+    "id": "隱私",
     "category": "議題",
     "count": 8,
-    "community": 0,
-    "degree": 11,
-    "x": -1.0,
-    "y": 0.289
+    "community": 3,
+    "degree": 4,
+    "x": 0.581,
+    "y": -1.0
    }
   ],
   "edges": [
+   {
+    "source": "AI 代理",
+    "target": "資安",
+    "weight": 29
+   },
+   {
+    "source": "AI 代理",
+    "target": "開源",
+    "weight": 3
+   },
+   {
+    "source": "資安",
+    "target": "開源",
+    "weight": 7
+   },
+   {
+    "source": "程式開發",
+    "target": "工作",
+    "weight": 12
+   },
+   {
+    "source": "程式開發",
+    "target": "版權授權",
+    "weight": 2
+   },
+   {
+    "source": "工作",
+    "target": "版權授權",
+    "weight": 2
+   },
+   {
+    "source": "程式開發",
+    "target": "資安",
+    "weight": 21
+   },
+   {
+    "source": "程式開發",
+    "target": "開源",
+    "weight": 5
+   },
+   {
+    "source": "OpenAI",
+    "target": "程式開發",
+    "weight": 36
+   },
+   {
+    "source": "OpenAI",
+    "target": "ChatGPT",
+    "weight": 39
+   },
+   {
+    "source": "程式開發",
+    "target": "ChatGPT",
+    "weight": 29
+   },
+   {
+    "source": "工作",
+    "target": "監管",
+    "weight": 3
+   },
+   {
+    "source": "晶片",
+    "target": "投資財報",
+    "weight": 6
+   },
+   {
+    "source": "資安",
+    "target": "微軟",
+    "weight": 8
+   },
+   {
+    "source": "AI 代理",
+    "target": "監管",
+    "weight": 4
+   },
+   {
+    "source": "程式開發",
+    "target": "Google",
+    "weight": 4
+   },
+   {
+    "source": "程式開發",
+    "target": "Gemini",
+    "weight": 4
+   },
+   {
+    "source": "Google",
+    "target": "Gemini",
+    "weight": 12
+   },
+   {
+    "source": "程式開發",
+    "target": "語音",
+    "weight": 6
+   },
+   {
+    "source": "工作",
+    "target": "Meta",
+    "weight": 5
+   },
    {
     "source": "程式開發",
     "target": "Anthropic",
@@ -605,14 +705,9 @@
     "weight": 11
    },
    {
-    "source": "程式開發",
-    "target": "開源",
-    "weight": 4
-   },
-   {
     "source": "Anthropic",
     "target": "Claude",
-    "weight": 20
+    "weight": 21
    },
    {
     "source": "Anthropic",
@@ -620,14 +715,9 @@
     "weight": 2
    },
    {
-    "source": "AI 代理",
-    "target": "資安",
-    "weight": 28
-   },
-   {
-    "source": "Gemini",
-    "target": "Google",
-    "weight": 11
+    "source": "Anthropic",
+    "target": "隱私",
+    "weight": 2
    },
    {
     "source": "晶片",
@@ -650,24 +740,19 @@
     "weight": 13
    },
    {
-    "source": "晶片",
-    "target": "投資財報",
-    "weight": 5
-   },
-   {
     "source": "OpenAI",
     "target": "Anthropic",
     "weight": 6
    },
    {
     "source": "OpenAI",
-    "target": "Gemini",
-    "weight": 2
+    "target": "Google",
+    "weight": 5
    },
    {
     "source": "OpenAI",
-    "target": "Google",
-    "weight": 5
+    "target": "Gemini",
+    "weight": 2
    },
    {
     "source": "Anthropic",
@@ -735,29 +820,9 @@
     "weight": 5
    },
    {
-    "source": "AI 代理",
-    "target": "開源",
-    "weight": 2
-   },
-   {
     "source": "資安",
     "target": "Google",
     "weight": 3
-   },
-   {
-    "source": "資安",
-    "target": "開源",
-    "weight": 5
-   },
-   {
-    "source": "資安",
-    "target": "微軟",
-    "weight": 7
-   },
-   {
-    "source": "程式開發",
-    "target": "資安",
-    "weight": 20
    },
    {
     "source": "程式開發",
@@ -781,28 +846,8 @@
    },
    {
     "source": "OpenAI",
-    "target": "程式開發",
-    "weight": 36
-   },
-   {
-    "source": "OpenAI",
-    "target": "ChatGPT",
-    "weight": 38
-   },
-   {
-    "source": "OpenAI",
     "target": "語音",
     "weight": 9
-   },
-   {
-    "source": "程式開發",
-    "target": "ChatGPT",
-    "weight": 28
-   },
-   {
-    "source": "程式開發",
-    "target": "語音",
-    "weight": 5
    },
    {
     "source": "ChatGPT",
@@ -850,11 +895,6 @@
     "weight": 3
    },
    {
-    "source": "程式開發",
-    "target": "工作",
-    "weight": 11
-   },
-   {
     "source": "AI 代理",
     "target": "版權授權",
     "weight": 4
@@ -868,6 +908,11 @@
     "source": "投資財報",
     "target": "資料中心",
     "weight": 6
+   },
+   {
+    "source": "資安",
+    "target": "隱私",
+    "weight": 2
    },
    {
     "source": "晶片",
@@ -900,14 +945,14 @@
     "weight": 3
    },
    {
-    "source": "Gemini",
-    "target": "語音",
-    "weight": 4
-   },
-   {
     "source": "Google",
     "target": "語音",
     "weight": 2
+   },
+   {
+    "source": "Gemini",
+    "target": "語音",
+    "weight": 4
    },
    {
     "source": "AI 代理",
@@ -928,16 +973,6 @@
     "source": "搜尋",
     "target": "Anthropic",
     "weight": 3
-   },
-   {
-    "source": "工作",
-    "target": "監管",
-    "weight": 2
-   },
-   {
-    "source": "工作",
-    "target": "Meta",
-    "weight": 4
    },
    {
     "source": "工作",
@@ -978,11 +1013,6 @@
     "source": "投資財報",
     "target": "監管",
     "weight": 2
-   },
-   {
-    "source": "程式開發",
-    "target": "Google",
-    "weight": 3
    },
    {
     "source": "AI 代理",
@@ -1037,7 +1067,7 @@
    {
     "source": "程式開發",
     "target": "搜尋",
-    "weight": 15
+    "weight": 14
    },
    {
     "source": "搜尋",
@@ -1060,11 +1090,6 @@
     "weight": 3
    },
    {
-    "source": "程式開發",
-    "target": "Gemini",
-    "weight": 3
-   },
-   {
     "source": "工作",
     "target": "Gemini",
     "weight": 2
@@ -1080,11 +1105,6 @@
     "weight": 2
    },
    {
-    "source": "AI 代理",
-    "target": "監管",
-    "weight": 3
-   },
-   {
     "source": "工作",
     "target": "教育",
     "weight": 2
@@ -1092,7 +1112,7 @@
    {
     "source": "OpenAI",
     "target": "搜尋",
-    "weight": 27
+    "weight": 26
    },
    {
     "source": "OpenAI",
@@ -1136,28 +1156,18 @@
    },
    {
     "source": "搜尋",
-    "target": "Gemini",
-    "weight": 2
-   },
-   {
-    "source": "搜尋",
     "target": "監管",
     "weight": 4
    },
    {
     "source": "搜尋",
-    "target": "教育",
-    "weight": 4
+    "target": "Gemini",
+    "weight": 2
    },
    {
     "source": "搜尋",
-    "target": "兒童",
-    "weight": 3
-   },
-   {
-    "source": "Gemini",
-    "target": "機器人",
-    "weight": 3
+    "target": "教育",
+    "weight": 4
    },
    {
     "source": "Google",
@@ -1175,9 +1185,9 @@
     "weight": 3
    },
    {
-    "source": "教育",
-    "target": "兒童",
-    "weight": 2
+    "source": "Gemini",
+    "target": "機器人",
+    "weight": 3
    },
    {
     "source": "資安",
@@ -1227,7 +1237,7 @@
    {
     "source": "ChatGPT",
     "target": "投資財報",
-    "weight": 8
+    "weight": 7
    },
    {
     "source": "搜尋",
@@ -1246,11 +1256,6 @@
    },
    {
     "source": "OpenAI",
-    "target": "兒童",
-    "weight": 4
-   },
-   {
-    "source": "OpenAI",
     "target": "教育",
     "weight": 3
    },
@@ -1263,11 +1268,6 @@
     "source": "ChatGPT",
     "target": "工作",
     "weight": 3
-   },
-   {
-    "source": "ChatGPT",
-    "target": "兒童",
-    "weight": 2
    },
    {
     "source": "搜尋",
@@ -1275,6 +1275,6 @@
     "weight": 2
    }
   ],
-  "communities": 4
+  "communities": 5
  }
 }
