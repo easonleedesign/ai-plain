@@ -1,6 +1,237 @@
 {
-"updated": "2026-12-30T11:13+08:00",
+"updated": "2026-12-31T11:23+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181824",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "韓國金管會計畫分三階段實測AI代理金融交易，要求付款需本人逐筆核准",
+"desc": "韓國金管會於2026年12月30日公布2027年將透過監理沙盒分階段實測金融AI代理，先從本人帳戶間轉帳、變更繳款日與限額內的一般商業付款開始。韓國金融結算院也正在研擬韓國金融業共通的AI代理支付協定。韓國金管會嚴格要求，即使民眾授權AI代理代辦交易，每一筆付款都須經過本人確認。",
+"title_zh": "韓國將分階段測試AI代理金融交易"
+},
+{
+"url": "https://www.ithome.com.tw/news/181816",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "美國保險比價平臺支援MCP，AI代理可取得多家車險核實後的保費",
+"desc": "美國保險比價平臺業者Jerry近日宣布支援MCP，開放個人AI代理代為提交投保資料，只需填寫一次資料，就能取得不同保險公司的汽車保險報價。這項服務不只讓AI代理取得初步估算的價格，還可以獲得保險公司核實資料後的保費，最後購買保單及付款仍須由消費者本人完成。 Jerry表示，AI代理代辦車險比價常見兩種做法，一是AI代理到比價網站取得初步估價，但實際投保時的保費可能有所不同；另一種是AI代理逐一到各",
+"title_zh": "美國車險比價平台支援MCP，AI代理可取得核實保費"
+},
+{
+"url": "https://www.ithome.com.tw/news/181812",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "微軟分析2027年AI資安趨勢，AI代理安全控管、網路犯罪自動化與AI輔助犯罪調查成焦點",
+"desc": "隨著AI代理逐漸深入企業營運流程，其身分、存取權限及操作行為也成為企業須關注的資安議題。微軟近期分析2027年AI發展趨勢，在資安方面，特別關注AI代理的安全管理、犯罪分子利用AI將詐騙作業自動化的情況，以及AI在網路犯罪調查方面的應用。 AI代理需要存取企業資料、應用程式、工具及其他AI代理才能執行任務，但這些存取權限也使其成為企業內部新的資安風險來源。即使AI代理起初能正常執行任務，也可能因輸",
+"title_zh": "微軟點出2027年AI資安三大焦點"
+},
+{
+"url": "https://www.ithome.com.tw/news/181789",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Proofpoint完成63億美元併購Varonis，擴大企業資料與AI代理安全布局",
+"desc": "資安業者Proofpoint已完成對資料安全業者Varonis的併購，交易金額約63億美元，比原定的2027年上半年提前交割。Varonis已成為Proofpoint全資子公司，其股票也已停止在那斯達克市場交易。",
+"title_zh": "Proofpoint完成63億美元併購Varonis"
+},
+{
+"url": "https://www.ithome.com.tw/news/181772",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "分析2027年資安發展趨勢，Forcepoint點出AI代理治理缺口、軟體供應鏈攻擊與雲端服務集中化風險",
+"desc": "資安業者Forcepoint公布2027年四大資安趨勢預測，從AI代理管理、軟體供應鏈安全、法規遵循及雲端資安架構等面向，分析企業導入AI及雲端服務後，既有管理制度、存取權限及資安防護機制所面臨的挑戰。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181811",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Meta與AMD改良PyTorch梯度運算，部分模型單步訓練時間縮短近一成",
+"desc": "Meta與AMD開發團隊12月29日公布開源深度學習框架PyTorch在AMD GPU上的效能最佳化成果，改良推薦模型訓練時加總梯度的演算法，減少GPU大量執行緒爭相寫入同一記憶體位置的情形。Meta在實際運作的部分模型上測試，結果顯示，每個訓練步驟所需的時間縮短5%至8%。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181808",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "OpenCode強化AI代理自動化能力，開放腳本直接呼叫內部API",
+"desc": "開源AI程式開發工具OpenCode於12月29日發布2.7.0版，AI代理可透過腳本直接呼叫OpenCode內部API，管理工作階段與背景作業，開發人員也可個別設定各項操作的存取權限。新版還調整子代理回報工作結果的時機，預設須等背景作業完成後才回報。 OpenCode內建程式碼模式（Code Mode），AI代理可自行撰寫及執行腳本，將原本須分別呼叫多項工具才能完成的工作，整合在一段程式碼中執行"
+},
+{
+"url": "https://www.ithome.com.tw/news/181805",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "【資安日報】12月30日，MyData近46萬戶戶籍資料疑外洩，多次資安檢測未能發現弱點，數發部將強化API安全",
+"desc": "本日新聞焦點 ● MyData近46萬戶戶籍資料疑外洩，數發部將強化API安全 ● 駭客竊走Google Gemini 4 Hydrogen、Carbon部分版本程式碼 ● Vim修補終端機版高風險漏洞，開啟特製文字檔就可能執行系統命令"
+},
+{
+"url": "https://www.ithome.com.tw/news/181797",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "美國國會推動強制性AI監管，5大科技業執行長明年2月將赴眾院作證",
+"desc": "美國眾議院能源暨商務委員會準主席Frank Pallone周二（12/29）宣布，明年2月9日將舉行AI聽證會，OpenAI、Anthropic、Google、Meta及SpaceX等5家科技業者的執行長將出席作證。民主黨已將制定具有法律約束力的AI監管規範，列為新一屆國會的優先立法事項。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181798",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Anthropic證實行動版Claude亦涉及裝置掃描測試，將移除程式碼及刪除資料",
+"desc": "Anthropic周二（12/29）進一步說明了近日引發隱私爭議的Claude Desktop裝置掃描事件，證實iOS及Android版Claude亦涉及類似測試，目前已全面停止相關測試，並著手刪除已蒐集的資料，以及透過軟體更新移除相關程式碼。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181796",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "AI代理人發現glibc潛藏26年的漏洞，可免密碼取得Linux最高權限",
+"desc": "美國AI資安新創Wakefield周二（12/29）揭露，旗下AI代理人發現了Linux廣泛採用的GNU C標準函式庫（glibc）存在一個可追溯至26年前的安全漏洞，允許本機低權限使用者無須輸入密碼即可取得root最高權限，影響多個主流Linux發行版。 glibc為Linux系統的核心函式庫之一，提供記憶體管理、檔案存取、網路通訊、字元編碼轉換及多語言支援等基本功能，為Debian、Ubunt"
+},
+{
+"url": "https://www.ithome.com.tw/news/181793",
+"source": "iThome",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "駭客從測試環境竊走Google Gemini 4 Hydrogen、Carbon部分版本的程式碼",
+"desc": "12月29日Google公告其雲端測試環境在聖誕假期遭到駭客入侵，關於Gemini 4 Hydrogen和Carbon這兩款已廣泛開放使用的AI模型，有部分版本程式碼遭竊。"
+},
+{
+"url": "https://technews.tw/2026/12/31/epic-ceo-doesnt-think-low-quality-vibe-coded-games-will-become-the-standard/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Epic 執行長：低品質 AI 遊戲難留住玩家，善用 AI 做出好遊戲的開發者將勝出",
+"desc": "Epic Games 執行長蒂姆·斯維尼（Tim Sweeney）表示，AI 造成大量低品質遊戲雖然會塞滿商店 […]",
+"title_zh": "Epic 執行長：善用 AI 做好遊戲者將勝出"
+},
+{
+"url": "https://technews.tw/2026/12/31/a-microsoft-developer-says-engineering-skills-are-largely-useless-now/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "微軟開發者推廣人員撰文「我受夠軟體了」，稱工程技能如今大致無用",
+"desc": "微軟首席開發者推廣人員 Burke Holland 在部落格發文，認為 AI 讓軟體開發變成提示詞，自己不再驚 […]",
+"title_zh": "微軟開發者推廣人稱工程技能大致無用"
+},
+{
+"url": "https://technews.tw/2026/12/31/robots-enter-factories-south-koreas-manufacturing-sector-seeks-a-path-for-human-machine-coexistence/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "機器人搶飯碗，韓國工會為勞工爭取共存權",
+"desc": "當 AI 與人型機器人逐步進入工廠，如何保障人類員工的工作權，已成為韓國製造業勞資談判的核心議題。現代汽車已與 […]",
+"title_zh": "機器人搶工作，韓國工會爭取勞工共存權"
+},
+{
+"url": "https://technews.tw/2026/12/31/ios-28-three-new-features/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "iOS 28 三大傳聞搶先看：多工與通知中心大改版、Siri 升級 AI 代理",
+"desc": "蘋果（Apple）下一代行動作業系統 iOS 28 預計 2027 年 6 月初在全球開發者大會（WWDC）發 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/jensen-huang-singapore-megaspeed-820m-deal-bypasses-us-chip-ban/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "紐時：黃仁勳協助星企 Megaspeed 拓展中國 AI 業務，一場晚宴牽出 8.2 億美元交易",
+"desc": "《紐約時報》（The New York Times）於 2026 年 12 月 29 日發布調查報導。報導引述 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Palantir 深化與美軍合作 Maven 營收估倍增",
+"desc": "AI 數據分析軟體商 Palantir 持續深化與美軍合作，為美國國防部開發的 AI 戰場管理系統 Maven […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/31/what-we-know-about-the-hack-that-hit-googles-ai-models/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Anthropic 傳成功擋駭 Google 模型權重是否遭竊成謎",
+"desc": "AI 新創商 Anthropic 傳出偵測並成功阻止與 Google 週二（29 日）披露的資安事件類似的系統 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/31/samsung-shares-post-worst-quarter-in-26-years-as-ai-doubts-grow/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "AI 前景疑慮升高獲利蒙陰影，三星股價創 26 年來最大單季跌幅",
+"desc": "隨著市場對人工智慧（AI）前景的疑慮升高，記憶體晶片獲利前景蒙上陰影，三星電子股價本季跌幅達 34%，寫下 2 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/nrg-energy-plans-3-2-billion-gas-plant-for-hyperscaler-data-center/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "搶攻 AI 用電商機 NRG 砸 32 億美元德州蓋電廠",
+"desc": "美國電力大廠 NRG Energy 搶攻人工智慧（AI）資料中心用電商機，與某家 AI 雲端運算巨頭簽訂 15 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/ais-impact-on-jobs-is-becoming-clearer/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "AI 衝擊新人就業與薪資，企業轉向爭取資深人才",
+"desc": "生成式 AI 對就業市場的影響，已逐漸可從數據看出。近期多項研究顯示，AI 尚未引發大規模失業，但企業縮減新人 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/what-smart-people-are-saying-about-the-viral-essay-predicting-the-end-of-software-as-we-know-it/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "科技人共鳴：「軟體工程時代終結」！building in public 已走入歷史",
+"desc": "當 AI 開始會撰寫程式時，就有人預測：「程式開發人員可能要失業了。」如今，隨著 AI 逐漸成為更多人依賴的強 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/japans-rapidus-taps-nvidia-to-speed-up-chipmaking/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "Rapidus 攜手 NVIDIA 布局 AI 晶圓廠，日本半導體復興尋求新突破",
+"desc": "日本半導體國家隊 Rapidus 正加速推動 2 奈米先進製程量產計畫。近期 Rapidus 發表「Rapid […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/31/worried-by-ai-data-collectors-south-korean-publishers-team-up-to-negotiate-book-deals/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "韓國出版業聯手向 AI 議價，台灣呢？",
+"desc": "12 月 14 日，韓國出版業開始試營運AI 訓練資料授權交易平台；一週後，台灣三位資深出版人聯名發聲，憂心無 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/grok-trained-claude-musk-says-data-minimal/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "傳 Grok 利用 Claude 進行訓練，馬斯克稱相關資料微乎其微",
+"desc": "AI 業者之間的競合關係日益複雜。據外電報導，SpaceX 過去一年多曾利用 Anthropic 旗下 AI […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/ai-slop-detection-font/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "免費字型 Slop Sans 即時畫紅線抓「AI 味」，實測準確度卻褒貶不一",
+"desc": "一款名為 Slop Sans 的免費字型近日引發關注，它能在使用者打字時，為帶有 AI 色彩的措辭加上紅色波浪 […]"
+},
+{
+"url": "https://infosecu.technews.tw/2026/12/31/cybersecurity-considerations-for-ai-agent-authorization-products/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "光驗證身分還不夠，a16z 點出企業開放外部 AI 代理的三大授權關卡",
+"desc": "美國創投公司 Andreessen Horowitz（a16z）據報在科技展望中預期，2027 年可望出現能與 […]"
+},
 {
 "url": "https://www.ithome.com.tw/news/181735",
 "source": "iThome",
@@ -181,6 +412,41 @@
 "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
 "desc": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities a",
 "title_zh": "Meta AI主管稱人類愚蠢，預言人類將不必工作"
+},
+{
+"url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-30",
+"title": "Google’s Gemini AI code breach is being investigated by the FBI",
+"desc": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Finan",
+"title_zh": "FBI 調查 Google Gemini 模型程式碼遭竊"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-30",
+"title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+"desc": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support",
+"title_zh": "輝達扶植 AI 新創，如今可能讓它們自生自滅"
+},
+{
+"url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-30",
+"title": "The year AI hacked it all",
+"desc": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to st",
+"title_zh": "AI 資安災難頻傳的一年"
+},
+{
+"url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-30",
+"title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+"desc": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera C"
 },
 {
 "url": "https://www.ithome.com.tw/news/181737",
@@ -6063,30 +6329,6 @@
 "date": "2026-09-02",
 "title": "Introducing agentic video understanding with Gemini",
 "desc": ""
-},
-{
-"url": "https://openai.com/index/path-to-astra",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-09-01",
-"title": "Path to Astra: critical capabilities and frontier safeguards",
-"desc": "Astra is the first OpenAI model to meet the Critical cybersecurity capability threshold under the Preparedness Framework, with stronger safeguards for release."
-},
-{
-"url": "https://openai.com/index/chatgpt-connects-health-records-and-healthcare-sources",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-09-01",
-"title": "Healthcare organizations can now connect EHR and additional industry data to ChatGPT",
-"desc": "ChatGPT can now connect to trusted healthcare data, helping clinicians securely access patient context, medical research, and more."
-},
-{
-"url": "https://openai.com/index/gilbert-tobin",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-09-01",
-"title": "How law firm Gilbert + Tobin governs and scales AI with OpenAI",
-"desc": "See how Gilbert + Tobin combines CEO-led commitment, rigorous governance, and human accountability to scale ChatGPT Enterprise and Codex across the firm."
 }
 ]
 }
