@@ -1,6 +1,131 @@
 {
-"updated": "2026-12-31T11:23+08:00",
+"updated": "2027-01-01T11:29+08:00",
 "items": [
+{
+"url": "https://www.ithome.com.tw/news/181857",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "馬來西亞金融業因應跨年期間資安威脅，至少6家銀行暫停網頁版網銀、多家縮短服務時間，另祭出全國性交易限額",
+"desc": "歲末年終，面對AI自主化攻擊及AI輔助攻擊帶來日益嚴峻的資安威脅，部分國家金融業採取預防性停機措施，不只日本多家銀行宣布暫停網路銀行服務，馬來西亞在全國資安威脅等級調升之際，至少已有馬來亞銀行（Maybank）等6家銀行曾暫停個人網頁版網路銀行服務，包括聯昌銀行（CIMB）在內的多家銀行也採取縮短數位金融服務時間、限制境外存取或調降交易限額等措施，當地金融及支付業者更共同針對特定支付服務實施交易限",
+"title_zh": "馬來西亞多家銀行因應 AI 資安威脅暫停網銀"
+},
+{
+"url": "https://www.ithome.com.tw/news/181856",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "泰國電信業者True自研AI基地臺能源管理系統，低流量時段最高節能85%",
+"desc": "泰國電信業者True日前公布自行開發的AI能源管理系統EnergySense導入成果，透過AI預測行動通訊網路流量，動態控制基地臺無線電設備的供電，其在低流量時段最高可節省85%的電力，高於既有節能系統的約15%。截至今年11月，True已在逾1,000座基地臺安裝這套系統，據該公司公布的數據，每年可節省2.05億泰銖電費，減少約2萬噸二氧化碳排放。 True指出，為維持行動通訊服務，基地臺須24",
+"title_zh": "泰國電信商用 AI 管理基地臺，低流量時省電最高 85%"
+},
+{
+"url": "https://www.ithome.com.tw/news/181854",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "歐盟研究整合雙相浸沒式液冷與熱泵，提高AI資料中心廢熱再利用效率",
+"desc": "隨著AI及高效能運算（HPC）帶動資料中心機櫃功率密度提高，如何改善冷卻效率，以及有效回收及利用IT設備產生的廢熱，已成為資料中心永續發展的重要課題。奧地利科技研究院（AIT）周一（12/28）公布其主導的歐盟研究專案CoolHeatDC技術發展方向，將採用天然冷媒的雙相浸沒式液冷技術與熱泵整合，除了支援更高的機櫃功率密度，也希望提高回收廢熱的溫度，減少後續廢熱升溫所需的能源消耗，以供區域供暖及工",
+"title_zh": "歐盟研究整合液冷與熱泵，提升 AI 資料中心廢熱利用"
+},
+{
+"url": "https://www.ithome.com.tw/news/181849",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "日本政府AI代理人使用次數首度超越一般AI聊天，研議從6大面向強化治理",
+"desc": "日本數位廳上周公布政府共用AI平臺「源內」（GENAI）的最新使用統計，自今年10月20日向各中央政府機關導入AI代理人使用環境以來，AI代理人的使用次數快速成長，12月7日當周首度超越一般對話式AI聊天功能，12月14日當周平均每個工作日的執行次數更達到4.7萬次，高於一般AI聊天的4萬次。日本數位廳認為，政府使用AI正從向AI尋求建議，逐漸轉向由AI代為執行部分行政業務。此外，因應AI代理人的"
+},
+{
+"url": "https://www.ithome.com.tw/news/181787",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "Cyfirma倡議外部威脅態勢管理ETLM作法，結合早期預警與產業專屬欺敵技術",
+"desc": "隨著駭客利用AI加速網路攻擊的各個環節，企業如何將資安防禦的時間點進一步提前，已成為值得關注的課題。總部設於新加坡及日本東京的資安業者Cyfirma，近日在臺說明其外部威脅態勢管理（External Threat Landscape Management，ETLM）作法，並闡述其先發制人式的資安防禦思維。該公司強調從攻擊者的角度審視企業面臨的資安風險，藉由整合多項資安技術，力求在駭客策畫攻擊的階段"
+},
+{
+"url": "https://www.ithome.com.tw/news/181841",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "【資安週報】1228～1231，政府MyData近46萬戶戶籍資料疑外洩，Cloudflare揭12月以來資安事件應變求助量暴增30倍",
+"desc": "2026年歲末，國內外政府及金融業接連傳出重大資安事件，最受國人關切的是政府MyData平臺近46萬戶戶籍資料疑似外洩，數發部研判駭客利用AI工具繞過身分驗證機制，而多次資安檢測未能發現弱點及事後通知方式，均引發外界議論。針對通知機制，數發部原先表示，考量疑似外流資料不包含手機號碼、電子郵件地址等聯絡資訊，以及郵寄通知可能衍生仿冒詐騙風險，因而採取網站查詢而非個別通知當事人的方式，12月31日經行"
+},
+{
+"url": "https://www.ithome.com.tw/news/181845",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "南韓已完成約3千個核心系統資安檢查，明年1月將提前部署自主資安AI模型",
+"desc": "因應AI網路攻擊威脅日益增加，南韓總統府國家安保室周二（12/29）公布資安防禦措施的最新進展，目前已完成金融、電信及公部門約3,000個核心資訊系統的資安檢查，並利用AI檢測及強化電力、水資源、交通等關鍵基礎設施的資安防禦能力。南韓政府也將加速國產資安專用AI模型的開發，追加GPU等運算資源，在原訂2027年7月完成模型開發前，提前於明年1月將階段性版本投入實際應用，以建立可利用AI即時因應網路"
+},
+{
+"url": "https://www.ithome.com.tw/news/181843",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "Google改善Antigravity CLI遠端控制效率，網路壅塞時優先傳送使用者指令",
+"desc": "Google於12月29日及30日接連釋出AI程式開發命令列工具Antigravity CLI 1.6.5及1.6.6版，改善網路壅塞時的遠端操作效率，並修正網路連線中斷後，開發者可能無法繼續接收遠端代理人執行進度的問題。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181838",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "MyData個資外洩將主動寄發紙本通知信，卓榮泰要求全面檢討資安防護",
+"desc": "針對MyData重大資安事件，行政院長卓榮泰今天（12/31）在行政院會要求全面檢討MyData的功能及安全性，並依照《個人資料保護法》規定通知當事人。數發部長林宜敬宣布，接下來將與內政部合作，主動寄發紙本通知信給所有疑似個資遭外洩的當事人，但對於外界關心的損害賠償問題，林宜敬並未當場承諾賠償，而是強調公務機關負損害賠償責任的前提是違反個資法。此外，林宜敬也揭露，數發部今年11月曾自行利用一套美系"
+},
+{
+"url": "https://www.ithome.com.tw/news/181839",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "【資安日報】12月31日，Apache軟體基金會遭駭，Syncope展示環境成入侵破口，備份與憑證遭存取",
+"desc": "本日新聞焦點 ● Apache軟體基金會遭駭，Syncope展示環境成入侵破口 ● 日本數位廳電子申請系統、檔案共享系統接連被駭，大量個資恐外洩 ● 美政府首度點名受AI威脅的密碼演算法，籲加速移轉至後量子密碼學"
+},
+{
+"url": "https://www.ithome.com.tw/news/181836",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "傳Anthropic阻止駭客竊取Claude程式碼、敏感資料的行動",
+"desc": "路透社引述消息人士報導，Anthropic近日偵測並阻止企圖竊取Claude模型資料的行動，未發現任何資料外洩。"
+},
+{
+"url": "https://www.ithome.com.tw/news/181835",
+"source": "iThome",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "美國政府首度點名受AI威脅的密碼演算法，呼籲加速移轉至後量子密碼學",
+"desc": "美國政府周三（12/30）發布聯合聲明，首度具體點名4類因超級智慧（Superintelligence，SI）研究進展而面臨安全風險的密碼學技術，呼籲各界加速移轉至後量子密碼學（Post-Quantum Cryptography，PQC），並立即針對其中最為脆弱的3類技術採取風險緩解措施。"
+},
+{
+"url": "https://infosecu.technews.tw/2027/01/01/ai-cyberattacks-hit-17-us-states-as-businesses-face-security-challenges/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "AI 網攻席捲美國 17 州，企業如何守住下一道資安防線？",
+"desc": "2026 年 12 月，一場罕見且具高度協同性的網路攻擊風暴席捲美國多州政府系統。自 12 月初以來，包含馬里 […]",
+"title_zh": "AI 網攻席捲美國多州，企業如何防範？"
+},
+{
+"url": "https://technews.tw/2027/01/01/ai-destroy-nvidia-cuda-moat/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "AI 會瓦解 NVIDIA 的 CUDA 護城河嗎？",
+"desc": "過去幾年，NVIDIA 憑藉強大的 GPU 運算效能與 CUDA 軟體生態系，成為 AI 浪潮的最大贏家。然而 […]",
+"title_zh": "AI 會打破 NVIDIA 的 CUDA 優勢嗎？"
+},
+{
+"url": "https://technews.tw/2027/01/01/why-ai-images-look-fake/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2027-01-01",
+"title": "AI 影像愈來愈強為何還是有「假感」？關鍵在缺乏物理經驗",
+"desc": "隨著聖誕節廣告被大量指為「AI 垃圾內容」（AI slop），相關議題再度受到關注。根據 Bloomberg、 […]"
+},
 {
 "url": "https://www.ithome.com.tw/news/181824",
 "source": "iThome",
@@ -233,6 +358,63 @@
 "desc": "美國創投公司 Andreessen Horowitz（a16z）據報在科技展望中預期，2027 年可望出現能與 […]"
 },
 {
+"url": "https://infosecu.technews.tw/2026/12/31/information-security-and-cyber-security-and-bank/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "AI 資安危機動搖金融信任！當民眾不再相信銀行，錢還能放哪？",
+"desc": "AI 發展越來越快速，近期接連出現資安危機，不只台灣，全球各地銀行亦頻頻發生網銀用戶遭盜取存款的事件，也讓民眾 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/31/intel-acquire-cpu-startup-rosaic-labs-atom-tech/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "傳英特爾擬收購成立半年 CPU 新創 Rosaic Labs，罕見開放 Atom 技術搶攻 AI 資料中心",
+"desc": "科技媒體 The Information 報導，英特爾（Intel）可能收購成立約半年的 CPU 新創公司 R […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/lg-electronics-to-unveil-lg-onspire-at-ces-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "LG 將於 CES 2027 發表「LG Onspire」，靠主控 AI 代理告別手動操作",
+"desc": "LG 電子（LG Electronics）於 2026 年 12 月 31 日宣布，將於 2027 年 1 月 […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/openai-fab-chip-design-ai/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "OpenAI 不排除自建晶圓廠：AI 改變晶片設計才起步",
+"desc": "AI 新創 OpenAI 未來可能從晶片設計跨足晶圓製造。OpenAI 硬體副總裁 Richard Ho 透露 […]"
+},
+{
+"url": "https://finance.technews.tw/2026/12/31/duolingo-stock-is-down-nearly-70-from-its-peak-why-its-a-smart-bet-for-2027/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "多鄰國跌深分析師看好潛力、AI 助降營運成本",
+"desc": "語言學習平台多鄰國（Duolingo）股價已從歷史高點重挫近七成，主因市場擔憂 AI 可能取代語言學習 App […]"
+},
+{
+"url": "https://technews.tw/2026/12/31/ai-attack-cash-is-king/",
+"source": "科技新報",
+"lang": "zh",
+"date": "2026-12-31",
+"title": "「現金為王」時代來臨？AI 網攻癱瘓數位支付，全球重新擁抱現金",
+"desc": "隨著 AI 網路攻擊日益增加，數位銀行與支付系統面臨中斷風險，也讓全球重新意識到實體貨幣的價值。根據中媒《南華 […]"
+},
+{
+"url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+"source": "The Verge",
+"lang": "en",
+"date": "2026-12-31",
+"title": "2026’s biggest power play",
+"desc": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intend",
+"title_zh": "2026 年最大規模的電力布局"
+},
+{
 "url": "https://www.ithome.com.tw/news/181735",
 "source": "iThome",
 "lang": "zh",
@@ -446,7 +628,8 @@
 "lang": "en",
 "date": "2026-12-30",
 "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
-"desc": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera C"
+"desc": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera C",
+"title_zh": "Google再砍一項曾大力宣傳的Pixel AI功能"
 },
 {
 "url": "https://www.ithome.com.tw/news/181737",
@@ -631,14 +814,6 @@
 "title": "Claude’s office suite is a logical step toward workplace slopification",
 "desc": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongs",
 "title_zh": "Claude 推辦公套件，職場恐更「灌水」"
-},
-{
-"url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-"source": "The Verge",
-"lang": "en",
-"date": "2026-12-29",
-"title": "A guide to Congress’ big plans for Big Tech",
-"desc": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messagi"
 },
 {
 "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
@@ -6304,30 +6479,6 @@
 "lang": "en",
 "date": "2026-09-03",
 "title": "Introducing Gemini 3.8 Flash and 3.8 Flash Cyber",
-"desc": ""
-},
-{
-"url": "https://openai.com/index/atv-big-air-tour",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-09-02",
-"title": "ATV Big Air Tour turned 3 days of work into 3 hours with ChatGPT",
-"desc": "ATV Big Air Tour uses ChatGPT Work to speed up marketing, merchandising, and more. It even turned merchandise photos into an inventory website in 15 minutes."
-},
-{
-"url": "https://openai.com/index/ai-native-company-workflows",
-"source": "OpenAI",
-"lang": "en",
-"date": "2026-09-02",
-"title": "How AI-native companies turn workflows into operating capability",
-"desc": "Basis, Clay, and Exa Labs use AI agents to improve onboarding, account management, and developer integrations. See what enterprise leaders can apply."
-},
-{
-"url": "https://deepmind.google/blog/introducing-agentic-video-in-gemini/",
-"source": "Google DeepMind",
-"lang": "en",
-"date": "2026-09-02",
-"title": "Introducing agentic video understanding with Gemini",
 "desc": ""
 }
 ]
